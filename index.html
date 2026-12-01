@@ -134,6 +134,20 @@
             transform: scale(0.95);
         }
 
+        /* Multi-line Truncation Utility */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
         /* Toast Notification */
         #toast {
             transition: opacity 0.3s ease, transform 0.3s ease;
@@ -151,6 +165,9 @@
       "telephone": "070-7798-1239",
       "logo": "https://runmath-suwan.vercel.app/logo.png",
       "image": "https://runmath-suwan.vercel.app/logo.png",
+      "sameAs": [
+        "https://blog.naver.com/runmath80"
+      ],
       "description": "광주광역시 광산구 수완지구에 위치한 초등부·중등부·고등부 수학전문학원(등록번호 제6772호). 틀린 문제를 다시 틀리지 않게 만드는 4단계 오답 완전 정복 시스템(등원 직후 1차 숙제·오답 점검 → 1:5 매칭/최대 6명 1:1 밀착 교정 → 백지 재풀이·고등부 학교별 기출 인강 반복 → 데일리·월간 테스트 재검증 및 원장 직접 리포트)을 중심으로 프리미엄 Two-Track 수업과 1~2시간 단위 레고블록 커스텀 시간표를 운영합니다.",
       "address": {
         "@type": "PostalAddress",
@@ -242,10 +259,7 @@
             <!-- Brand Emblem Logo (/logo.png + Preview Fallback) -->
             <a href="#" class="flex items-center gap-3 group shrink-0" aria-label="런수학학원 홈">
                 <div class="w-11 h-11 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0">
-                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150 mix-blend-multiply" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
-                    <div class="hidden w-full h-full rounded-xl bg-navy flex items-center justify-center text-gold-light font-serif font-bold text-sm tracking-tight shadow-sm">
-                        RM
-                    </div>
+                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150 mix-blend-multiply" onerror="handleLogoFallback(this, 'header')" />
                 </div>
                 <div class="flex flex-col">
                     <span class="text-[10px] font-bold tracking-[0.22em] text-gold uppercase leading-none">RUN MATH</span>
@@ -254,13 +268,14 @@
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden xl:flex items-center space-x-7 text-[14.5px] font-semibold text-charcoal" aria-label="주요 메뉴">
+            <nav class="hidden xl:flex items-center space-x-6 text-[14.5px] font-semibold text-charcoal" aria-label="주요 메뉴">
                 <a href="#wrong-answer" class="text-navy hover:text-gold transition-colors py-2">오답 관리 시스템</a>
                 <a href="#two-track" class="hover:text-gold transition-colors py-2">Two-Track 수업</a>
                 <a href="#schedule" class="hover:text-gold transition-colors py-2">레고블록 시간표</a>
-                <a href="#report-vod" class="hover:text-gold transition-colors py-2">원장 리포트 &amp; 인강</a>
+                <a href="#report-vod" class="hover:text-gold transition-colors py-2">리포트·인강</a>
+                <a href="#blog" class="hover:text-gold transition-colors py-2">교육 칼럼</a>
                 <a href="#factsheet" class="hover:text-gold transition-colors py-2">학원정보·교습비</a>
-                <a href="#faq" class="hover:text-gold transition-colors py-2">자주 묻는 질문</a>
+                <a href="#faq" class="hover:text-gold transition-colors py-2">FAQ</a>
             </nav>
 
             <!-- CTA Button & Mobile Menu Trigger -->
@@ -272,7 +287,7 @@
                     <span>상담 문의 070-7798-1239</span>
                 </a>
                 <button type="button" data-copy-phone class="hidden lg:inline-flex items-center justify-center p-2.5 rounded-xl border border-borderline text-navy hover:bg-ivory transition-colors" title="전화번호 복사" aria-label="전화번호 복사">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
                     </svg>
                 </button>
@@ -295,9 +310,10 @@
                 <a href="#wrong-answer" class="mobile-nav-link py-3.5 border-b border-borderline/60 text-navy hover:text-gold">오답 관리 시스템</a>
                 <a href="#two-track" class="mobile-nav-link py-3.5 border-b border-borderline/60 hover:text-gold">Two-Track 수업</a>
                 <a href="#schedule" class="mobile-nav-link py-3.5 border-b border-borderline/60 hover:text-gold">레고블록 시간표</a>
-                <a href="#report-vod" class="mobile-nav-link py-3.5 border-b border-borderline/60 hover:text-gold">원장 리포트 &amp; 인강</a>
+                <a href="#report-vod" class="mobile-nav-link py-3.5 border-b border-borderline/60 hover:text-gold">리포트·인강</a>
+                <a href="#blog" class="mobile-nav-link py-3.5 border-b border-borderline/60 hover:text-gold">교육 칼럼</a>
                 <a href="#factsheet" class="mobile-nav-link py-3.5 border-b border-borderline/60 hover:text-gold">학원정보·교습비</a>
-                <a href="#faq" class="mobile-nav-link py-3.5 hover:text-gold">자주 묻는 질문</a>
+                <a href="#faq" class="mobile-nav-link py-3.5 hover:text-gold">FAQ</a>
                 <div class="pt-4 grid grid-cols-2 gap-2.5">
                     <a href="tel:070-7798-1239" class="flex items-center justify-center gap-1.5 bg-navy text-white text-sm font-semibold py-3 rounded-xl">
                         <span>전화 상담</span>
@@ -381,7 +397,7 @@
             </div>
         </section>
 
-        <!-- ==================== SECTION 2 (MAIN CENTERPIECE): 런수학 오답 완전 정복 시스템 ==================== -->
+        <!-- ==================== SECTION 2: 런수학 오답 완전 정복 시스템 ==================== -->
         <section id="wrong-answer" class="py-20 sm:py-28 bg-white border-b border-borderline">
             <div class="max-w-7xl mx-auto px-5 sm:px-8">
                 <!-- Centerpiece Header -->
@@ -993,8 +1009,70 @@
             </div>
         </section>
 
-        <!-- ==================== SECTION 6: 학원 핵심 정보표 (FACT SHEET) & 공식 교습비 신고내역 ==================== -->
-        <section id="factsheet" class="py-20 sm:py-28 bg-white border-b border-borderline">
+        <!-- ==================== SECTION 6: OFFICIAL NAVER BLOG AUTO-SYNC ==================== -->
+        <section id="blog" class="py-20 sm:py-28 bg-white border-b border-borderline">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8">
+                <!-- Header Row -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                    <div class="max-w-2xl">
+                        <div class="flex flex-wrap items-center gap-3 mb-3">
+                            <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase">OFFICIAL NAVER BLOG</span>
+                            <!-- Live Sync Status Pill -->
+                            <span id="blog-sync-status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ivory border border-borderline text-[11px] font-semibold text-slatebody">
+                                <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                                <span>최신 글 동기화 중...</span>
+                            </span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight leading-tight mb-3">
+                            런수학 공식 교육 칼럼
+                        </h2>
+                        <p class="text-slatebody text-base sm:text-lg leading-relaxed">
+                            공식 네이버 블로그(<strong class="text-navy font-semibold">blog.naver.com/runmath80</strong>)에 발행되는 최신 수학 학습 전략과 입시·오답 관리 칼럼이 실시간으로 자동 연동됩니다.
+                        </p>
+                    </div>
+
+                    <div class="shrink-0">
+                        <a href="https://blog.naver.com/runmath80" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-slate text-white font-semibold text-sm sm:text-[15px] px-6 py-3.5 rounded-xl shadow-sm transition-all duration-200 w-full sm:w-auto">
+                            <span>네이버 블로그 전체보기</span>
+                            <span aria-hidden="true" class="text-gold-light font-bold">↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dynamic Blog Posts Container (Initial Skeleton -> Populated via /api/blog or Graceful Fallback) -->
+                <div id="blog-posts-container" class="reveal" aria-live="polite">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                        <div class="lg:col-span-7 bg-ivory rounded-3xl p-8 sm:p-10 border border-borderline animate-pulse">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="h-6 w-28 bg-slate-200 rounded-full"></div>
+                                <div class="h-4 w-20 bg-slate-200 rounded"></div>
+                            </div>
+                            <div class="h-7 w-11/12 bg-slate-200 rounded-lg mb-3"></div>
+                            <div class="h-7 w-3/4 bg-slate-200 rounded-lg mb-6"></div>
+                            <div class="space-y-2.5 mb-8">
+                                <div class="h-4 w-full bg-slate-200/80 rounded"></div>
+                                <div class="h-4 w-5/6 bg-slate-200/80 rounded"></div>
+                                <div class="h-4 w-2/3 bg-slate-200/80 rounded"></div>
+                            </div>
+                            <div class="h-5 w-44 bg-slate-200 rounded"></div>
+                        </div>
+                        <div class="lg:col-span-5 bg-navy/95 rounded-3xl p-8 sm:p-10 border border-navy-slate animate-pulse">
+                            <div class="h-4 w-32 bg-white/15 rounded mb-4"></div>
+                            <div class="h-7 w-48 bg-white/20 rounded-lg mb-6"></div>
+                            <div class="space-y-3 mb-8">
+                                <div class="h-10 w-full bg-white/10 rounded-xl"></div>
+                                <div class="h-10 w-full bg-white/10 rounded-xl"></div>
+                                <div class="h-10 w-full bg-white/10 rounded-xl"></div>
+                            </div>
+                            <div class="h-12 w-full bg-gold/40 rounded-xl"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 7: 학원 핵심 정보표 (FACT SHEET) & 공식 교습비 신고내역 ==================== -->
+        <section id="factsheet" class="py-20 sm:py-28 bg-ivory border-b border-borderline">
             <div class="max-w-5xl mx-auto px-5 sm:px-8">
                 <div class="mb-12 reveal">
                     <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">FACT SHEET &amp; TUITION DISCLOSURE</span>
@@ -1060,6 +1138,15 @@
                                 <td class="py-5 px-5 sm:px-8 text-charcoal">고등부 전용 자체 제작 개념 인강 및 수완지구 인근 학교별 기출 풀이 인강 제공</td>
                             </tr>
                             <tr class="hover:bg-ivory/70 transition-colors">
+                                <th scope="row" class="py-5 px-5 sm:px-8 bg-ivory font-bold text-navy align-top">공식 블로그</th>
+                                <td class="py-5 px-5 sm:px-8">
+                                    <a href="https://blog.naver.com/runmath80" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-navy hover:text-gold underline underline-offset-4 transition-colors">
+                                        <span>blog.naver.com/runmath80</span>
+                                        <span aria-hidden="true" class="text-xs no-underline">↗</span>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-ivory/70 transition-colors">
                                 <th scope="row" class="py-5 px-5 sm:px-8 bg-ivory font-bold text-navy align-top">상담 문의</th>
                                 <td class="py-5 px-5 sm:px-8">
                                     <a href="tel:070-7798-1239" class="font-bold text-navy hover:text-gold underline underline-offset-4">070-7798-1239</a>
@@ -1094,13 +1181,13 @@
 
                         <!-- Gold Subheading -->
                         <div class="text-sm sm:text-[15px] font-bold text-gold-light tracking-wide mb-7">
-                            교습비 신고내역 (월)
+                            교습비 신고내역 (월 기준)
                         </div>
 
                         <!-- 3-Column Division Grid (Desktop) / Stacked (Mobile) -->
-                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                             <!-- 초등부 -->
-                            <div>
+                            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 sm:p-6">
                                 <h4 class="text-base sm:text-lg font-extrabold text-white pb-3 mb-1 border-b border-white/15">
                                     초등부
                                 </h4>
@@ -1127,7 +1214,7 @@
                             </div>
 
                             <!-- 중등부 -->
-                            <div>
+                            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 sm:p-6">
                                 <h4 class="text-base sm:text-lg font-extrabold text-white pb-3 mb-1 border-b border-white/15">
                                     중등부
                                 </h4>
@@ -1154,7 +1241,7 @@
                             </div>
 
                             <!-- 고등부 -->
-                            <div>
+                            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 sm:p-6">
                                 <h4 class="text-base sm:text-lg font-extrabold text-white pb-3 mb-1 border-b border-white/15">
                                     고등부
                                 </h4>
@@ -1196,8 +1283,8 @@
                                 <span class="font-bold text-gold-light">기타경비</span>
                                 <span class="text-slate-300 font-medium ml-1.5">없음</span>
                             </div>
-                            <p class="text-xs sm:text-[13px] text-slate-400">
-                                ※ 교습시간(주 기준) · 교습비(월 기준, 최종납부금액)
+                            <p class="text-xs sm:text-[13px] text-slate-400 sm:text-right">
+                                ※ 광주광역시 서부교육지원청 신고 기준
                             </p>
                         </div>
                     </div>
@@ -1205,8 +1292,8 @@
             </div>
         </section>
 
-        <!-- ==================== SECTION 7: 자주 묻는 질문 (FAQ) ==================== -->
-        <section id="faq" class="py-20 sm:py-28 bg-ivory">
+        <!-- ==================== SECTION 8: 자주 묻는 질문 (FAQ) ==================== -->
+        <section id="faq" class="py-20 sm:py-28 bg-white">
             <div class="max-w-4xl mx-auto px-5 sm:px-8">
                 <div class="text-center mb-14 reveal">
                     <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">FREQUENTLY ASKED QUESTIONS</span>
@@ -1220,8 +1307,8 @@
 
                 <div class="space-y-4 reveal" id="faq-accordion">
                     <!-- FAQ 1 (Default Open) -->
-                    <div class="accordion-item open bg-white rounded-2xl border border-borderline overflow-hidden">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-ivory/60 transition-colors" aria-expanded="true">
+                    <div class="accordion-item open bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-slate-100/70 transition-colors" aria-expanded="true">
                             <span class="flex items-start gap-3">
                                 <span class="text-gold font-extrabold">Q.</span>
                                 <span>광주 수완지구에서 수학 오답 관리가 체계적인 학원은 어디인가요?</span>
@@ -1232,7 +1319,7 @@
                         </button>
                         <div class="accordion-content">
                             <div class="accordion-inner">
-                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">
+                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60 bg-white">
                                     광주광역시 광산구 수완지구에 위치한 <strong class="text-navy">런수학학원</strong>은 단순 오답노트 작성이 아닌 4단계 '오답 완전 정복 시스템'으로 추천되는 초·중·고 수학전문학원입니다. 등원 직후 1차 숙제·오답 점검으로 구멍을 즉각 포착하고, 원장 직강반 1:5 매칭 강사 케어 또는 최대 정원 6명 1:1 밀착 교정, 백지 자력 재풀이, 데일리·월간 테스트 재검증과 원장 직접 학습 리포트 발송까지 체계적으로 관리합니다.
                                 </div>
                             </div>
@@ -1240,8 +1327,8 @@
                     </div>
 
                     <!-- FAQ 2 -->
-                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-ivory/60 transition-colors" aria-expanded="false">
+                    <div class="accordion-item bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-slate-100/70 transition-colors" aria-expanded="false">
                             <span class="flex items-start gap-3">
                                 <span class="text-gold font-extrabold">Q.</span>
                                 <span>일반 오답노트와 런수학 오답 관리 시스템은 무엇이 다른가요?</span>
@@ -1252,7 +1339,7 @@
                         </button>
                         <div class="accordion-content">
                             <div class="accordion-inner">
-                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">
+                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60 bg-white">
                                     일반 오답노트는 문제와 해설을 베껴 쓰는 필기 노동에 에너지를 쏟고 시험 전에는 다시 보지 않는 전시용 노트가 되기 쉽습니다. 반면 <strong class="text-navy">런수학 오답 관리 시스템</strong>은 ① 개념 누락·조건 오독·계산 실수 등 틀린 원인을 먼저 분리 진단하고, ② 해설 없이 처음부터 스스로 식을 세우는 백지 자력 재풀이를 훈련하며, ③ 데일리·월간 테스트로 시간이 지난 뒤에도 완벽히 맞히는지 끝까지 재검증합니다.
                                 </div>
                             </div>
@@ -1260,8 +1347,8 @@
                     </div>
 
                     <!-- FAQ 3 -->
-                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-ivory/60 transition-colors" aria-expanded="false">
+                    <div class="accordion-item bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-slate-100/70 transition-colors" aria-expanded="false">
                             <span class="flex items-start gap-3">
                                 <span class="text-gold font-extrabold">Q.</span>
                                 <span>원장 직강반과 1:1 과외식 밀착반(최대 6명)의 차이는 무엇인가요?</span>
@@ -1272,7 +1359,7 @@
                         </button>
                         <div class="accordion-content">
                             <div class="accordion-inner">
-                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">
+                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60 bg-white">
                                     <strong class="text-navy">Track A 원장 직강반</strong>은 강한 동기부여와 체계적 훈련이 필요한 학생을 위해 인원 제한 없는 몰입 환경에서 등원 직후 숙제 점검→원장 핵심 개념 강의→일일 테스트의 시크릿 루프와 1:5 매칭 강사 오답·채점 케어, 고등부 매일 데일리 테스트를 운영합니다. <strong class="text-navy">Track B 1:1 과외식 밀착반</strong>은 한 반 최대 정원을 6명으로 엄격히 제한해 전문 강사진이 학생 옆에서 1:1 초밀착 코칭으로 개인별 취약점을 세밀하게 지도합니다.
                                 </div>
                             </div>
@@ -1280,8 +1367,8 @@
                     </div>
 
                     <!-- FAQ 4 -->
-                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-ivory/60 transition-colors" aria-expanded="false">
+                    <div class="accordion-item bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-slate-100/70 transition-colors" aria-expanded="false">
                             <span class="flex items-start gap-3">
                                 <span class="text-gold font-extrabold">Q.</span>
                                 <span>레고블록 커스텀 시간표는 어떻게 구성할 수 있나요?</span>
@@ -1292,7 +1379,7 @@
                         </button>
                         <div class="accordion-content">
                             <div class="accordion-inner">
-                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">
+                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60 bg-white">
                                     런수학학원은 획일화된 고정 시간표가 아니라 1~2시간 단위 모듈형으로 설계된 <strong class="text-navy">레고블록 커스텀 시간표</strong>를 운영합니다. 학생의 집중력, 타 학원 스케줄, 학습 목표에 맞춰 레고 블록을 조립하듯 요일과 시간을 자유롭게 조합할 수 있으며, 1시간만 짧고 굵게 몰입해야 하는 학생의 스케줄도 완벽하게 소화합니다.
                                 </div>
                             </div>
@@ -1300,8 +1387,8 @@
                     </div>
 
                     <!-- FAQ 5 -->
-                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-ivory/60 transition-colors" aria-expanded="false">
+                    <div class="accordion-item bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-slate-100/70 transition-colors" aria-expanded="false">
                             <span class="flex items-start gap-3">
                                 <span class="text-gold font-extrabold">Q.</span>
                                 <span>고등부 내신 대비와 자체 제작 인강은 어떻게 제공되나요?</span>
@@ -1312,7 +1399,7 @@
                         </button>
                         <div class="accordion-content">
                             <div class="accordion-inner">
-                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">
+                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60 bg-white">
                                     자체 제작 인강은 <strong class="text-navy">오직 고등부 학생만을 위해 제공</strong>됩니다. 단원별 핵심 개념을 정리한 자체 제작 개념 인강과 함께 시험 대비 기간에는 수완고, 장덕고, 성덕고, 명진고, 운남고, 숭덕고, 보문고, 비아고, 정광고, 진흥고, 첨단고 등 수완지구 인근 <strong class="text-navy">학교별 실제 기출 풀이 인강</strong>을 제공해 집에서도 고난도 기출 오답을 완벽히 반복 학습할 수 있습니다.
                                 </div>
                             </div>
@@ -1320,8 +1407,8 @@
                     </div>
 
                     <!-- FAQ 6 -->
-                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
-                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-ivory/60 transition-colors" aria-expanded="false">
+                    <div class="accordion-item bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 sm:p-7 text-left font-bold text-navy text-base sm:text-lg hover:bg-slate-100/70 transition-colors" aria-expanded="false">
                             <span class="flex items-start gap-3">
                                 <span class="text-gold font-extrabold">Q.</span>
                                 <span>초등학생과 중학생도 등록할 수 있나요?</span>
@@ -1332,7 +1419,7 @@
                         </button>
                         <div class="accordion-content">
                             <div class="accordion-inner">
-                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">
+                                <div class="px-6 sm:px-7 pb-7 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60 bg-white">
                                     네, 런수학학원은 <strong class="text-navy">초등부, 중등부, 고등부(공통수학1, 대수, 기하 등) 전 학년</strong>을 대상으로 수업합니다. 초·중등 학생도 입학 진단 후 성향에 맞는 Track과 레고블록 커스텀 시간표를 설계하며, 전 수강생 공통으로 매월 1회 정기 테스트와 원장 직접 작성 학습 리포트를 제공합니다. 상담 문의는 <a href="tel:070-7798-1239" class="font-bold text-navy underline">070-7798-1239</a>로 연락해 주세요.
                                 </div>
                             </div>
@@ -1371,33 +1458,34 @@
         </section>
     </main>
 
-    <!-- ==================== SECTION 8: FOOTER ==================== -->
+    <!-- ==================== FOOTER ==================== -->
     <footer class="bg-navy-dark text-slate-400 py-12 border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div class="flex items-center gap-3.5">
                 <div class="w-11 h-11 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0 p-0.5">
-                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
-                    <div class="hidden w-full h-full rounded-[10px] bg-navy flex items-center justify-center text-gold-light font-serif font-bold text-sm tracking-tight">
-                        RM
-                    </div>
+                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150" onerror="handleLogoFallback(this, 'footer')" />
                 </div>
                 <div>
                     <div class="text-white font-extrabold text-lg tracking-tight mb-1.5">
                         런수학학원 <span class="text-xs font-semibold text-gold-light tracking-widest ml-1.5">RUN MATH ACADEMY</span>
                     </div>
                     <p class="text-sm text-slate-400">
-                        광주광역시 광산구 수완지구 &nbsp;|&nbsp; 등록번호 제6772호 &nbsp;|&nbsp; 상담 및 문의: <a href="tel:070-7798-1239" class="text-slate-200 hover:text-white transition-colors font-semibold">070-7798-1239</a>
+                        등록번호 제6772호 &nbsp;|&nbsp; 광주광역시 광산구 수완지구 &nbsp;|&nbsp; 상담 문의: <a href="tel:070-7798-1239" class="text-slate-200 hover:text-white transition-colors font-semibold">070-7798-1239</a>
                     </p>
                 </div>
             </div>
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="https://blog.naver.com/runmath80" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/30 text-gold-light text-xs font-semibold transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+                    <span>공식 블로그 (Naver) ↗</span>
+                </a>
                 <button type="button" data-copy-phone class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold transition-colors">
                     <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
                     </svg>
-                    <span>전화번호 복사 (070-7798-1239)</span>
+                    <span>전화번호 복사</span>
                 </button>
-                <div class="text-xs sm:text-sm text-slate-500">
+                <div class="text-xs sm:text-sm text-slate-500 w-full sm:w-auto sm:ml-1">
                     © 2026 런수학학원. All rights reserved.
                 </div>
             </div>
@@ -1429,6 +1517,19 @@
 
     <!-- ==================== INTERACTIVE VANILLA JAVASCRIPT ==================== -->
     <script>
+        /* Clean Logo Fallback Helper: Replaces broken /logo.png in preview mode with a crisp RM typographic emblem */
+        function handleLogoFallback(imgEl, placement) {
+            if (!imgEl || !imgEl.parentElement) return;
+            imgEl.onerror = null;
+            const badge = document.createElement('div');
+            badge.setAttribute('aria-label', '런수학학원 RM 심볼');
+            badge.className = placement === 'footer'
+                ? 'w-full h-full rounded-[10px] bg-navy flex items-center justify-center text-gold-light font-serif font-bold text-sm tracking-tight'
+                : 'w-full h-full rounded-xl bg-navy flex items-center justify-center text-gold-light font-serif font-bold text-sm tracking-tight shadow-sm';
+            badge.textContent = 'RM';
+            imgEl.parentElement.replaceChild(badge, imgEl);
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             /* 1. Mobile Navigation Drawer */
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -1702,7 +1803,262 @@
 
             renderLegoGrid();
 
-            /* 5. FAQ Accordion */
+            /* 5. Naver Blog Automatic RSS Loader (/api/blog) with Graceful Fallback */
+            const blogContainer = document.getElementById('blog-posts-container');
+            const blogSyncStatus = document.getElementById('blog-sync-status');
+            const BLOG_HOME_URL = 'https://blog.naver.com/runmath80';
+
+            const FALLBACK_POST = {
+                title: "수완지구 수학학원 선택 기준 4가지｜'유명한 곳'보다 '우리 아이에게 맞는 곳' 찾는 법",
+                date: '2026.12.01',
+                category: '1주차 교육 칼럼',
+                excerpt: '유명한 학원보다 우리 아이의 성향과 약점을 정확히 해결해 줄 수 있는 학원을 찾는 4가지 기준(Two-Track 수업, 등원 직후 1차 오답 점검, 레고블록 시간표, 월 1회 원장 직접 리포트)을 정리했습니다.',
+                link: BLOG_HOME_URL
+            };
+
+            const escapeHtml = (str) => {
+                if (typeof str !== 'string') return '';
+                return str
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            };
+
+            const stripTags = (str) => {
+                if (typeof str !== 'string') return '';
+                return str.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+            };
+
+            const formatBlogDate = (rawDate) => {
+                if (!rawDate) return '';
+                const str = String(rawDate).trim();
+                if (/^\d{4}\.\d{2}\.\d{2}$/.test(str)) return str;
+                const parsed = new Date(str);
+                if (!isNaN(parsed.getTime())) {
+                    const y = parsed.getFullYear();
+                    const m = String(parsed.getMonth() + 1).padStart(2, '0');
+                    const d = String(parsed.getDate()).padStart(2, '0');
+                    return `${y}.${m}.${d}`;
+                }
+                return str;
+            };
+
+            const sanitizeHref = (url) => {
+                if (typeof url !== 'string') return BLOG_HOME_URL;
+                const trimmed = url.trim();
+                if (/^https?:\/\//i.test(trimmed)) return trimmed;
+                return BLOG_HOME_URL;
+            };
+
+            const setSyncBadge = (mode, count) => {
+                if (!blogSyncStatus) return;
+                if (mode === 'live') {
+                    blogSyncStatus.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-soft border border-gold/30 text-[11px] font-bold text-navy';
+                    blogSyncStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>실시간 RSS 연동 완료 · ${count}편</span>`;
+                } else {
+                    blogSyncStatus.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-soft border border-gold/30 text-[11px] font-bold text-navy';
+                    blogSyncStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold"></span><span>공식 블로그 주간 연재</span>`;
+                }
+            };
+
+            /* Renders 1-post Editorial Featured Layout + Weekly Column Series Card */
+            const renderSingleFeaturedLayout = (post) => {
+                const title = escapeHtml(stripTags(post.title || FALLBACK_POST.title));
+                const date = escapeHtml(formatBlogDate(post.date || post.pubDate) || FALLBACK_POST.date);
+                const category = escapeHtml(stripTags(post.category || '교육 칼럼'));
+                const excerpt = escapeHtml(stripTags(post.excerpt || post.description || FALLBACK_POST.excerpt));
+                const link = sanitizeHref(post.link);
+
+                return `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                        <!-- Featured Latest Post (7 cols) -->
+                        <article class="lg:col-span-7 bg-ivory rounded-3xl p-8 sm:p-10 border border-borderline hover:border-gold/60 hover:shadow-lg transition-all duration-200 flex flex-col justify-between group">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2.5 mb-5">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy text-gold-light text-xs font-extrabold tracking-wide">
+                                        최신 칼럼 · NEW
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-borderline text-xs font-semibold text-navy">
+                                        ${category}
+                                    </span>
+                                    <time class="text-xs font-semibold text-slatebody ml-auto">${date}</time>
+                                </div>
+
+                                <h3 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-navy leading-snug tracking-tight mb-4 group-hover:text-gold-hover transition-colors">
+                                    <a href="${link}" target="_blank" rel="noopener noreferrer" class="focus:outline-none">
+                                        ${title}
+                                    </a>
+                                </h3>
+
+                                <p class="text-slatebody text-[15px] sm:text-base leading-relaxed mb-8 line-clamp-3">
+                                    ${excerpt}
+                                </p>
+                            </div>
+
+                            <div class="pt-6 border-t border-borderline flex flex-wrap items-center justify-between gap-4">
+                                <div class="text-xs font-semibold text-slatebody">
+                                    런수학학원 원장 직접 작성 · 수완지구 학부모 필독 가이드
+                                </div>
+                                <a href="${link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-navy group-hover:text-gold transition-colors">
+                                    <span>네이버 블로그에서 전문 읽기</span>
+                                    <span aria-hidden="true" class="transform group-hover:translate-x-1 transition-transform">→</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <!-- Weekly Column Series Info Card (5 cols) -->
+                        <aside class="lg:col-span-5 bg-navy text-white rounded-3xl p-8 sm:p-10 border border-navy-slate shadow-xl relative overflow-hidden flex flex-col justify-between">
+                            <div class="absolute -top-20 -right-20 w-56 h-56 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+                            <div class="relative">
+                                <span class="text-[11px] font-bold tracking-[0.2em] text-gold-light uppercase block mb-2.5">WEEKLY SERIES</span>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-3">
+                                    런수학 주간 교육 칼럼
+                                </h3>
+                                <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                                    수완지구 학부모님들이 가장 궁금해하는 수학 학습법과 오답 관리 전략을 매주 1편씩 연재합니다.
+                                </p>
+
+                                <ul class="space-y-2.5 text-sm mb-8">
+                                    <li class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/10">
+                                        <span class="font-semibold text-white">01. 수완지구 수학학원 선택 기준</span>
+                                        <span class="text-[11px] font-bold text-gold-light shrink-0">발행 완료</span>
+                                    </li>
+                                    <li class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+                                        <span class="text-slate-200">02. 열심히 써도 안 오르는 오답노트의 한계</span>
+                                        <span class="text-[11px] font-medium text-slate-400 shrink-0">연재 예정</span>
+                                    </li>
+                                    <li class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10">
+                                        <span class="text-slate-200">03. 1:1 소수정예 밀착 수업의 진짜 효과</span>
+                                        <span class="text-[11px] font-medium text-slate-400 shrink-0">연재 예정</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="relative">
+                                <a href="${BLOG_HOME_URL}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-md transition-all duration-200">
+                                    <span>공식 네이버 블로그 이웃추가 &amp; 보기</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </aside>
+                    </div>
+                `;
+            };
+
+            /* Renders a Standard Card used in 2-Column and 3-Column Grids */
+            const renderPostCard = (post, isFirst) => {
+                const title = escapeHtml(stripTags(post.title || '런수학 교육 칼럼'));
+                const date = escapeHtml(formatBlogDate(post.date || post.pubDate));
+                const category = escapeHtml(stripTags(post.category || '교육 칼럼'));
+                const excerpt = escapeHtml(stripTags(post.excerpt || post.description || '광주 수완지구 런수학학원 공식 블로그 칼럼입니다.'));
+                const link = sanitizeHref(post.link);
+
+                return `
+                    <article class="bg-ivory rounded-2xl p-6 sm:p-7 border border-borderline hover:border-gold/60 hover:-translate-y-1 hover:shadow-lg transition-all duration-200 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg ${isFirst ? 'bg-navy text-gold-light' : 'bg-white border border-borderline text-navy'} text-[11px] font-bold">
+                                    ${isFirst ? 'NEW · ' : ''}${category}
+                                </span>
+                                <time class="text-xs font-semibold text-slatebody">${date}</time>
+                            </div>
+                            <h3 class="text-lg sm:text-[19px] font-extrabold text-navy leading-snug mb-3 line-clamp-2 group-hover:text-gold-hover transition-colors">
+                                <a href="${link}" target="_blank" rel="noopener noreferrer">${title}</a>
+                            </h3>
+                            <p class="text-sm text-slatebody leading-relaxed mb-6 line-clamp-3">
+                                ${excerpt}
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-borderline flex items-center justify-between">
+                            <span class="text-xs font-medium text-slatebody">런수학 공식 블로그</span>
+                            <a href="${link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-navy group-hover:text-gold transition-colors">
+                                <span>자세히 보기</span>
+                                <span aria-hidden="true" class="transform group-hover:translate-x-0.5 transition-transform">→</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            };
+
+            const renderBlogPosts = (posts, isLive) => {
+                if (!blogContainer) return;
+
+                if (!Array.isArray(posts) || posts.length === 0) {
+                    setSyncBadge('fallback', 1);
+                    blogContainer.innerHTML = renderSingleFeaturedLayout(FALLBACK_POST);
+                    return;
+                }
+
+                setSyncBadge(isLive ? 'live' : 'fallback', posts.length);
+
+                if (posts.length === 1) {
+                    blogContainer.innerHTML = renderSingleFeaturedLayout(posts[0]);
+                    return;
+                }
+
+                if (posts.length === 2) {
+                    const cardsHtml = posts.map((post, idx) => renderPostCard(post, idx === 0)).join('');
+                    blogContainer.innerHTML = `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            ${cardsHtml}
+                        </div>
+                        <div class="bg-navy text-white rounded-2xl p-5 sm:p-6 border border-navy-slate flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs font-bold text-gold-light tracking-wider uppercase mb-1">WEEKLY EDUCATION COLUMN</div>
+                                <p class="text-sm sm:text-[15px] text-slate-200 font-medium">
+                                    매주 발행되는 수완지구 수학 학습 전략 · 오답 관리 칼럼을 네이버 블로그에서 만나보세요.
+                                </p>
+                            </div>
+                            <a href="${BLOG_HOME_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-white text-sm font-semibold px-5 py-3 rounded-xl shrink-0 transition-colors">
+                                <span>블로그 바로가기 ↗</span>
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const topPosts = posts.slice(0, 6);
+                const gridHtml = topPosts.map((post, idx) => renderPostCard(post, idx === 0)).join('');
+                blogContainer.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${gridHtml}
+                    </div>
+                `;
+            };
+
+            const loadNaverBlogPosts = async () => {
+                if (!blogContainer) return;
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timeoutId = controller ? setTimeout(() => controller.abort(), 4500) : null;
+
+                try {
+                    const response = await fetch('/api/blog', {
+                        method: 'GET',
+                        headers: { 'Accept': 'application/json' },
+                        signal: controller ? controller.signal : undefined
+                    });
+                    if (timeoutId) clearTimeout(timeoutId);
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    const data = await response.json();
+                    if (data && data.ok && Array.isArray(data.posts) && data.posts.length > 0) {
+                        renderBlogPosts(data.posts, true);
+                    } else {
+                        renderBlogPosts([FALLBACK_POST], false);
+                    }
+                } catch (err) {
+                    if (timeoutId) clearTimeout(timeoutId);
+                    renderBlogPosts([FALLBACK_POST], false);
+                }
+            };
+
+            loadNaverBlogPosts();
+
+            /* 6. FAQ Accordion */
             const accordionItems = document.querySelectorAll('.accordion-item');
             accordionItems.forEach(item => {
                 const trigger = item.querySelector('.accordion-trigger');
@@ -1719,7 +2075,7 @@
                 });
             });
 
-            /* 6. One-Click Phone Number Copy with Toast (iFrame-safe) */
+            /* 7. One-Click Phone Number Copy with Toast (iFrame-safe) */
             const copyButtons = document.querySelectorAll('[data-copy-phone]');
             const toast = document.getElementById('toast');
             let toastTimer = null;
