@@ -53,7 +53,8 @@ module.exports = async (req, res) => {
       const title = decodeEntities(extractTag(itemXml, 'title'));
       const rawLink = extractTag(itemXml, 'link');
       const link = rawLink ? rawLink.split('?')[0] : `https://blog.naver.com/${BLOG_ID}`;
-      const category = decodeEntities(extractTag(itemXml, 'category')) || '교육 칼럼';
+      const rawCategory = decodeEntities(extractTag(itemXml, 'category'));
+      const category = (!rawCategory || rawCategory === '낙서장') ? '교육 칼럼' : rawCategory;
       const pubDate = extractTag(itemXml, 'pubDate');
       const date = formatKstDate(pubDate);
 

@@ -251,7 +251,7 @@
     }
     </script>
 </head>
-<body class="antialiased selection:bg-navy selection:text-white pb-20 md:pb-0">
+<body class="antialiased selection:bg-navy selection:text-white pb-20 md:pb-0 break-keep">
 
     <!-- ==================== HEADER NAVIGATION ==================== -->
     <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderline transition-all duration-300">
@@ -1104,8 +1104,16 @@
                                 <td class="py-5 px-5 sm:px-8 text-charcoal font-semibold">제6772호</td>
                             </tr>
                             <tr class="hover:bg-ivory/70 transition-colors">
-                                <th scope="row" class="py-5 px-5 sm:px-8 bg-ivory font-bold text-navy align-top">위치</th>
-                                <td class="py-5 px-5 sm:px-8 text-charcoal">광주광역시 광산구 수완지구</td>
+                                <th scope="row" class="py-5 px-5 sm:px-8 bg-ivory font-bold text-navy align-top">위치 및 오시는 길</th>
+                                <td class="py-5 px-5 sm:px-8 text-charcoal">
+                                    <div class="font-semibold text-navy">광주광역시 광산구 장신로147번길 6-2 301호 (수완지구)</div>
+                                    <div class="mt-2">
+                                        <a href="https://naver.me/GNB5K5aI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#03C75A] text-white text-xs font-bold hover:bg-[#02b351] transition-colors shadow-sm">
+                                            <span>네이버 지도 길찾기</span>
+                                            <span aria-hidden="true">↗</span>
+                                        </a>
+                                    </div>
+                                </td>
                             </tr>
                             <tr class="hover:bg-ivory/70 transition-colors">
                                 <th scope="row" class="py-5 px-5 sm:px-8 bg-ivory font-bold text-navy align-top">대상 학년</th>
@@ -1172,7 +1180,7 @@
                                 <span class="text-xs sm:text-sm font-semibold text-gold-light tracking-[0.2em] uppercase">RUN MATH ACADEMY</span>
                             </h3>
                             <p class="text-sm sm:text-[15px] text-slate-400 mt-1.5">
-                                광주광역시 광산구 수완지구
+                                광주광역시 광산구 장신로147번길 6-2 301호 (수완지구)
                             </p>
                         </div>
 
@@ -1470,7 +1478,7 @@
                         런수학학원 <span class="text-xs font-semibold text-gold-light tracking-widest ml-1.5">RUN MATH ACADEMY</span>
                     </div>
                     <p class="text-sm text-slate-400">
-                        등록번호 제6772호 &nbsp;|&nbsp; 광주광역시 광산구 수완지구 &nbsp;|&nbsp; 상담 문의: <a href="tel:070-7798-1239" class="text-slate-200 hover:text-white transition-colors font-semibold">070-7798-1239</a>
+                        등록번호 제6772호 &nbsp;|&nbsp; 광주광역시 광산구 장신로147번길 6-2 301호 (수완지구) &nbsp;|&nbsp; 상담 문의: <a href="tel:070-7798-1239" class="text-slate-200 hover:text-white transition-colors font-semibold">070-7798-1239</a> &nbsp;|&nbsp; <a href="https://naver.me/GNB5K5aI" target="_blank" rel="noopener noreferrer" class="text-gold-light hover:underline font-semibold">네이버 지도 길찾기 ↗</a>
                     </p>
                 </div>
             </div>
@@ -1867,7 +1875,8 @@
             const renderSingleFeaturedLayout = (post) => {
                 const title = escapeHtml(stripTags(post.title || FALLBACK_POST.title));
                 const date = escapeHtml(formatBlogDate(post.date || post.pubDate) || FALLBACK_POST.date);
-                const category = escapeHtml(stripTags(post.category || '교육 칼럼'));
+                const rawCat = stripTags(post.category || '');
+                const category = escapeHtml((!rawCat || rawCat === '낙서장') ? '교육 칼럼' : rawCat);
                 const excerpt = escapeHtml(stripTags(post.excerpt || post.description || FALLBACK_POST.excerpt));
                 const link = sanitizeHref(post.link);
 
@@ -1951,7 +1960,8 @@
             const renderPostCard = (post, isFirst) => {
                 const title = escapeHtml(stripTags(post.title || '런수학 교육 칼럼'));
                 const date = escapeHtml(formatBlogDate(post.date || post.pubDate));
-                const category = escapeHtml(stripTags(post.category || '교육 칼럼'));
+                const rawCat = stripTags(post.category || '');
+                const category = escapeHtml((!rawCat || rawCat === '낙서장') ? '교육 칼럼' : rawCat);
                 const excerpt = escapeHtml(stripTags(post.excerpt || post.description || '광주 수완지구 런수학학원 공식 블로그 칼럼입니다.'));
                 const link = sanitizeHref(post.link);
 
