@@ -169,7 +169,7 @@ table.t30 tr.wr td.lo{color:var(--ink);font-weight:800;}
 .qno{font-size:11.5px;font-weight:800;width:24px;height:24px;border:1.2px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:0 0 24px;}
 .qt{font-size:10.5px;font-weight:600;color:var(--faint);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
 .cropbox{position:relative;background:#fff;min-height:56px;}
-.cropimg{display:block;width:100%;height:auto;background:#fff;}
+.cropimg{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;background:#fff;}
 .crop-ph{display:flex;align-items:center;justify-content:center;min-height:110px;font-size:11px;color:var(--faint);letter-spacing:-.1px;}
 .crop-cap{padding:9px 16px 0;font-size:11.8px;line-height:1.68;color:var(--ink2);word-break:keep-all;}
 .crop-cap b{color:var(--ink);font-weight:700;}
@@ -223,6 +223,7 @@ table.plan td.wk{font-weight:800;color:var(--ink);}
 .docfoot .r{text-align:right;}
 
 /* ---------- 편집 가능 문구 ---------- */
+.edwrap{position:relative;}
 .ed{position:relative;border:1.5px dashed var(--dash);background:var(--paper);padding:12px 15px;outline:none;border-radius:0;}
 .ed:focus{border-color:var(--cobalt);border-style:solid;background:#fff;}
 .ed-tag{position:absolute;top:-8px;left:12px;background:var(--cream);padding:0 7px;font-size:9px;font-weight:600;letter-spacing:1px;color:#68789F;}
@@ -911,7 +912,7 @@ table.plan td.wk{font-weight:800;color:var(--ink);}
     h += '<div class="books">'
       + '<div><div class="lb">교재</div><div class="vv">' + (esc(books.book || '') || '–') + '</div></div>'
       + '<div><div class="lb">과제</div><div class="vv">' + (esc(books.task || '') || '–') + '</div></div>'
-      + '<div><div class="lb">다음 목표</div>' + editable('goal', 'book', { tag: '고칠 수 있음 · 자동 계산', empty: '다음 목표를 눌러 작성하세요' }) + '</div>'
+      + '<div><div class="lb">다음 목표</div>' + editable('goal', 'book', { tag: '다음 목표 · 자동 계산', empty: '다음 목표를 눌러 작성하세요' }) + '</div>'
       + '</div>';
 
     h += '<div class="rx-mgr"><b>담당쌤 관리</b>· 위 처방은 담당쌤이 매주 확인하고, 4주 뒤 같은 지표로 다시 점검해 다음 리포트에 반영합니다.</div>';
