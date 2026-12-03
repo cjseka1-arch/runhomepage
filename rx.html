@@ -322,8 +322,12 @@ table.plan td.wk{font-weight:800;color:var(--ink);}
   }
 
   function okOf(v) {
+    if (v === true || v === 1) return '○';
+    if (v === false || v === 0) return '×';
     var t = (v === null || v === undefined ? '' : String(v)).trim();
     if (!t) return '';
+    if (t === 'true') return '○';
+    if (t === 'false') return '×';
     if (/^(○|O|o|0|정답|맞음|맞힘|정)$/.test(t)) return '○';
     if (/^(×|x|X|오답|틀림|틀|부)$/.test(t)) return '×';
     return '';
