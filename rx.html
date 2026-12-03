@@ -239,7 +239,7 @@ table.plan td.wk{font-weight:800;color:var(--ink);}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#15191F;color:#fff;font-size:12.5px;font-weight:700;padding:11px 18px;opacity:0;pointer-events:none;transition:.22s;z-index:50;}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 
-@media (max-width:1120px){
+@media screen and (max-width:1120px){
   .page{width:100%;}
   .appbar,.ctx,.panel,.guide,.doc{padding-left:22px;padding-right:22px;}
   .t30wrap{flex-direction:column;}
@@ -256,6 +256,8 @@ table.plan td.wk{font-weight:800;color:var(--ink);}
   .ed-tag{display:none !important;}
   .sec{break-inside:auto;}
   tr,table,.qcard,.cmt,.big{break-inside:avoid;}
+  .qgrid{grid-template-columns:1fr 1fr !important;}
+  .cropimg{max-height:250px;}
   .sec-head{break-after:avoid;}
 }
 
