@@ -422,10 +422,18 @@ body.editing .cmt .ed{padding:8px 10px;}
 
   /* ---------------- helpers ---------------- */
   function esc(s) {
-    return (s === null || s === undefined ? '' : String(s))
+    return (s === null || s === undefined ? '' : trimDec(String(s)))
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function clean(v) { return (v === null || v === undefined) ? '' : String(v).replace(/\s+/g, ' ').trim(); }
+  function clean(v) { return (v === null || v === undefined) ? '' : trimDec(String(v)).replace(/\s+/g, ' ').trim(); }
+  /* 긴 소수(64.1999999999999)는 한 자리까지만 남긴다 */
+  function trimDec(t) {
+    return String(t).replace(/\d+\.\d{3,}/g, function (m) {
+      var v = Math.round(Number(m) * 10) / 10;
+      if (!isFinite(v)) return m;
+      return (v % 1 === 0) ? String(v) : v.toFixed(1);
+    });
+  }
   function normText(t) {
     return (t === null || t === undefined ? '' : String(t)).replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   }
@@ -569,7 +577,7 @@ body.editing .cmt .ed{padding:8px 10px;}
     });
     var units = unitOrder.map(function (un) {
       var u = unitMap[un];
-      return { name: u.name, total: u.total, correct: u.correct, pts: u.pts, loss: u.loss, rate: Math.round(u.correct / u.total * 100) };
+      return { name: u.name, total: u.total, correct: u.correct, pts: Math.round(u.pts * 10) / 10, loss: Math.round(u.loss * 10) / 10, rate: Math.round(u.correct / u.total * 100) };
     });
 
     var levels = [];
@@ -660,9 +668,9 @@ body.editing .cmt .ed{padding:8px 10px;}
   /* -------- 01 시험 전체 분석 (시험지 자체 분석) -------- */
   function buildExam(raw, items, units, levels, full) {    var top = items.filter(function (it) { return it.level === '상'; });
     var base = items.filter(function (it) { return it.level === '상' ? false : true; });
-    var topPts = top.reduce(function (a, b) { return a + b.point; }, 0);
-    var basePts = base.reduce(function (a, b) { return a + b.point; }, 0);
-    var ptsSum = topPts + basePts;
+    var topPts = Math.round(top.reduce(function (a, b) { return a + b.point; }, 0) * 10) / 10;
+    var basePts = Math.round(base.reduce(function (a, b) { return a + b.point; }, 0) * 10) / 10;
+    var ptsSum = Math.round((topPts + basePts) * 10) / 10;
     var topNos = top.map(function (it) { return it.no; });
     var share = ptsSum ? topPts / ptsSum : 0;
 
