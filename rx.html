@@ -750,7 +750,7 @@ body.editing .cmt .ed{padding:8px 10px;}
   /* 01 시험 전체 분석 */
   function sec1() {
     var ex = REP.exam;
-    var h = '<section class="sec" id="sec1">' + secHead('01', '시험 전체 분석', '학생 이름 없이 시험지 자체를 분석했습니다');
+    var h = '<section class="sec" id="sec1">' + secHead('01', '시험 전체 분석', '출제 비중 · 배점 · 변별 문항');
     h += '<div class="verdict"><div class="vk">결론부터 말하자면,</div>' + editable('examHeadline', 'vtext', ex.headline) + '</div>';
 
     h += '<div class="sub2"><div class="lvbox"><div class="lb">종합 난이도</div><div class="vv">' + esc(ex.level) + '</div>'
