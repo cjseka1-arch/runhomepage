@@ -798,7 +798,8 @@ body.editing .cmt .ed{padding:8px 10px;}
     var items = REP.items || [];
     if (!items.length) return '';
     var h = '<section class="sec" id="secB2">' + secHead('02', '문항별 난이도 흐름', '1~' + items.length + '번 난이도');
-    h += '<div class="board">';
+    var cols = Math.min(items.length, 21);
+    h += '<div class="board" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">';
     items.forEach(function (it) {
       var lv = it.level || '';
       h += '<div class="tile' + (lv === '상' ? ' no' : '') + '"><span class="n">' + (it.no < 10 ? '0' : '') + it.no + '</span>'
