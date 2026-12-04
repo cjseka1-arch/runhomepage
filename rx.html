@@ -415,6 +415,7 @@ body.editing .cmt .ed{padding:8px 10px;}
   var MODE = qs.get('mode') === 'print' ? 'print' : 'edit';
   var REP = null, EDITS = {}, DEFAULTS = {}, PHOTO_CACHE = {}, DIRTY = false;
   var IS_MID = true;   /* 중등(성취도 A~E) = true, 고등(5등급제) = false */
+  var IS_BLANK = false; /* 백지 시험지(학생 풀이·채점 없음) 분석이면 true */
 
   var page = document.getElementById('page');
   var toastEl = document.getElementById('toast');
@@ -630,12 +631,30 @@ body.editing .cmt .ed{padding:8px 10px;}
       score: { raw: rawScore, full: full, loss: lossTotal, correct: correctCount, total: total, rate: rate, parts: parts },
       units: units, levels: levels, items: items, mistakes: mistakes, reads: reads,
       exam: exam,
+      blank: blankOf(raw),
       summary: clean(raw.summary),
       comment: clean(raw.comment),
       verdict: exam.verdict,
       photos: d.photos || [], edits: d.edits || {}
     };
     return rep;
+  }
+
+  /* 백지 시험지 — 학생 풀이·채점 표시가 없어 시험지 자체만 분석한 경우 */
+  function blankOf(raw) {
+    var b = (raw && raw.blank) || {};
+    var tough = [];
+    (b.tough || []).forEach(function (t) {
+      if (!t) return;
+      var no = parseInt(t.no, 10);
+      if (!isFinite(no)) return;
+      tough.push({ no: no, why: clean(t.why), trap: clean(t.trap) });
+    });
+    return {
+      isBlank: (b.isBlank === true) || String((raw && raw.mode) || '').toLowerCase() === 'blank',
+      level: clean(b.level), overall: clean(b.overall), flow: clean(b.flow),
+      tough: tough, intent: (b.intent || []).map(clean).filter(Boolean), note: clean(b.note)
+    };
   }
 
   /* -------- 01 시험 전체 분석 (시험지 자체 분석) -------- */
@@ -714,6 +733,7 @@ body.editing .cmt .ed{padding:8px 10px;}
     var src = data.data || data;
     var sraw = src.raw || {}, smeta = src.meta || {};
     IS_MID = stageOf([sraw.gradeHint, sraw.examTitle, sraw.examRange, sraw.schoolLevel, smeta.range, smeta.examTitle].join(' ')) === 'mid';
+    IS_BLANK = String(sraw.mode || '').toLowerCase() === 'blank' || !!(sraw.blank && sraw.blank.isBlank === true);
     REP = buildReport(src);
     EDITS = (data.data && data.data.edits) || data.edits || {};
     REP.savedAt = data.savedAt || (data.data && data.data.savedAt) || '';
@@ -769,7 +789,66 @@ body.editing .cmt .ed{padding:8px 10px;}
   }
 
   function docHtml() {
+    if (IS_BLANK) return headHtml() + sec1() + secB2() + secB3() + secB4() + secBNote() + footHtml();
     return headHtml() + sec1() + sec2() + sec3() + sec4() + sec5() + sec6() + sec7() + footHtml();
+  }
+
+  /* ---- 백지 시험지: 02 문항별 난이도 흐름 ---- */
+  function secB2() {
+    var items = REP.items || [];
+    if (!items.length) return '';
+    var h = '<section class="sec" id="secB2">' + secHead('02', '문항별 난이도 흐름', '1~' + items.length + '번 난이도');
+    h += '<div class="board">';
+    items.forEach(function (it) {
+      var lv = it.level || '';
+      h += '<div class="tile' + (lv === '상' ? ' no' : '') + '"><span class="n">' + (it.no < 10 ? '0' : '') + it.no + '</span>'
+        + '<span class="s">' + esc(lv || '·') + '</span></div>';
+    });
+    h += '</div><div class="legend">'
+      + '<span class="it"><span class="boxx">상</span>상 난이도 ' + items.filter(function (x) { return x.level === '상'; }).length + '</span>'
+      + '<span class="it"><span class="boxx">중</span>중 난이도 ' + items.filter(function (x) { return x.level === '중'; }).length + '</span>'
+      + '<span class="it"><span class="boxx">하</span>하 난이도 ' + items.filter(function (x) { return x.level === '하'; }).length + '</span>'
+      + '<span class="sp">번호 아래 글자가 그 문항의 난이도입니다.</span></div>';
+    if (REP.blank && REP.blank.flow) h += '<div class="lead" style="padding:20px 0 0">' + esc(REP.blank.flow) + '</div>';
+    return h + '</section>';
+  }
+
+  /* ---- 백지 시험지: 03 가장 어려운 문항 ---- */
+  function secB3() {
+    var list = (REP.blank || {}).tough || [];
+    if (!list.length) return '';
+    var h = '<section class="sec" id="secB3">' + secHead('03', '가장 어려운 문항', list.length + '문항');
+    h += '<div class="qgrid">';
+    list.forEach(function (x) {
+      var it = (REP.items || []).filter(function (y) { return y.no === x.no; })[0] || {};
+      h += '<article class="qc"><div class="qhead"><span class="qno">' + (x.no < 10 ? '0' : '') + x.no + '</span>'
+        + '<span class="qmeta">' + esc([it.unit, it.level ? it.level + ' 난이도' : '', it.kind].filter(Boolean).join(' · ')) + '</span></div>'
+        + '<div class="qlines" style="padding:14px 16px 16px">'
+        + '<div class="qline trap"><span class="lk">[왜 어려운가]</span><div class="lv2">' + esc(x.why) + '</div></div>'
+        + (x.trap ? '<div class="qline key"><span class="lk">[걸리기 쉬운 부분]</span><div class="lv2">' + esc(x.trap) + '</div></div>' : '')
+        + '</div></article>';
+    });
+    return h + '</div></section>';
+  }
+
+  /* ---- 백지 시험지: 04 출제 의도·함정 ---- */
+  function secB4() {
+    var arr = (REP.blank || {}).intent || [];
+    if (!arr.length) return '';
+    var h = '<section class="sec" id="secB4">' + secHead('04', '출제 의도 · 함정', arr.length + '가지');
+    h += '<div class="buls">';
+    arr.forEach(function (t, i) { h += '<div class="bul"><i>0' + (i + 1) + '</i><div>' + esc(t) + '</div></div>'; });
+    return h + '</div></section>';
+  }
+
+  /* ---- 백지 시험지: 05 마지막 안내 ---- */
+  function secBNote() {
+    var note = (REP.blank || {}).note || '학생이 푼 시험지가 아니라 백지 시험지를 가져와서, 이 시험지 자체에 대해서만 분석할 수 있었습니다. 다음에는 풀이한 시험지를 가져오면 어디서 점수를 잃었는지까지 정리해 드리겠습니다.';
+    var h = '<section class="sec" id="secB5">' + secHead('05', '런수학 한마디', '이번 분석의 범위');
+    h += '<div style="border-top:2px solid var(--burg);border-bottom:1px solid var(--line);padding:22px 0 20px">' + editable('blankNote', 'lead', note) + '</div>';
+    h += '<div class="fnote">※ 이번 분석지는 문제와 배점만 보고 시험지 자체를 정리한 것입니다. 학생의 풀이·채점 표시가 없어 개인별 오답과 감점은 넣지 않았습니다.<br>'
+      + '※ 모든 수치는 시험지에 인쇄된 배점과 문항 수로만 계산했습니다.</div>';
+    return h + '</section>';
   }
 
   function headHtml() {
