@@ -1122,7 +1122,6 @@ body.editing .cmt .ed{padding:8px 10px;}
     el.textContent = text || '';
   }
   function saveNow(silent) {
-    if (!document.body.classList.contains('editing')) return Promise.resolve();
     var edits = collectDiff();
     setState('저장 중…');
     return fetch(API, {
@@ -1141,7 +1140,8 @@ body.editing .cmt .ed{padding:8px 10px;}
       })
       .catch(function (e) {
         setState('저장하지 못했습니다', true);
-        if (!silent) toast('저장하지 못했습니다 — ' + (e && e.message ? e.message : '연결을 확인해 주세요'));
+        DIRTY = true;
+        toast('저장하지 못했습니다 — ' + (e && e.message ? e.message : '연결을 확인해 주세요'));
       });
   }
   function setEditing(on) {
@@ -1181,7 +1181,8 @@ body.editing .cmt .ed{padding:8px 10px;}
       }
       if (t.id === 'btnSave') { saveNow(); }
       if (t.id === 'btnDone') {
-        saveNow(true).then(function () { setEditing(false); });
+        saveNow(true);
+        setEditing(false);
       }
       if (t.id === 'btnReset') {
         var els = page.querySelectorAll('[data-k]');
