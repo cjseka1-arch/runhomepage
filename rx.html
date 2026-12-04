@@ -479,7 +479,8 @@ body.editing .cmt .ed{padding:8px 10px;}
   /* ---------------- 중등/고등 구분 ---------------- */
   function stageOf(t) {
     var s = String(t || '');
-    if (/고\s*[123]|고등|고교/.test(s)) return 'high';
+    /* '최고 1등급' 같은 문구를 고등으로 오인하지 않도록 고1~고3은 앞에 글자가 붙지 않을 때만 */
+    if (/(?:^|[^가-힣A-Za-z0-9])고\s*[123]|고등|고교/.test(s)) return 'high';
     return 'mid';
   }
   function exLabel(midTxt, highTxt) { return IS_MID ? midTxt : highTxt; }
