@@ -917,7 +917,7 @@ body.editing .cmt .ed{padding:8px 10px;}
       var key = it.keyIdea || KEY[it.type] || '';
       h += '<article class="qc">'
         + '<div class="qhead"><span class="qno">' + (it.no < 10 ? '0' : '') + it.no + '</span>'
-        + '<span class="qmeta">' + esc([it.unit, it.level ? it.level + ' 난이도' : ''].filter(Boolean).join(' · ')) + '</span>'
+        + '<span class="qmeta">' + esc([it.unit, it.level ? it.level + ' 난이도' : '', it.my ? '내 답 ' + it.my : ''].filter(Boolean).join(' · ')) + '</span>'
         + '<span class="qloss">−' + num(it.loss) + '점</span></div>'
         + '<div class="qim">';
       if (it.img >= 0 && it.box) {
