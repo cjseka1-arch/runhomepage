@@ -75,7 +75,7 @@ body.editing .editbar{display:flex;}
 /* 01 결론 */
 .verdict{border-left:3px solid var(--burg);padding:2px 0 4px 20px;margin-bottom:30px;}
 .verdict .vk{font-size:10.5px;font-weight:800;letter-spacing:2px;color:var(--burg);margin-bottom:10px;}
-.verdict p{font-size:32px;font-weight:800;line-height:1.4;letter-spacing:-1.3px;color:var(--ink);word-break:keep-all;}
+.verdict p,.verdict .vtext{font-size:32px;font-weight:800;line-height:1.4;letter-spacing:-1.3px;color:var(--ink);word-break:keep-all;}
 
 .sub2{display:grid;grid-template-columns:250px 1fr;gap:0 40px;border-top:1px solid var(--line2);padding-top:18px;}
 .lvbox .lb{font-size:9.5px;font-weight:800;letter-spacing:1.6px;color:var(--faint);}
@@ -283,7 +283,7 @@ body.editing .cmt .ed{padding:8px 10px;}
   .page{width:100%;}
   .topbar,.editbar,.doc{padding-left:26px;padding-right:26px;}
   .mast h1 .t2{font-size:40px;}
-  .verdict p{font-size:26px;}
+  .verdict p,.verdict .vtext{font-size:26px;}
   .board{grid-template-columns:repeat(11,1fr);}
   .qgrid{grid-template-columns:1fr;}
 }
@@ -325,7 +325,7 @@ body.editing .cmt .ed{padding:8px 10px;}
   .sec-h h2{font-size:17.5px;}
   .sec-h .aside{flex:1 1 100%;margin-left:0;font-size:10px;}
   .verdict{padding-left:13px;margin-bottom:22px;}
-  .verdict p{font-size:21px;line-height:1.5;letter-spacing:-.7px;}
+  .verdict p,.verdict .vtext{font-size:21px;line-height:1.5;letter-spacing:-.7px;}
   .verdict .vk{font-size:9.5px;letter-spacing:1.4px;margin-bottom:8px;}
   .lvbox .vv{font-size:21px;}
   .buls .bul{font-size:12.8px;line-height:1.7;}
@@ -391,7 +391,7 @@ body.editing .cmt .ed{padding:8px 10px;}
   .sec{margin-top:30px;}
   .verdict,.qc,.rxc,.day,.cmt,.sgrid,.duo,.sub2,.days,.urow,.lv,.bigline{break-inside:avoid;}
   .qgrid{break-inside:auto;}
-  .verdict p{font-size:27px;}
+  .verdict p,.verdict .vtext{font-size:27px;}
   .sec-h{break-after:avoid;}
   .qgrid{grid-template-columns:1fr 1fr;}
   .qim img{max-height:212px;object-fit:contain;}
