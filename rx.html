@@ -381,20 +381,22 @@ body.editing .cmt .ed{padding:8px 10px;}
 
 /* ---------- 인쇄 (같은 화면, A4) ---------- */
 @media print{
-  @page{size:A4;margin:9mm;}
+  @page{size:A4;margin:10mm;}
   html,body{background:#fff;}
+  body{padding:0 5mm;}
   .page{width:100%;max-width:none;background:#fff;zoom:.66;}
   .topbar,.editbar,.toast{display:none !important;}
   .doc{padding:0;}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   body.editing .ed{border:none !important;background:transparent !important;padding:0 !important;}
-  .sec{margin-top:30px;}
+  .sec{margin-top:26px;}
   .verdict,.qc,.rxc,.day,.cmt,.sgrid,.duo,.sub2,.days,.urow,.lv,.bigline{break-inside:avoid;}
   .qgrid{break-inside:auto;}
   .verdict p,.verdict .vtext{font-size:27px;}
-  .sec-h{break-after:avoid;}
+  .sec-h{break-after:avoid;break-inside:avoid;}
+  #sec3{break-inside:avoid;}
   .qgrid{grid-template-columns:1fr 1fr;}
-  .qim img{max-height:212px;object-fit:contain;}
+  .qim img{max-height:212px;object-fit:contain;filter:grayscale(1) brightness(1.12) contrast(1.35);}
   .board{grid-template-columns:repeat(21,1fr);}
 }
 </style>
@@ -530,6 +532,28 @@ body.editing .cmt .ed{padding:8px 10px;}
     if (baseN) t = t.replace(/하·중 난이도\s*(\d+)\s*문항/g, function (m, d) { return Number(d) === baseN ? m : '하·중 난이도 ' + baseN + '문항'; });
     return t;
   }
+  /* 문항 배점 합계가 만점과 다르면 정답 문항의 배점을 1점씩 조정해 합계를 만점에 맞춘다.
+     오답 문항의 배점과 감점은 건드리지 않아 원점수와 감점 합계는 그대로다. */
+  function normalizePoints(items, full) {
+    var sum = items.reduce(function (a, b) { return a + b.point; }, 0);
+    var diff = Math.round((full - sum) * 10) / 10;
+    if (!diff) return;
+    var pool = items.filter(function (it) { return it.ok !== '×'; });
+    if (!pool.length) return;
+    var step = diff > 0 ? 1 : -1;
+    var guard = 0;
+    while (diff !== 0 && guard++ < 500) {
+      var moved = 0;
+      for (var i = 0; i < pool.length && diff !== 0; i++) {
+        var np = pool[i].point + step;
+        if (np < 1 || np > 10) continue;
+        pool[i].point = np;
+        diff -= step;
+        moved++;
+      }
+      if (!moved) break;
+    }
+  }
   /* ---------------- 데이터 ---------------- */
   function buildReport(d) {
     var raw = d.raw || {};
@@ -561,6 +585,7 @@ body.editing .cmt .ed{padding:8px 10px;}
     if (correctCount > total) correctCount = total;
     var full = Number(raw.fullScore);
     if (!isFinite(full) || full <= 0 || full > 200) full = 100;
+    normalizePoints(items, full);
     var lossTotal = items.length ? lossSum : (Number(raw.lossTotal) || 0);
     var rawScore = Math.round((full - lossTotal) * 10) / 10;
     if (rawScore < 0) rawScore = 0;
@@ -696,10 +721,11 @@ body.editing .cmt .ed{padding:8px 10px;}
     var points = (raw.examPoints || []).map(clean).filter(Boolean);
     if (!points.length) {
       if (base.length && top.length) {
-        points.push('하·중 난이도 <b>' + base.length + '문항 ' + basePts + '점</b>은 기본기로 확보되는 구간입니다. 이 구간에서 흔들리면 ' + exLabel('성취도가 먼저 내려갑니다.', '등급이 먼저 내려갑니다.'));
-        points.push('상 난이도 <b>' + top.length + '문항 ' + topPts + '점</b>이 실제 변별 구간입니다. ' + topNos.join(' · ') + '번이 여기에 모여 있습니다.');
+        points.push('배점은 하·중 난이도 <b>' + base.length + '문항 ' + basePts + '점</b>, 상 난이도 <b>' + top.length + '문항 ' + topPts + '점</b>으로 나뉩니다.');
       } else if (top.length) {
-        points.push('상 난이도 <b>' + top.length + '문항 ' + topPts + '점</b>이 변별 구간입니다. ' + topNos.join(' · ') + '번입니다.');
+        points.push('상 난이도 <b>' + top.length + '문항 ' + topPts + '점</b>이 시험의 전부입니다. ' + topNos.join(' · ') + '번입니다.');
+      } else {
+        points.push('전 문항이 하·중 난이도 <b>' + base.length + '문항 ' + basePts + '점</b>으로 구성됐습니다.');
       }
       if (sorted.length) {
         var s2 = sorted[1] ? ' ' + sorted[1].name + ' ' + sorted[1].pts + '점이 뒤를 잇고,' : '';
@@ -1003,14 +1029,11 @@ body.editing .cmt .ed{padding:8px 10px;}
         + '<span class="track"><span class="fill" style="display:block;width:' + Math.max(2, lv.rate) + '%"></span></span>'
         + '<span class="pc">' + lv.rate + '<small>%</small></span><span class="ct">' + lv.correct + ' / ' + lv.n + '</span></div>';
     });
-    var topLv = (REP.levels || []).filter(function (x) { return x.lv === '상'; })[0];
-    if (topLv) {
-      var lost = topLv.n - topLv.correct;
-      var lossAll = REP.items.reduce(function (a, b) { return a + (b.loss || 0); }, 0);
-      var lossTop = REP.items.filter(function (b) { return b.level === '상' && b.ok === '×'; }).reduce(function (a, b) { return a + (b.loss || 0); }, 0);
-      var where = (lossAll && lossTop === lossAll) ? '<b>감점 ' + num(lossAll) + '점 전부</b>가 상 난이도에서 나왔습니다.' : '<b>감점 ' + num(lossTop) + '점</b>이 상 난이도에서 나왔습니다.';
-      h += '<p class="note">' + where + ' 상 ' + topLv.n + '문항 중 ' + lost + '문항이 오답입니다.</p>';
-    }
+    var lost = units.filter(function (u) { return u.total > u.correct; })
+      .sort(function (a, b) { return b.pts - a.pts; })
+      .map(function (u) { return '<b>' + esc(u.name) + '</b> ' + u.total + '문항 중 ' + (u.total - u.correct) + '문항'; });
+    if (lost.length) h += '<p class="note">단원별 오답은 ' + lost.join(', ') + '입니다. 나머지 단원은 모두 맞혔습니다.</p>';
+    else h += '<p class="note">모든 단원에서 오답이 없습니다.</p>';
     return h + '</div></div></section>';
   }
 
@@ -1111,20 +1134,6 @@ body.editing .cmt .ed{padding:8px 10px;}
     var mk = REP.mistakes || [];
     if (!mk.length) return '';
     var h = '<section class="sec" id="sec6">' + secHead('06', '이번 시험 처방', '등원 후 3일 · 수업 시간 안에서 진행');
-
-    mk.slice(0, 3).forEach(function (x, i) {
-      var dfltFix = x.fix || FIX[x.type] || '';
-      var assign = x.assign || '8문항 · 수업 중 풀이';
-      h += '<div class="rxc' + (i === 1 ? ' d2' : (i === 2 ? ' d3' : '')) + '">'
-        + '<div class="lft"><span class="dayb">' + (i + 1) + '일차 처방</span>'
-        + '<div class="ty">' + esc(x.type) + '</div>'
-        + '<div class="mt">감점 <b>' + x.points + '점</b> · ' + x.count + '문항' + (x.items.length ? ' · ' + x.items.join(' · ') + '번' : '') + '</div></div>'
-        + '<div class="steps">'
-        + '<div class="stp"><div class="k"><i>01</i>진단</div><div class="v">' + esc(midText(x.symptom || (DIAG[x.type] || function (y) { return y.items.join(' · ') + '번'; })(x))) + '</div></div>'
-        + '<div class="stp"><div class="k"><i>02</i>훈련</div>' + editable('fix' + i, 'v', midText(dfltFix)) + '</div>'
-        + '<div class="stp"><div class="k"><i>03</i>배정</div><div class="v"><b>' + esc(assign.split(' · ')[0]) + '</b> · ' + esc(assign.split(' · ').slice(1).join(' · ') || '수업 중 풀이') + '</div></div>'
-        + '</div></div>';
-    });
 
     h += '<div class="daysh"><span class="t">등원 후 3일 집중 처방</span><span class="x">하루 8문항 · 수업 시간 안에서</span></div>';
     h += '<div class="days">';
