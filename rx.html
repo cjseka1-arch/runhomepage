@@ -128,7 +128,7 @@ body.editing .editbar{display:flex;}
 .donutwrap{position:relative;width:112px;height:112px;margin:0 auto;}
 .donut{width:112px;height:112px;display:block;}
 .donut .tr{fill:none;stroke:#EAE3D3;stroke-width:7;}
-.donut .va{fill:none;stroke:var(--burg);stroke-width:7;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:56px 56px;}
+.donut .va{fill:none;stroke:var(--burg);stroke-width:7;stroke-linecap:butt;}
 .donutwrap .cen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
 .donutwrap .big{font-size:31px;font-weight:900;letter-spacing:-1.4px;line-height:1;color:var(--burg);}
 .donutwrap .big small{font-size:12px;font-weight:700;color:var(--muted);margin-left:1px;}
@@ -260,7 +260,6 @@ body.editing .editbar{display:flex;}
 .cmt .body{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-top:22px;}
 .cmt .body p{font-size:14.5px;line-height:1.9;color:var(--ink2);letter-spacing:-.3px;word-break:keep-all;max-width:700px;white-space:pre-wrap;}
 .cmt .ed{font-size:14.5px;line-height:1.9;color:var(--ink2);letter-spacing:-.3px;word-break:keep-all;max-width:700px;white-space:pre-wrap;}
-.seal{flex:0 0 auto;width:66px;height:66px;border:2px solid var(--burg);color:var(--burg);font-size:13px;font-weight:900;letter-spacing:2px;display:flex;align-items:center;justify-content:center;}
 .fnote{margin-top:14px;font-size:10.5px;color:var(--faint);line-height:1.8;letter-spacing:-.1px;}
 .docfoot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;color:var(--muted);line-height:1.8;}
 .docfoot b{color:var(--ink);font-weight:700;}
@@ -345,7 +344,6 @@ body.editing .cmt .ed{padding:8px 10px;}
   .sgrid>div+div{border-left:1px solid var(--line2);}
   .sgrid>div:nth-child(3){grid-column:1/-1;border-left:none;border-top:1px solid var(--line2);}
   .donutwrap,.donut{width:92px;height:92px;}
-  .donut .va{transform-origin:46px 46px;}
   .donutwrap .big{font-size:25px;}
   .dedh .nu{font-size:25px;}
   .board{grid-template-columns:repeat(7,1fr);gap:4px;}
@@ -374,7 +372,6 @@ body.editing .cmt .ed{padding:8px 10px;}
   .cmt .bigline{font-size:20px;line-height:1.5;letter-spacing:-.7px;}
   .cmt .body{display:block;margin-top:16px;}
   .cmt .body p,.cmt .ed{font-size:13px;line-height:1.85;}
-  .seal{width:54px;height:54px;font-size:11px;margin-top:16px;}
   .fnote{font-size:9.5px;}
   .docfoot{display:block;font-size:10px;}
   .docfoot .r{text-align:left;margin-top:6px;}
@@ -417,6 +414,7 @@ body.editing .cmt .ed{padding:8px 10px;}
   var ROW = parseInt(qs.get('row') || '', 10);
   var MODE = qs.get('mode') === 'print' ? 'print' : 'edit';
   var REP = null, EDITS = {}, DEFAULTS = {}, PHOTO_CACHE = {}, DIRTY = false;
+  var IS_MID = true;   /* 중등(성취도 A~E) = true, 고등(5등급제) = false */
 
   var page = document.getElementById('page');
   var toastEl = document.getElementById('toast');
@@ -477,6 +475,43 @@ body.editing .cmt .ed{padding:8px 10px;}
     var e = EDITS[key];
     if (e !== null && e !== undefined && normText(e) !== '') return String(e);
     return dflt || '';
+  }
+  /* ---------------- 중등/고등 구분 ---------------- */
+  function stageOf(t) {
+    var s = String(t || '');
+    if (/고\s*[123]|고등|고교/.test(s)) return 'high';
+    return 'mid';
+  }
+  function exLabel(midTxt, highTxt) { return IS_MID ? midTxt : highTxt; }
+  /* 중등 시험에는 등급이 없다 — 화면에 나가는 문구에서 등급 표현을 성취도/상위권으로 바꾼다 */
+  function midText(v) {
+    var t = (v === null || v === undefined) ? '' : String(v);
+    if (!IS_MID || !t) return t;
+    t = t.replace(/기본 점수와 1등급 구간/g, '기본 점수와 상위권(A) 구간');
+    t = t.replace(/1등급 구간/g, '성취도 A 구간');
+    t = t.replace(/1등급 변별 구간/g, '성취도 A 변별 구간');
+    t = t.replace(/1등급을 가른/g, '상위권을 가른');
+    t = t.replace(/1등급이 갈린/g, '상위권이 갈린');
+    t = t.replace(/1등급은/g, '성취도 A는');
+    t = t.replace(/등급을 가른/g, '상위권을 가른');
+    t = t.replace(/등급이 갈린/g, '상위권이 갈린');
+    t = t.replace(/등급을 갈랐/g, '상위권을 갈랐');
+    t = t.replace(/등급이 먼저 내려갑니다/g, '성취도가 먼저 내려갑니다');
+    t = t.replace(/등급컷/g, '성취도 A 기준');
+    t = t.replace(/1등급/g, '성취도 A');
+    t = t.replace(/5등급제/g, '성취도 A');
+    t = t.replace(/등급은/g, '상위권은');
+    t = t.replace(/등급이/g, '성취도가');
+    t = t.replace(/등급을/g, '상위권을');
+    t = t.replace(/등급/g, '성취도');
+    return t;
+  }
+  /* 시트에 적힌 학생을 '이 학생'으로 가리키면 이름으로 바꾼다 */
+  function nameText(v) {
+    var t = (v === null || v === undefined) ? '' : String(v);
+    var nm = clean((REP && REP.meta && REP.meta.student) || '');
+    if (!nm) return t;
+    return t.replace(/이 학생/g, nm + ' 학생');
   }
   /* 시트 문구에 적힌 문항 수가 실제 채점 결과와 어긋나면 실제 값으로 맞춘다 */
   function fixCounts(text, baseN, topN) {
@@ -621,7 +656,7 @@ body.editing .cmt .ed{padding:8px 10px;}
 
     var headline = clean(raw.examHeadline);
     if (!headline) {      if (topNos.length && base.length) {
-        headline = '‘기본 점수 ' + basePts + '점은 잡아 주고, 1등급은 상 난이도 ' + top.length + '문항에서 가른 시험’';
+        headline = '‘기본 점수 ' + basePts + '점은 잡아 주고, ' + exLabel('성취도 A는', '1등급은') + ' 상 난이도 ' + top.length + '문항에서 가른 시험’';
       } else if (topNos.length) {
         headline = '‘상 난이도 ' + top.length + '문항 ' + topPts + '점이 성적을 가른 시험’';
       } else {
@@ -633,7 +668,7 @@ body.editing .cmt .ed{padding:8px 10px;}
     var points = (raw.examPoints || []).map(clean).filter(Boolean);
     if (!points.length) {
       if (base.length && top.length) {
-        points.push('하·중 난이도 <b>' + base.length + '문항 ' + basePts + '점</b>은 기본기로 확보되는 구간입니다. 이 구간에서 흔들리면 등급이 먼저 내려갑니다.');
+        points.push('하·중 난이도 <b>' + base.length + '문항 ' + basePts + '점</b>은 기본기로 확보되는 구간입니다. 이 구간에서 흔들리면 ' + exLabel('성취도가 먼저 내려갑니다.', '등급이 먼저 내려갑니다.'));
         points.push('상 난이도 <b>' + top.length + '문항 ' + topPts + '점</b>이 실제 변별 구간입니다. ' + topNos.join(' · ') + '번이 여기에 모여 있습니다.');
       } else if (top.length) {
         points.push('상 난이도 <b>' + top.length + '문항 ' + topPts + '점</b>이 변별 구간입니다. ' + topNos.join(' · ') + '번입니다.');
@@ -649,20 +684,24 @@ body.editing .cmt .ed{padding:8px 10px;}
     if (!divider.length) divider = topNos.slice();
 
     var tiers = (raw.tiers || []).map(function (t) {
-      return { label: clean(t.label), value: clean(t.range || t.value), note: clean(t.source || t.note), skill: clean(t.skill) };
+      var lab = clean(t.label);
+      if (IS_MID && /등급/.test(lab)) lab = /구간/.test(lab) ? '성취도 A 변별 구간' : '성취도 A';
+      return { label: lab, value: clean(t.range || t.value), note: clean(t.source || t.note), skill: clean(t.skill) };
     }).filter(function (t) { return t.label; });
     if (!tiers.length) {
       if (base.length) tiers.push({ label: '기본 점수', value: basePts + '점', note: '하·중 난이도 ' + base.length + '문항', skill: '정의·공식·기본 계산' });
-      if (top.length) tiers.push({ label: '1등급 구간', value: topPts + '점', note: '상 난이도 ' + top.length + '문항', skill: '조건 해석·검산·시간 배분' });
+      if (top.length) tiers.push({ label: exLabel('성취도 A 변별 구간', '1등급 변별 구간'), value: topPts + '점', note: '상 난이도 ' + top.length + '문항' + exLabel(' · 성취도 A(90점+)', ''), skill: '조건 해석·검산·시간 배분' });
     }
 
     var verdict = clean(raw.verdict);
     if (!verdict) {
-      if (base.length && top.length) verdict = '기본 점수는 하·중 난이도에서, 1등급은 상 난이도 ' + top.length + '문항에서 나옵니다.';
-      else verdict = '기본 점수는 기본기에서, 등급은 마지막 한두 문항에서 나옵니다.';
+      if (base.length && top.length) verdict = '기본 점수는 하·중 난이도에서, ' + exLabel('성취도 A는', '1등급은') + ' 상 난이도 ' + top.length + '문항에서 나옵니다.';
+      else verdict = '기본 점수는 기본기에서, ' + exLabel('성취도는', '등급은') + ' 마지막 한두 문항에서 나옵니다.';
     }
-    headline = fixCounts(headline, base.length, top.length);
-    verdict = fixCounts(verdict, base.length, top.length);
+    headline = fixCounts(midText(headline), base.length, top.length);
+    verdict = fixCounts(midText(verdict), base.length, top.length);
+    points = points.map(midText);
+    tiers.forEach(function (t) { t.note = midText(t.note); t.value = midText(t.value); });
 
     return {
       level: level, headline: headline, points: points, divider: divider, tiers: tiers,
@@ -671,7 +710,10 @@ body.editing .cmt .ed{padding:8px 10px;}
   }
 
   function boot(data) {
-    REP = buildReport(data.data || data);
+    var src = data.data || data;
+    var sraw = src.raw || {}, smeta = src.meta || {};
+    IS_MID = stageOf([sraw.gradeHint, sraw.examTitle, sraw.examRange, sraw.schoolLevel, smeta.range, smeta.examTitle].join(' ')) === 'mid';
+    REP = buildReport(src);
     EDITS = (data.data && data.data.edits) || data.edits || {};
     REP.savedAt = data.savedAt || (data.data && data.data.savedAt) || '';
     document.title = ((REP.meta && REP.meta.student) || '학생') + ' · 시험 분석지 · 런수학학원';
@@ -771,16 +813,16 @@ body.editing .cmt .ed{padding:8px 10px;}
     h += '</div>';
 
     if (ex.divider.length) {
-      h += '<div class="minihead"><span class="t">등급을 가른 문항</span><span class="x">상 난이도 · 배점이 큰 문항</span></div><div class="chips">';
+      h += '<div class="minihead"><span class="t">' + exLabel('상위권을 가른 문항', '1등급을 가른 문항') + '</span><span class="x">' + exLabel('상 난이도 · 배점이 큰 문항', '5등급제 · 상 난이도 · 배점이 큰 문항') + '</span></div><div class="chips">';
       REP.items.forEach(function (it) {
         if (ex.divider.indexOf(it.no) < 0) return;
         h += '<span class="chip">' + it.no + '</span>';
       });
-      h += '<span class="note">' + ex.divider.join(' · ') + '번 — 여기서 갈린 점수가 등급을 갈랐습니다.</span></div>';
+      h += '<span class="note">' + ex.divider.join(' · ') + '번 — 여기서 갈린 점수가 ' + exLabel('상위권을', '등급을') + ' 갈랐습니다.</span></div>';
     }
 
     if (ex.tiers.length) {
-      h += '<div class="minihead"><span class="t">기본 점수와 1등급 구간</span><span class="x">배점 기준</span></div>';
+      h += '<div class="minihead"><span class="t">' + exLabel('기본 점수와 상위권(A) 구간', '기본 점수와 1등급 구간') + '</span><span class="x">' + exLabel('배점 기준', '5등급제 · 배점 기준') + '</span></div>';
       h += '<div class="duo">';
       ex.tiers.forEach(function (t) {
         h += '<div><div class="lb">' + esc(t.label) + '</div><div class="vv">' + esc(t.value).replace(/점$/, '<small>점</small>') + '</div>'
@@ -792,7 +834,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         h += '<div class="split"><i style="width:' + (ex.basePts / tot * 100).toFixed(1) + '%;background:#7B2028"></i>'
           + '<i style="width:' + (ex.topPts / tot * 100).toFixed(1) + '%;background:#C6B49C"></i></div>'
           + '<div class="splitcap"><span class="it"><span class="sw" style="background:#7B2028"></span>기본 점수 ' + ex.basePts + '점</span>'
-          + '<span class="it"><span class="sw" style="background:#C6B49C"></span>1등급 구간 ' + ex.topPts + '점</span>'
+          + '<span class="it"><span class="sw" style="background:#C6B49C"></span>' + exLabel('성취도 A 구간', '1등급 구간') + ' ' + ex.topPts + '점</span>'
           + '<span style="margin-left:auto">배점 합 ' + tot + '점 기준</span></div>';
       }
     }
@@ -802,24 +844,25 @@ body.editing .cmt .ed{padding:8px 10px;}
   function sec2() {
     var s = REP.score || {};
     var wrong = s.total - s.correct;
-    var h = '<section class="sec" id="sec2">' + secHead('02', '이 학생 성적 요약', (s.total || 0) + '문항 중 ' + (s.correct || 0) + '문항 정답 · ' + wrong + '문항 오답');
+    var who = clean((REP.meta || {}).student);
+    var h = '<section class="sec" id="sec2">' + secHead('02', esc(who ? who + ' 학생 성적 요약' : '학생 성적 요약'), (s.total || 0) + '문항 중 ' + (s.correct || 0) + '문항 정답 · ' + wrong + '문항 오답');
 
     var dflt = '잃은 ' + num(s.loss) + '점은 기본기에서 나오지 않았습니다. 상 난이도 ' + REP.exam.topN + '문항에서 ' + REP.mistakes.reduce(function (a, b) { return a + b.count; }, 0) + '문항을 놓친 결과입니다.';
-    h += '<div class="lead">' + editable('summary', 'lead', fixCounts(REP.summary || dflt, REP.exam.baseN, null)) + '</div>';
+    h += '<div class="lead">' + editable('summary', 'lead', midText(nameText(fixCounts(REP.summary || dflt, REP.exam.baseN, null)))) + '</div>';
 
     h += '<div class="sgrid">';
     var pct = s.full ? Math.min(1, s.raw / s.full) : 0;
     var circ = 2 * Math.PI * 49;
     h += '<div><div class="donutwrap"><svg class="donut" viewBox="0 0 112 112">'
       + '<circle class="tr" cx="56" cy="56" r="49"></circle>'
-      + '<circle class="va" cx="56" cy="56" r="49" stroke-dasharray="' + (circ * pct).toFixed(1) + ' ' + circ.toFixed(1) + '"></circle>'
+      + '<circle class="va" cx="56" cy="56" r="49" transform="rotate(-90 56 56)" stroke-dasharray="' + (circ * pct).toFixed(1) + ' ' + circ.toFixed(1) + '"></circle>'
       + '</svg><div class="cen"><div class="big">' + num(s.raw) + '</div></div></div>'
       + '<div class="cap">원점수 · <b>' + (s.full || 100) + '점 만점</b></div></div>';
 
     var rpct = s.total ? s.correct / s.total : 0;
     h += '<div><div class="donutwrap"><svg class="donut" viewBox="0 0 112 112">'
       + '<circle class="tr" cx="56" cy="56" r="49"></circle>'
-      + '<circle class="va" cx="56" cy="56" r="49" stroke-dasharray="' + (circ * rpct).toFixed(1) + ' ' + circ.toFixed(1) + '"></circle>'
+      + '<circle class="va" cx="56" cy="56" r="49" transform="rotate(-90 56 56)" stroke-dasharray="' + (circ * rpct).toFixed(1) + ' ' + circ.toFixed(1) + '"></circle>'
       + '</svg><div class="cen"><div class="big">' + (s.rate || 0) + '<small>%</small></div></div></div>'
       + '<div class="cap">문항 정답률 · <b>' + (s.correct || 0) + ' / ' + (s.total || 0) + '</b></div></div>';
 
@@ -910,11 +953,12 @@ body.editing .cmt .ed{padding:8px 10px;}
   function sec5() {
     var wrong = (REP.items || []).filter(function (it) { return it.ok === '×'; });
     if (!wrong.length) return '';
-    var h = '<section class="sec" id="sec5">' + secHead('05', '개인 오답 문항', '틀린 ' + wrong.length + '문항 · 감점 ' + num(REP.score.loss) + '점');
+    var who5 = clean((REP.meta || {}).student);
+    var h = '<section class="sec" id="sec5">' + secHead('05', esc(who5 ? who5 + ' 학생 오답 문항' : '개인 오답 문항'), '틀린 ' + wrong.length + '문항 · 감점 ' + num(REP.score.loss) + '점');
     h += '<div class="qgrid">';
     wrong.forEach(function (it) {
-      var trap = it.trap || (TRAP[it.type] || '') + (it.reason ? ' 이 답안은 “' + it.reason + '”에서 멈췄습니다.' : '');
-      var key = it.keyIdea || KEY[it.type] || '';
+      var trap = midText(it.trap || (TRAP[it.type] || '') + (it.reason ? ' 이 답안은 “' + it.reason + '”에서 멈췄습니다.' : ''));
+      var key = midText(it.keyIdea || KEY[it.type] || '');
       h += '<article class="qc">'
         + '<div class="qhead"><span class="qno">' + (it.no < 10 ? '0' : '') + it.no + '</span>'
         + '<span class="qmeta">' + esc([it.unit, it.level ? it.level + ' 난이도' : '', it.my ? '내 답 ' + it.my : ''].filter(Boolean).join(' · ')) + '</span>'
@@ -979,8 +1023,8 @@ body.editing .cmt .ed{padding:8px 10px;}
         + '<div class="ty">' + esc(x.type) + '</div>'
         + '<div class="mt">감점 <b>' + x.points + '점</b> · ' + x.count + '문항<br>' + x.items.join(' · ') + '번</div></div>'
         + '<div class="steps">'
-        + '<div class="stp"><div class="k"><i>01</i>진단</div><div class="v">' + esc(x.symptom || (DIAG[x.type] || function (y) { return y.items.join(' · ') + '번'; })(x)) + '</div></div>'
-        + '<div class="stp"><div class="k"><i>02</i>훈련</div>' + editable('fix' + i, 'v', dfltFix) + '</div>'
+        + '<div class="stp"><div class="k"><i>01</i>진단</div><div class="v">' + esc(midText(x.symptom || (DIAG[x.type] || function (y) { return y.items.join(' · ') + '번'; })(x))) + '</div></div>'
+        + '<div class="stp"><div class="k"><i>02</i>훈련</div>' + editable('fix' + i, 'v', midText(dfltFix)) + '</div>'
         + '<div class="stp"><div class="k"><i>03</i>배정</div><div class="v"><b>' + esc(assign.split(' · ')[0]) + '</b> · ' + esc(assign.split(' · ').slice(1).join(' · ') || '수업 중 풀이') + '</div></div>'
         + '</div></div>';
     });
@@ -1006,12 +1050,13 @@ body.editing .cmt .ed{padding:8px 10px;}
 
   /* 07 런수학 한마디 */
   function sec7() {
-    var dflt = REP.comment || '기본기는 이미 서 있습니다. 남은 것은 조건을 확인하고 계산을 검산하는 습관 하나입니다.';
-    var verdict = REP.verdict || REP.exam.verdict;
-    var h = '<section class="sec" id="sec7">' + secHead('07', '런수학 한마디', '시험 전체와 이 학생을 함께 본 마무리');
-    h += '<div class="cmt"><div class="bigline">' + esc(verdict).replace('기본 점수는', '<b>기본 점수는</b>').replace('1등급은', '<b>1등급은</b>') + '</div>'
-      + '<div class="body"><div style="flex:1">' + editable('comment', 'body', dflt) + '</div>'
-      + '<div class="seal">런수학</div></div></div>';
+    var who7 = clean((REP.meta || {}).student);
+    var dflt = midText(nameText(REP.comment || '기본기는 이미 서 있습니다. 남은 것은 조건을 확인하고 계산을 검산하는 습관 하나입니다.'));
+    var verdict = midText(nameText(REP.verdict || REP.exam.verdict));
+    var vTxt = exLabel('성취도 A는', '1등급은');
+    var h = '<section class="sec" id="sec7">' + secHead('07', '런수학 한마디', who7 ? '시험 전체와 ' + esc(who7) + ' 학생을 함께 본 마무리' : '시험 전체와 이 학생을 함께 본 마무리');
+    h += '<div class="cmt"><div class="bigline">' + esc(verdict).replace('기본 점수는', '<b>기본 점수는</b>').replace(vTxt, '<b>' + vTxt + '</b>') + '</div>'
+      + '<div class="body"><div style="flex:1">' + editable('comment', 'body', dflt) + '</div></div></div>';
     h += '<div class="fnote">※ 모든 수치는 제출한 답안지와 학원 채점 결과로만 계산했습니다. 다른 학생·학교 평균과 비교한 값은 넣지 않았습니다.<br>'
       + '※ 감점은 문항 배점 기준이고, 단원별 정답률은 단원별 문항 수 대비 정답 수를 반올림한 값입니다.</div>';
     return h + '</section>';
