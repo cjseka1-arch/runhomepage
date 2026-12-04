@@ -832,6 +832,14 @@ body.editing .cmt .ed{padding:8px 10px;}
       var it = (REP.items || []).filter(function (y) { return y.no === x.no; })[0] || {};
       h += '<article class="qc"><div class="qhead"><span class="qno">' + (x.no < 10 ? '0' : '') + x.no + '</span>'
         + '<span class="qmeta">' + esc([it.unit, it.level ? it.level + ' 난이도' : '', it.kind].filter(Boolean).join(' · ')) + '</span></div>'
+        + '<div class="qim">';
+      if (it.img >= 0 && it.box) {
+        h += '<img class="cropimg" data-crop="1" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" alt="' + x.no + '번 문제" style="display:none">'
+          + '<div class="qph">문제 사진을 불러오는 중…</div>';
+      } else {
+        h += '<div class="qph" style="position:static;padding:34px 0">문제 사진 없음</div>';
+      }
+      h += '</div>'
         + '<div class="qlines" style="padding:14px 16px 16px">'
         + '<div class="qline trap"><span class="lk">[왜 어려운가]</span><div class="lv2">' + esc(x.why) + '</div></div>'
         + (x.trap ? '<div class="qline key"><span class="lk">[걸리기 쉬운 부분]</span><div class="lv2">' + esc(x.trap) + '</div></div>' : '')
@@ -852,7 +860,7 @@ body.editing .cmt .ed{padding:8px 10px;}
 
   /* ---- 백지 시험지: 05 마지막 안내 ---- */
   function secBNote() {
-    var note = (REP.blank || {}).note || '학생이 푼 시험지가 아니라 백지 시험지를 가져와서, 이 시험지 자체에 대해서만 분석할 수 있었습니다. 다음에는 풀이한 시험지를 가져오면 어디서 점수를 잃었는지까지 정리해 드리겠습니다.';
+    var note = (REP.blank || {}).note || '학생이 풀고 채점한 시험지가 아니라 백지 시험지를 가져와서, 이 시험지 자체만 분석했습니다. 다음에 학생이 풀고 채점한 시험지를 가져오면 점수가 새어나간 원인과 보완책까지 정리해 드리겠습니다.';
     var h = '<section class="sec" id="secB5">' + secHead('05', '런수학 한마디', '이번 분석의 범위');
     h += '<div style="border-top:2px solid var(--burg);border-bottom:1px solid var(--line);padding:22px 0 20px">' + editable('blankNote', 'lead', note) + '</div>';
     h += '<div class="fnote">※ 이번 분석지는 문제와 배점만 보고 시험지 자체를 정리한 것입니다. 학생의 풀이·채점 표시가 없어 개인별 오답과 감점은 넣지 않았습니다.<br>'
