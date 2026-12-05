@@ -214,6 +214,7 @@ body.editing .editbar{display:flex;}
 .qim{background:#fff;border-bottom:1px solid var(--line2);overflow:hidden;min-height:60px;position:relative;}
 .qim img{display:block;width:100%;height:auto;}
 .qph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--faint);}
+.cropim{display:block;width:100%;height:0;background-repeat:no-repeat;background-color:#fff;}
 .qlines{padding:13px 14px 15px;}
 .qline{margin-top:12px;}
 .qline:first-child{margin-top:0;}
@@ -870,7 +871,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         + '<span class="qmeta">' + esc([it.unit, it.level ? it.level + ' 난이도' : '', it.kind].filter(Boolean).join(' · ')) + '</span></div>'
         + '<div class="qim">';
       if (it.img >= 0 && it.box) {
-        h += '<img class="cropimg" data-crop="1" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" alt="' + x.no + '번 문제" style="display:none">'
+        h += '<div class="cropim" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + x.no + '번 문제"></div>'
           + '<div class="qph">문제 사진을 불러오는 중…</div>';
       } else {
         h += '<div class="qph" style="position:static;padding:34px 0">문제 사진 없음</div>';
@@ -968,7 +969,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         h += '<div class="dcrops">';
         dcre.forEach(function (it) {
           h += '<div class="dcrop"><span class="qn">' + it.no + '번</span><div class="qim">'
-            + '<img class="cropimg" data-crop="1" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" alt="' + it.no + '번 문제" style="display:none">'
+            + '<div class="cropim" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + it.no + '번 문제"></div>'
             + '<div class="qph">문제 사진을 불러오는 중…</div></div></div>';
         });
         h += '</div>';
@@ -1116,7 +1117,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         + '<span class="qloss">−' + num(it.loss) + '점</span></div>'
         + '<div class="qim">';
       if (it.img >= 0 && it.box) {
-        h += '<img class="cropimg" data-crop="1" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" alt="' + it.no + '번 문제" style="display:none">'
+        h += '<div class="cropim" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + it.no + '번 문제"></div>'
           + '<div class="qph">문제 사진을 불러오는 중…</div>';
       } else {
         h += '<div class="qph" style="position:static;padding:34px 0">문제 사진 없음</div>';
@@ -1257,25 +1258,42 @@ body.editing .cmt .ed{padding:8px 10px;}
       el.style.display = 'none';
     }
   }
+  function driveURL(id, w) {
+    return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + (w || 1400);
+  }
+  function paintCrop(el, url, ph) {
+    el.style.backgroundImage = 'url("' + url + '")';
+    if (ph) ph.style.display = 'none';
+  }
   function loadCrops() {
-    var imgs = Array.prototype.slice.call(page.querySelectorAll('img[data-crop]'));
-    if (!imgs.length) return;
-    var byImg = {};
-    for (var i = 0; i < imgs.length; i++) {
-      var k = imgs[i].getAttribute('data-img');
-      (byImg[k] = byImg[k] || []).push(imgs[i]);
-    }
-    Object.keys(byImg).forEach(function (k) {
-      var idx = parseInt(k, 10);
-      getPhoto(idx).then(function (im) {
-        byImg[k].forEach(function (el) { cropInto(el, im); });
-      }).catch(function () {
-        byImg[k].forEach(function (el) {
+    var els = Array.prototype.slice.call(page.querySelectorAll('.cropim'));
+    els.forEach(function (el) {
+      var box = (el.getAttribute('data-box') || '').split(',').map(Number);
+      if (box.length !== 4 || !(box[2] > box[0]) || !(box[3] > box[1])) { el.style.display = 'none'; return; }
+      var pad = 0.012;
+      var y0 = Math.max(0, box[0] / 1000 - pad), x0 = Math.max(0, box[1] / 1000 - pad);
+      var y1 = Math.min(1, box[2] / 1000 + pad), x1 = Math.min(1, box[3] / 1000 + pad);
+      var bw = x1 - x0, bh = y1 - y0;
+      if (bw < 0.01 || bh < 0.01) { el.style.display = 'none'; return; }
+      el.style.paddingTop = (bh / bw * 100).toFixed(2) + '%';
+      el.style.backgroundSize = (100 / bw).toFixed(2) + '% auto';
+      el.style.backgroundPosition = (bw > 0.998 ? 0 : x0 / (1 - bw) * 100).toFixed(2) + '% '
+        + (bh > 0.998 ? 0 : y0 / (1 - bh) * 100).toFixed(2) + '%';
+      var src = String((REP.photos || [])[parseInt(el.getAttribute('data-img'), 10)] || '');
+      var ph = el.parentNode.querySelector('.qph');
+      if (!src) { el.style.display = 'none'; if (ph) ph.textContent = '문제 사진 없음'; return; }
+      if (src.indexOf('data:') === 0) { paintCrop(el, src, ph); return; }
+      var probe = new Image();
+      probe.onload = function () { paintCrop(el, src.indexOf('drive:') === 0 ? driveURL(src.slice(6)) : driveURL(src), ph); };
+      probe.onerror = function () {
+        getPhoto(parseInt(el.getAttribute('data-img'), 10)).then(function (im) {
+          cropInto(el, im);
+        }).catch(function () {
           el.style.display = 'none';
-          var ph = el.parentNode.querySelector('.qph');
-          if (ph) { ph.style.display = 'flex'; ph.textContent = '문제 사진을 불러오지 못했습니다'; }
+          if (ph) ph.textContent = '문제 사진을 불러오지 못했습니다';
         });
-      });
+      };
+      probe.src = driveURL(src.indexOf('drive:') === 0 ? src.slice(6) : src);
     });
   }
 
