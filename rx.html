@@ -426,7 +426,7 @@ body.editing .cmt .ed{padding:8px 10px;}
   var qs = new URLSearchParams(location.search);
   var ROW = parseInt(qs.get('row') || '', 10);
   var MODE = qs.get('mode') === 'print' ? 'print' : 'edit';
-  var REP = null, EDITS = {}, DEFAULTS = {}, PHOTO_CACHE = {}, DIRTY = false;
+  var REP = null, EDITS = {}, DEFAULTS = {}, PHOTO_CACHE = {}, DIRTY = false, CROPS = {};
   var IS_MID = true;   /* 중등(성취도 A~E) = true, 고등(5등급제) = false */
   var IS_BLANK = false; /* 백지 시험지(학생 풀이·채점 없음) 분석이면 true */
 
@@ -806,6 +806,33 @@ body.editing .cmt .ed{padding:8px 10px;}
   }
   function load() {
     if (!ROW) { showError('분석지를 찾을 수 없습니다', '주소에 row 값이 없습니다. 시트의 처방전 링크로 다시 열어 주세요.'); return; }
+    /* 1) 미리 구워 둔 번들(분석지 데이터 + 문항 사진)이 있으면 그것 하나로 바로 그린다.
+          사진을 따로 받아오는 요청이 없다. 없으면 지금 방식(loadLive)으로 넘어간다. */
+    fetch('rxc/' + ROW + '.json', { method: 'GET' })
+      .then(function (r) { if (!r.ok) throw new Error('bundle ' + r.status); return r.json(); })
+      .then(function (b) {
+        if (!b || !b.payload || !(b.payload.data || b.payload.v)) throw new Error('bundle empty');
+        CROPS = b.crops || {};
+        boot(b.payload);
+        verifyFresh(b.payload);
+      })
+      .catch(function () { loadLive(); });
+  }
+  /* 번들로 먼저 그린 뒤, 시트 내용이 그새 바뀌었으면(편집 저장 등) 조용히 최신으로 다시 그린다. */
+  function verifyFresh(bundled) {
+    fetch(API + '?v=rx_json&row=' + ROW + '&_=' + Date.now(), { method: 'GET', redirect: 'follow' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) return;
+        if (DIRTY) return;
+        if (document.body.classList.contains('editing')) return;
+        if (JSON.stringify(d) === JSON.stringify(bundled)) return;
+        CROPS = CROPS || {};
+        boot(d);
+      })
+      .catch(function () {});
+  }
+  function loadLive() {
     fetch(API + '?v=rx_json&row=' + ROW + '&_=' + Date.now(), { method: 'GET', redirect: 'follow' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
@@ -895,7 +922,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         + '<span class="qmeta">' + esc([it.unit, it.level ? it.level + ' 난이도' : '', it.kind].filter(Boolean).join(' · ')) + '</span></div>'
         + '<div class="qim">';
       if (it.img >= 0 && it.box) {
-        h += '<div class="cropim" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + x.no + '번 문제"></div>'
+        h += '<div class="cropim" data-no="' + x.no + '" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + x.no + '번 문제"></div>'
           + '<div class="qph"> </div>';
       } else {
         h += '<div class="qph" style="position:static;padding:34px 0">문제 사진 없음</div>';
@@ -993,7 +1020,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         h += '<div class="dcrops">';
         dcre.forEach(function (it) {
           h += '<div class="dcrop"><span class="qn">' + it.no + '번</span><div class="qim">'
-            + '<div class="cropim" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + it.no + '번 문제"></div>'
+            + '<div class="cropim" data-no="' + it.no + '" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + it.no + '번 문제"></div>'
             + '<div class="qph"> </div></div></div>';
         });
         h += '</div>';
@@ -1141,7 +1168,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         + '<span class="qloss">−' + num(it.loss) + '점</span></div>'
         + '<div class="qim">';
       if (it.img >= 0 && it.box) {
-        h += '<div class="cropim" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + it.no + '번 문제"></div>'
+        h += '<div class="cropim" data-no="' + it.no + '" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + it.no + '번 문제"></div>'
           + '<div class="qph"> </div>';
       } else {
         h += '<div class="qph" style="position:static;padding:34px 0">문제 사진 없음</div>';
@@ -1292,6 +1319,18 @@ body.editing .cmt .ed{padding:8px 10px;}
   function loadCrops() {
     var els = Array.prototype.slice.call(page.querySelectorAll('.cropim'));
     els.forEach(function (el) {
+      var ph = el.parentNode.querySelector('.qph');
+      /* 미리 구운 크롭이 있으면 파일을 받지 않고 바로 그린다. */
+      var c = CROPS[String(el.getAttribute('data-no'))];
+      if (c && c.src && c.w > 0 && c.h > 0) {
+        el.style.paddingTop = (c.h / c.w * 100).toFixed(2) + '%';
+        el.style.backgroundSize = '100% 100%';
+        el.style.backgroundPosition = '0 0';
+        el.style.backgroundImage = 'url("' + c.src + '")';
+        el.style.display = 'block';
+        if (ph) ph.style.display = 'none';
+        return;
+      }
       var box = (el.getAttribute('data-box') || '').split(',').map(Number);
       if (box.length !== 4 || !(box[2] > box[0]) || !(box[3] > box[1])) { el.style.display = 'none'; return; }
       var pad = 0.012;
@@ -1304,7 +1343,6 @@ body.editing .cmt .ed{padding:8px 10px;}
       el.style.backgroundPosition = (bw > 0.998 ? 0 : x0 / (1 - bw) * 100).toFixed(2) + '% '
         + (bh > 0.998 ? 0 : y0 / (1 - bh) * 100).toFixed(2) + '%';
       var src = String((REP.photos || [])[parseInt(el.getAttribute('data-img'), 10)] || '');
-      var ph = el.parentNode.querySelector('.qph');
       if (!src) { el.style.display = 'none'; if (ph) ph.textContent = '문제 사진 없음'; return; }
       if (src.indexOf('data:') === 0) { paintCrop(el, src, ph); return; }
       var probe = new Image();
