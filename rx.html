@@ -780,29 +780,47 @@ body.editing .cmt .ed{padding:8px 10px;}
     IS_MID = stageOf([sraw.gradeHint, sraw.examTitle, sraw.examRange, sraw.schoolLevel, smeta.range, smeta.examTitle].join(' ')) === 'mid';
     IS_BLANK = String(sraw.mode || '').toLowerCase() === 'blank' || !!(sraw.blank && sraw.blank.isBlank === true);
     REP = buildReport(src);
-    (src.photos || []).forEach(function (p2) {
-      var pp = String(p2 || '');
-      if (!pp || pp.indexOf('data:') === 0) return;
-      var im0 = new Image();
-      im0.src = driveURL(pp.indexOf('drive:') === 0 ? pp.slice(6) : pp);
-    });
     EDITS = (data.data && data.data.edits) || data.edits || {};
     REP.savedAt = data.savedAt || (data.data && data.data.savedAt) || '';
     document.title = ((REP.meta && REP.meta.student) || '학생') + ' · 시험 분석지 · 런수학학원';
     render();
   }
 
+  function preloadPhotos(list) {
+    var jobs = [];
+    (list || []).forEach(function (p2) {
+      var pp = String(p2 || '');
+      if (!pp || pp.indexOf('data:') === 0) return;
+      var url = driveURL(pp.indexOf('drive:') === 0 ? pp.slice(6) : pp);
+      jobs.push(new Promise(function (res) {
+        var im = new Image();
+        var done = false;
+        var fin = function () { if (!done) { done = true; res(); } };
+        im.onload = fin; im.onerror = fin;
+        im.src = url;
+        setTimeout(fin, 6000);
+      }));
+    });
+    if (!jobs.length) return Promise.resolve();
+    return Promise.all(jobs);
+  }
   function load() {
     if (!ROW) { showError('분석지를 찾을 수 없습니다', '주소에 row 값이 없습니다. 시트의 처방전 링크로 다시 열어 주세요.'); return; }
     fetch(API + '?v=rx_json&row=' + ROW + '&_=' + Date.now(), { method: 'GET', redirect: 'follow' })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.ok) throw new Error((d && d.error) || '분석지를 불러오지 못했습니다.');
-        boot(d);
+        var src0 = d.data || d;
+        showLoading();
+        return preloadPhotos(src0.photos || []).then(function () { boot(d); });
       })
       .catch(function (e) {
         showError('분석지를 불러오지 못했습니다', e && e.message ? e.message : '잠시 뒤 다시 열어 주세요.');
       });
+  }
+  function showLoading() {
+    if (page.querySelector('.doc')) return;
+    page.innerHTML = '<div class="errbox"><p>분석지를 준비하고 있습니다…</p></div>';
   }
   function showError(title, msg) {
     page.innerHTML = '<div class="errbox"><h1>' + esc(title) + '</h1><p>' + esc(msg || '') + '</p></div>';
