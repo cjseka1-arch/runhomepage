@@ -111,6 +111,10 @@ body.editing .editbar{display:flex;}
 .chip{width:38px;height:38px;border:1px solid var(--burg);color:var(--burg);font-size:13.5px;font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:-.2px;}
 .chip.s{border-color:var(--line);color:var(--muted);font-weight:700;background:transparent;}
 .chips .note{margin-left:8px;font-size:11.5px;color:var(--muted);line-height:1.6;}
+.dcrops{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;}
+.dcrop{position:relative;border:1px solid var(--line);background:#fff;break-inside:avoid;}
+.dcrop .qn{position:absolute;top:0;left:0;z-index:2;background:var(--burg);color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;letter-spacing:.4px;}
+.dcrop .qim{min-height:90px;border-bottom:none;}
 
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--line2);padding-top:16px;margin-top:6px;}
 .duo>div{min-width:0;}
@@ -959,6 +963,16 @@ body.editing .cmt .ed{padding:8px 10px;}
         h += '<span class="chip">' + it.no + '</span>';
       });
       h += '<span class="note">' + ex.divider.join(' · ') + '번 — 여기서 갈린 점수가 ' + exLabel('상위권을', '등급을') + ' 갈랐습니다.</span></div>';
+      var dcre = REP.items.filter(function (it) { return ex.divider.indexOf(it.no) >= 0 && it.img >= 0 && it.box; });
+      if (dcre.length) {
+        h += '<div class="dcrops">';
+        dcre.forEach(function (it) {
+          h += '<div class="dcrop"><span class="qn">' + it.no + '번</span><div class="qim">'
+            + '<img class="cropimg" data-crop="1" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" alt="' + it.no + '번 문제" style="display:none">'
+            + '<div class="qph">문제 사진을 불러오는 중…</div></div></div>';
+        });
+        h += '</div>';
+      }
     }
 
     if (ex.tiers.length) {
