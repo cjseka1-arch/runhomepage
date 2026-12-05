@@ -819,6 +819,15 @@ body.editing .cmt .ed{padding:8px 10px;}
       .catch(function () { loadLive(); });
   }
   /* 번들로 먼저 그린 뒤, 시트 내용이 그새 바뀌었으면(편집 저장 등) 조용히 최신으로 다시 그린다. */
+  /* status(처방 진행 상태)는 분석지 화면에 쓰지 않으므로 비교에서 뺑다. */
+  function sig(o) {
+    var c;
+    try { c = JSON.parse(JSON.stringify(o)); } catch (e) { return ''; }
+    [c, c && c.data].forEach(function (b) {
+      try { if (b && b.meta) delete b.meta.status; } catch (e) {}
+    });
+    return JSON.stringify(c);
+  }
   function verifyFresh(bundled) {
     fetch(API + '?v=rx_json&row=' + ROW + '&_=' + Date.now(), { method: 'GET', redirect: 'follow' })
       .then(function (r) { return r.json(); })
@@ -826,7 +835,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         if (!d || !d.ok) return;
         if (DIRTY) return;
         if (document.body.classList.contains('editing')) return;
-        if (JSON.stringify(d) === JSON.stringify(bundled)) return;
+        if (sig(d) === sig(bundled)) return;
         CROPS = CROPS || {};
         boot(d);
       })
