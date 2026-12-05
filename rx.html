@@ -780,6 +780,12 @@ body.editing .cmt .ed{padding:8px 10px;}
     IS_MID = stageOf([sraw.gradeHint, sraw.examTitle, sraw.examRange, sraw.schoolLevel, smeta.range, smeta.examTitle].join(' ')) === 'mid';
     IS_BLANK = String(sraw.mode || '').toLowerCase() === 'blank' || !!(sraw.blank && sraw.blank.isBlank === true);
     REP = buildReport(src);
+    (src.photos || []).forEach(function (p2) {
+      var pp = String(p2 || '');
+      if (!pp || pp.indexOf('data:') === 0) return;
+      var im0 = new Image();
+      im0.src = driveURL(pp.indexOf('drive:') === 0 ? pp.slice(6) : pp);
+    });
     EDITS = (data.data && data.data.edits) || data.edits || {};
     REP.savedAt = data.savedAt || (data.data && data.data.savedAt) || '';
     document.title = ((REP.meta && REP.meta.student) || '학생') + ' · 시험 분석지 · 런수학학원';
@@ -872,7 +878,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         + '<div class="qim">';
       if (it.img >= 0 && it.box) {
         h += '<div class="cropim" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + x.no + '번 문제"></div>'
-          + '<div class="qph">문제 사진을 불러오는 중…</div>';
+          + '<div class="qph"> </div>';
       } else {
         h += '<div class="qph" style="position:static;padding:34px 0">문제 사진 없음</div>';
       }
@@ -970,7 +976,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         dcre.forEach(function (it) {
           h += '<div class="dcrop"><span class="qn">' + it.no + '번</span><div class="qim">'
             + '<div class="cropim" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + it.no + '번 문제"></div>'
-            + '<div class="qph">문제 사진을 불러오는 중…</div></div></div>';
+            + '<div class="qph"> </div></div></div>';
         });
         h += '</div>';
       }
@@ -1118,7 +1124,7 @@ body.editing .cmt .ed{padding:8px 10px;}
         + '<div class="qim">';
       if (it.img >= 0 && it.box) {
         h += '<div class="cropim" data-img="' + it.img + '" data-box="' + it.box.join(',') + '" data-alt="' + it.no + '번 문제"></div>'
-          + '<div class="qph">문제 사진을 불러오는 중…</div>';
+          + '<div class="qph"> </div>';
       } else {
         h += '<div class="qph" style="position:static;padding:34px 0">문제 사진 없음</div>';
       }
@@ -1259,7 +1265,7 @@ body.editing .cmt .ed{padding:8px 10px;}
     }
   }
   function driveURL(id, w) {
-    return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + (w || 1400);
+    return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + (w || 1000);
   }
   function paintCrop(el, url, ph) {
     el.style.backgroundImage = 'url("' + url + '")';
