@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+      function showScreen() {
+        const screen = document.getElementById('login-section');
+        if (screen) screen.classList.add('loaded');
+      }
+    </script>
+
+    <style>
+      /* ==========================================================
+         런수학학원 동영상 강의실 — 시안 1 (딥 다크 인강 스튜디오)
+         ========================================================== */
+      :root{
+        --bg:#06070A; --bg2:#0A0C11; --panel:#10131A; --panel2:#161A23;
+        --line:#232936; --line2:#2E3647;
+        --text:#EEF1F6; --muted:#8B93A5; --dim:#5C6474;
+        --red:#FF2D46; --red-deep:#E50914; --gold:#F7C948; --green:#39D98A; --blue:#5B8DEF;
+        --r:18px;
+      }
+      *{box-sizing:border-box;}
+      html,body{margin:0;padding:0;}
+      body{
+        font-family:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;
+        background:
+          radial-gradient(900px 420px at 12% -8%, rgba(229,9,20,.18), transparent 70%),
+          radial-gradient(700px 420px at 92% 4%, rgba(91,141,239,.10), transparent 70%),
+          var(--bg);
+        color:var(--text);
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+        min-height:100vh;
+      }
+      .section{display:none;} .section.active{display:block;}
+
+      /* ---------- 로그인 ---------- */
+      #login-section{position:relative;width:100%;min-height:100vh;display:flex;justify-content:center;align-items:center;background-color:#05060A;overflow:hidden;opacity:0;transition:opacity .4s ease-out;}
+      #login-section.loaded{opacity:1 !important;}
+      #bg-img-full{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:.82;filter:saturate(.95) brightness(.85);}
+      .login-overlay{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;
+        background:
+          radial-gradient(900px 500px at 15% 0%, rgba(229,9,20,.18), transparent 65%),
+          radial-gradient(700px 500px at 90% 10%, rgba(91,141,239,.10), transparent 70%),
+          radial-gradient(660px 840px at 50% 44%, rgba(6,7,10,.5), rgba(6,7,10,.14) 60%, transparent 80%),
+          linear-gradient(180deg, rgba(6,7,10,.22) 0%, rgba(6,7,10,.62) 55%, rgba(6,7,10,.88) 100%);}
+      .login-wrap{position:relative;z-index:10;width:100%;max-width:410px;padding:26px;}
+      .login-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;justify-content:center;}
+      .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#FF3B52,#C7060F);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;letter-spacing:-.5px;box-shadow:0 8px 22px rgba(229,9,20,.45);}
+      .login-brand .nm{font-weight:900;font-size:20px;letter-spacing:-.6px;}
+      .login-brand .dv{width:1px;height:16px;background:var(--line2);}
+      .login-brand .sb{font-size:12px;color:var(--muted);letter-spacing:.4px;}
+      .login-card{position:relative;z-index:10;background:linear-gradient(180deg, rgba(18,21,29,.94), rgba(10,12,17,.96));border:1px solid var(--line2);border-radius:20px;padding:34px 30px 28px;box-shadow:0 30px 80px rgba(0,0,0,.72);}
+      .login-title{font-size:24px;font-weight:900;letter-spacing:-.8px;margin:0 0 6px;}
+      .login-desc{font-size:12.5px;color:var(--muted);margin:0 0 24px;}
+      .login-field{display:block;font-size:11.5px;color:#9AA2B2;font-weight:700;letter-spacing:.2px;margin:0 0 7px 2px;}
+      .login-input-dark{background:#0B0E14;border:1px solid #2A3141;border-radius:10px;color:#fff;height:50px;padding:0 16px;width:100%;margin-bottom:16px;font-size:15px;font-family:inherit;transition:border-color .15s, background .15s;-webkit-appearance:none;}
+      .login-input-dark::placeholder{color:#5C6474;}
+      .login-input-dark:focus{background:#0E121A;outline:none;border-color:rgba(255,45,70,.7);box-shadow:0 0 0 3px rgba(255,45,70,.1);}
+      .login-btn-red{margin-top:10px;background:linear-gradient(180deg,#FF3B52,#D90A18);color:#fff;border:none;border-radius:11px;font-size:15.5px;font-weight:900;letter-spacing:-.2px;padding:16px;width:100%;cursor:pointer;font-family:inherit;box-shadow:0 10px 24px rgba(229,9,20,.3);transition:transform .12s, filter .15s;}
+      .login-btn-red:hover{filter:brightness(1.07);}
+      .login-btn-red:active{transform:translateY(1px);}
+      .login-bottom-text{margin-top:22px;color:#5C6474;line-height:1.5;text-align:center;font-size:12px;}
+
+      /* 부팅 스플래시 (저장된 로그인 확인 중) */
+      #boot-splash{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(700px 400px at 50% 30%, rgba(229,9,20,.16), transparent 70%), #06070A;}
+      #boot-splash .bs-mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#FF3B52,#C7060F);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;box-shadow:0 10px 26px rgba(229,9,20,.45);}
+      #boot-splash .bs-name{font-weight:900;font-size:17px;letter-spacing:-.4px;}
+      #boot-splash .bs-sub{font-size:11.5px;color:var(--dim);letter-spacing:.4px;margin-top:-9px;}
+      .bs-spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-left-color:var(--red);animation:bs-rot 1s linear infinite;margin-top:8px;}
+      @keyframes bs-rot{to{transform:rotate(360deg);}}
+      #boot-splash .bs-txt{font-size:11.5px;color:var(--dim);}
+
+      /* ---------- 공통 ---------- */
+      .container{max-width:1080px;margin:0 auto;padding:0 24px 64px;}
+      .card{background:linear-gradient(180deg,var(--panel),#0D1017);border:1px solid var(--line);border-radius:var(--r);}
+
+      /* ---------- 상단 바 ---------- */
+      .topbar{position:-webkit-sticky;position:sticky;top:0;z-index:60;background:rgba(6,7,10,.92);border-bottom:1px solid #191E29;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
+      .tb-inner{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+      .tb-l{display:flex;align-items:center;gap:12px;min-width:0;}
+      .tb-logo{font-weight:900;font-size:19px;letter-spacing:-1px;white-space:nowrap;}
+      .tb-logo em{font-style:normal;color:var(--red);}
+      .tb-div{width:1px;height:15px;background:var(--line2);}
+      .tb-sub{font-size:12.5px;color:#7C8494;letter-spacing:.2px;white-space:nowrap;}
+      .tb-r{display:flex;align-items:center;gap:10px;}
+      .who{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 7px;border:1px solid var(--line);border-radius:999px;background:#12151D;min-width:0;}
+      .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(140deg,#2C3446,#171B24);display:flex;align-items:center;justify-content:center;font-size:13px;flex:none;}
+      .who b{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .who span{font-size:11.5px;color:var(--muted);}
+      .logout{border:1px solid #3A2130;color:#FF6B7C;background:rgba(229,9,20,.07);border-radius:9px;padding:8px 14px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .15s;}
+      .logout:hover{background:rgba(229,9,20,.14);}
+
+      .dash{display:flex;flex-direction:column;gap:16px;padding-top:24px;}
+      .sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;}
+      .sec-t{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;letter-spacing:-.2px;}
+      .sec-t .ico{width:24px;height:24px;border-radius:7px;background:rgba(247,201,72,.12);border:1px solid rgba(247,201,72,.28);display:flex;align-items:center;justify-content:center;font-size:12px;flex:none;}
+      .sec-note{font-size:11.5px;color:var(--dim);text-align:right;}
+
+      /* ---------- 랭킹 ---------- */
+      .rank{padding:18px 20px 20px;}
+      .rankgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;}
+      .rk{position:relative;background:#12151E;border:1px solid #202634;border-radius:12px;padding:12px 14px;overflow:hidden;}
+      .rk .pos{font-size:10.5px;color:var(--dim);font-weight:700;letter-spacing:.6px;}
+      .rk .nm{font-size:14px;font-weight:700;margin:5px 0 10px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .rk .ct{font-size:19px;font-weight:900;letter-spacing:-.8px;}
+      .rk .ct i{font-style:normal;font-size:11px;color:var(--muted);font-weight:700;margin-left:2px;}
+      .rk .bar{height:3px;border-radius:2px;background:#1E2431;margin-top:9px;overflow:hidden;}
+      .rk .bar u{display:block;height:100%;background:linear-gradient(90deg,#8B6B1F,var(--gold));}
+      .rk.me{border-color:rgba(255,45,70,.55);background:linear-gradient(180deg,rgba(255,45,70,.11),#12151E);box-shadow:0 0 0 1px rgba(255,45,70,.15), 0 12px 30px rgba(229,9,20,.14);}
+      .rk.me .bar u{background:linear-gradient(90deg,#8E0A13,var(--red));}
+      .rk .metag{position:absolute;top:10px;right:10px;font-size:9.5px;font-weight:800;color:#FF7080;border:1px solid rgba(255,45,70,.35);background:rgba(255,45,70,.1);padding:2px 7px;border-radius:999px;}
+      .rk.first:before{content:"";position:absolute;inset:0;background:radial-gradient(120px 60px at 100% 0%,rgba(247,201,72,.14),transparent 70%);}
+      .rank-empty{font-size:12.5px;color:var(--dim);padding:6px 2px;}
+
+      /* ---------- 망각 방지 복습 ---------- */
+      .review{border-color:rgba(255,45,70,.34);background:linear-gradient(180deg,rgba(255,45,70,.09),rgba(255,45,70,.03));padding:18px 20px 16px;display:none;}
+      .review .sec-t{color:#FF8A96;}
+      .review .sec-t .ico{background:rgba(255,45,70,.16);border-color:rgba(255,45,70,.35);}
+      .rlist{display:flex;flex-direction:column;gap:8px;}
+      .ritem{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#12141B;border:1px solid #262B38;border-radius:11px;padding:11px 12px 11px 14px;}
+      .rl{display:flex;align-items:center;gap:11px;min-width:0;}
+      .day{font-size:10.5px;font-weight:800;color:#FF8A96;background:rgba(255,45,70,.12);border:1px solid rgba(255,45,70,.3);padding:3px 8px;border-radius:6px;white-space:nowrap;flex:none;}
+      .day.d12{color:#F7C948;background:rgba(247,201,72,.1);border-color:rgba(247,201,72,.3);}
+      .day.dnone{display:none;}
+      .rtitle{font-size:13.5px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .racts{display:flex;gap:7px;flex:none;}
+      .b-ghost{font-size:12px;font-weight:700;font-family:inherit;padding:8px 13px;border-radius:8px;border:1px solid #333A4A;background:#171B25;color:#CFD5E2;cursor:pointer;white-space:nowrap;}
+      .b-ghost:disabled{opacity:.6;cursor:default;}
+      .b-solid{font-size:12px;font-weight:800;font-family:inherit;padding:8px 13px;border-radius:8px;border:none;color:#fff;background:linear-gradient(180deg,#3E6FD9,#2C55B4);box-shadow:0 4px 12px rgba(62,111,217,.3);cursor:pointer;white-space:nowrap;}
+      .b-solid:disabled{opacity:.7;cursor:default;}
+
+      /* ---------- 환영 / 통계 ---------- */
+      .welcome{position:relative;overflow:hidden;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(110deg,#181C26 0%,#101319 55%,#0D0F15 100%);border:1px solid #262C3A;}
+      .welcome:before{content:"";position:absolute;right:-60px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,70,.22),transparent 65%);}
+      .welcome .gl{font-size:24px;font-weight:900;letter-spacing:-1px;margin-bottom:7px;line-height:1.35;}
+      .welcome .gl em{font-style:normal;color:var(--red);}
+      .welcome .gs{font-size:13px;color:#A6ADBC;}
+      .welcome .gs b{color:#fff;font-weight:800;}
+      .wstat{display:flex;align-items:center;gap:16px;position:relative;flex:none;}
+      .ring{width:86px;height:86px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--red) 0 0%, #232935 0% 100%);}
+      .ring .in{width:68px;height:68px;border-radius:50%;background:#101319;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;}
+      .ring .in b{font-size:19px;font-weight:900;letter-spacing:-.6px;}
+      .ring .in span{font-size:8.5px;color:var(--dim);letter-spacing:.4px;}
+      .wcol{display:flex;flex-direction:column;gap:10px;}
+      .wchip{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#B6BDCB;white-space:nowrap;}
+      .wchip u{width:7px;height:7px;border-radius:2px;background:var(--red);display:block;flex:none;}
+      #user-badge{font-size:18px;margin-left:4px;}
+
+      /* ---------- 단원 카드 ---------- */
+      .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
+      .cat{background:linear-gradient(180deg,#12151D,#0D1016);border:1px solid #212735;border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;cursor:pointer;transition:border-color .15s, transform .12s;}
+      .cat:hover{border-color:#323A4C;transform:translateY(-1px);}
+      .cat:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);opacity:.85;}
+      .cat .tn{font-size:14px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+      .cat .tn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .cat .tn i{font-style:normal;color:#4C5464;font-size:16px;flex:none;}
+      .cat .meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+      .cat .pc{font-size:22px;font-weight:900;letter-spacing:-1px;}
+      .cat .pc small{font-size:11px;font-weight:800;color:var(--muted);margin-left:1px;}
+      .cat .cnt{font-size:11px;color:var(--dim);white-space:nowrap;}
+      .pbar{height:5px;border-radius:3px;background:#1D2330;overflow:hidden;}
+      .pbar u{display:block;height:100%;background:linear-gradient(90deg,#8E0A13,var(--red));border-radius:3px;}
+      .pbar.done u{background:linear-gradient(90deg,#1F8A57,var(--green));}
+
+      /* ---------- 강의 목록 ---------- */
+      .listwrap{background:linear-gradient(180deg,#0C0E14,#090A0F);border:1px solid #1D2330;border-radius:16px;padding:18px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+      .lhead{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #1C222E;margin-bottom:14px;}
+      .back{width:32px;height:32px;border-radius:9px;border:1px solid #2A3141;background:#12151D;display:flex;align-items:center;justify-content:center;color:#C9CFDB;font-size:14px;flex:none;cursor:pointer;font-family:inherit;}
+      .back:hover{background:#1A1F2A;}
+      .lhead h4{margin:0;font-size:16px;font-weight:900;letter-spacing:-.5px;}
+      .lhead .lsub{font-size:11px;color:var(--dim);margin-top:2px;}
+      .lprog{margin-left:auto;font-size:11px;color:#B6BDCB;border:1px solid #2A3141;background:#12151D;padding:5px 10px;border-radius:999px;white-space:nowrap;}
+      .items{display:flex;flex-direction:column;gap:8px;}
+      .it{display:flex;align-items:center;gap:12px;background:#11141B;border:1px solid #202633;border-radius:11px;padding:12px 14px;cursor:pointer;transition:border-color .15s, background .15s;}
+      .it:hover{border-color:#2E3647;background:#141822;}
+      .it .no{width:24px;font-size:11px;font-weight:800;color:var(--dim);letter-spacing:.5px;flex:none;}
+      .it .ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;background:#1A1F2A;border:1px solid #262D3C;flex:none;}
+      .it .tt{font-size:13px;font-weight:600;letter-spacing:-.2px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .it .tg{font-size:9.5px;font-weight:800;color:#8FB4FF;border:1px solid rgba(91,141,239,.35);background:rgba(91,141,239,.1);padding:3px 7px;border-radius:6px;white-space:nowrap;flex:none;}
+      .it.done{opacity:.62;}
+      .it.done .tt{text-decoration:line-through;text-decoration-color:#3E4657;color:#98A0B0;}
+      .it.now{border-color:rgba(255,45,70,.5);background:linear-gradient(90deg,rgba(255,45,70,.12),#11141B);}
+      .it.now .tt{color:#fff;font-weight:800;}
+      .it.lock{opacity:.5;cursor:not-allowed;}
+      .it.lock .tt{color:#7C8494;}
+      .play{width:22px;height:22px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;margin-left:2px;flex:none;}
+      .lfoot{margin-top:14px;padding-top:12px;border-top:1px solid #1C222E;display:flex;align-items:center;gap:10px;}
+      .lfoot span{font-size:10.5px;color:var(--dim);white-space:nowrap;}
+      .lfoot .lb{flex:1;height:4px;border-radius:2px;background:#1D2330;overflow:hidden;}
+      .lfoot .lb u{display:block;height:100%;background:linear-gradient(90deg,#8E0A13,var(--red));}
+
+      /* ---------- 플레이어 ---------- */
+      #fullscreen-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#05060A;z-index:9999;display:none;flex-direction:column;}
+      .vstage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(700px 400px at 50% 45%, #141926, #05060A 75%);overflow:hidden;min-height:0;}
+      #player-container{width:100%;height:100%;position:relative;}
+      #yt-player{position:absolute;top:0;left:0;width:100%;height:100%;}
+      .vtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(0,0,0,.8),transparent);pointer-events:none;}
+      .vtitle{font-size:13px;font-weight:800;letter-spacing:-.2px;text-shadow:0 2px 8px rgba(0,0,0,.8);}
+      .vsub{font-size:10.5px;color:#A9B0BE;margin-top:3px;}
+      .xbtn{font-size:10.5px;font-weight:800;color:#D6DBE5;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit;pointer-events:auto;flex:none;}
+      .xbtn:hover{background:rgba(0,0,0,.6);}
+      .vbot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px 16px 12px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);pointer-events:none;}
+      .vbar{height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;}
+      .vbar u{display:block;height:100%;width:0%;background:var(--red);transition:width .4s linear;}
+      .vmeta{display:flex;justify-content:space-between;margin-top:7px;font-size:9.5px;color:#B7BECB;letter-spacing:.3px;gap:8px;}
+      .tools{display:flex;gap:8px;padding:12px max(16px, calc((100vw - 1100px) / 2));background:#0C0F15;border-top:1px solid #1B2130;}
+      .tool{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:800;border-radius:9px;padding:11px 8px;border:1px solid #2A3141;background:#141822;color:#D7DCE6;font-family:inherit;cursor:pointer;white-space:nowrap;transition:filter .15s;}
+      .tool:hover{filter:brightness(1.12);}
+      .tool.red{background:linear-gradient(180deg,#FF3B52,#D90A18);border:none;color:#fff;box-shadow:0 8px 18px rgba(229,9,20,.28);}
+      .tool.blue{background:linear-gradient(180deg,#3E6FD9,#2C55B4);border:none;color:#fff;}
+      .hint{font-size:10px;color:var(--dim);padding:0 max(16px, calc((100vw - 1100px) / 2)) 12px;background:#0C0F15;letter-spacing:-.1px;line-height:1.5;}
+
+      #control-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(16,19,26,.98);padding:24px;border-radius:16px;width:86%;max-width:330px;text-align:center;border:1px solid #2E3647;display:none;z-index:10002;box-shadow:0 30px 70px rgba(0,0,0,.7);}
+      .m-btn{width:100%;padding:13px;border:none;border-radius:9px;cursor:pointer;font-weight:800;margin:6px 0;font-size:14px;display:block;font-family:inherit;}
+      .m-print{background:linear-gradient(180deg,#FF3B52,#D90A18);color:white;}
+      .m-qna{background:linear-gradient(180deg,#3E6FD9,#2C55B4);color:white;}
+      .m-close{background:#242A36;color:#D7DCE6;border:1px solid #333A4A;}
+      .custom-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(16,19,26,.98);padding:26px 24px;border-radius:16px;width:86%;max-width:340px;text-align:center;border:1px solid #2E3647;display:none;z-index:10003;box-shadow:0 30px 70px rgba(0,0,0,.7);}
+      #qna-modal-inner{border-color:rgba(91,141,239,.5);}
+      .m-btn-half{width:45%;padding:13px;border:none;border-radius:9px;cursor:pointer;font-weight:800;margin:5px;font-size:14px;font-family:inherit;}
+      .m-btn-full{width:95%;padding:13px;border:none;border-radius:9px;cursor:pointer;font-weight:800;margin:5px;font-size:14px;font-family:inherit;}
+
+      /* ---------- QR 집중 해설 ---------- */
+      .qr-wrap{background-color:#05060A;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;}
+      .qr-head{width:100%;max-width:800px;display:flex;align-items:center;gap:12px;margin-bottom:26px;}
+      .qr-video{width:100%;max-width:800px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid #232936;animation:ambientGlow 2.5s infinite alternate;position:relative;z-index:10;}
+      @keyframes ambientGlow{0%{box-shadow:0 0 20px rgba(229,9,20,.18), 0 0 10px rgba(229,9,20,.08);}100%{box-shadow:0 0 110px rgba(229,9,20,.75), 0 0 46px rgba(229,9,20,.45);}}
+      @keyframes heartbeat{0%{transform:scale(1);box-shadow:0 4px 15px rgba(229,9,20,.4);}100%{transform:scale(1.02);box-shadow:0 8px 25px rgba(229,9,20,.8);}}
+      .premium-glass-card{background:rgba(18,21,29,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:24px;width:100%;max-width:800px;margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:14px;box-sizing:border-box;}
+      .core-badge{background:rgba(229,9,20,.14);color:#FF6B7C;border:1px solid rgba(229,9,20,.38);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:900;letter-spacing:.6px;display:inline-block;}
+      .qr-btn{background:linear-gradient(180deg,#FF3B52,#D90A18);color:white;border:none;padding:14px 28px;border-radius:50px;font-size:15px;font-weight:800;cursor:pointer;font-family:'Noto Sans KR',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;width:auto;white-space:nowrap;animation:heartbeat 1.5s infinite alternate;}
+      .qr-hint{color:#6E7686;font-size:12.5px;text-align:center;margin-top:2px;}
+      .qr-hint b{color:#A9B0BE;}
+
+      #rotate-toast{visibility:hidden;min-width:250px;background-color:rgba(229,9,20,.92);color:#fff;text-align:center;border-radius:50px;padding:16px;position:fixed;z-index:1000000;left:50%;bottom:100px;transform:translateX(-50%);font-weight:bold;box-shadow:0 4px 20px rgba(0,0,0,.5);}
+      #rotate-toast.show{visibility:visible;animation:fadein .5s, fadeout .5s 2.5s;}
+      @keyframes fadein{from{bottom:0;opacity:0;}to{bottom:100px;opacity:1;}}
+      @keyframes fadeout{from{bottom:100px;opacity:1;}to{bottom:0;opacity:0;}}
+
+      /* ---------- 반응형 ---------- */
+      @media (max-width:760px){
+        .container{padding:0 16px 54px;}
+        .tb-inner{padding:12px 16px;}
+        .tb-sub{display:none;}
+        .tb-div{display:none;}
+        .who{padding:5px 10px 5px 6px;}
+        .who span{display:none;}
+        .dash{gap:13px;padding-top:18px;}
+        .rank{padding:15px 15px 16px;}
+        .rankgrid{grid-template-columns:1fr;gap:8px;}
+        .rk{display:flex;align-items:center;gap:10px;padding:11px 12px;}
+        .rk .pos{width:30px;flex:none;}
+        .rk .nm{flex:1;margin:0;min-width:0;}
+        .rk .ct{flex:none;font-size:16px;}
+        .rk .bar, .rk .metag{display:none;}
+        .rk.first:before{display:none;}
+        .rk.me{background:linear-gradient(90deg,rgba(255,45,70,.14),#12151E);}
+        .review{padding:15px 14px 14px;}
+        .ritem{flex-direction:column;align-items:stretch;gap:9px;}
+        .rl{gap:8px;}
+        .rtitle{white-space:normal;line-height:1.4;}
+        .racts{justify-content:flex-end;}
+        .b-ghost,.b-solid{padding:9px 14px;}
+        .b-ghost,.b-solid{flex:1;}
+        .welcome{flex-direction:column;align-items:flex-start;gap:14px;padding:19px 18px;}
+        .welcome .gl{font-size:20px;}
+        .wstat{width:100%;justify-content:flex-start;}
+        .ring{width:70px;height:70px;}
+        .ring .in{width:55px;height:55px;}
+        .ring .in b{font-size:16px;}
+        .cats{grid-template-columns:1fr;}
+        .sec-note{display:none;}
+        .listwrap{padding:14px 13px 16px;border-radius:13px;}
+        .it{gap:9px;padding:11px 11px;}
+        .it .no{width:18px;font-size:10px;}
+        .it .tg{display:none;}
+        .lprog{font-size:10.5px;padding:4px 8px;}
+        .login-wrap{padding:20px;max-width:100%;}
+        .login-card{padding:28px 22px 24px;border-radius:17px;}
+        .login-brand{justify-content:center;}
+        .vtop{padding:10px 12px;}
+        .vtitle{font-size:11.5px;}
+        .vsub{font-size:9.5px;}
+        .vbot{padding:10px 12px 9px;}
+        .tools{padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));gap:6px;}
+        .tool{font-size:10.5px;padding:10px 4px;gap:4px;}
+        .hint{display:none;}
+        .qr-wrap{padding:14px;}
+        .qr-head{margin-bottom:16px;}
+        .premium-glass-card{padding:18px;margin-top:16px;}
+      }
+      @media (max-width:380px){
+        .tool{font-size:9.5px;}
+        .tb-logo{font-size:17px;}
+      }
+      /* ==========================================================
+         [유동 확대] 화면 폭이 커질수록 글씨·버튼·아이콘이 함께 커짐 — v175
+         기준: 폭 761px(모바일 규칙이 끝나는 지점) 1.00배
+         배율(원래 크기 대비): 1024px≈1.22 · 1440px≈1.35 · 1920px≈1.42 · 2090px 이상 1.45 고정
+         구간을 이어 붙여 어느 폭에서도 적용이 빠지지 않고, 폭이 넓을수록 계속 커짐
+         바뀌는 것: 글씨 크기, 버튼 패딩, 아이콘 크기뿐
+         그대로 두는 것: 모바일(≤760px), 배치·여백 구조·색상·max-width·기능(JS)
+         ========================================================== */
+      @media (min-width:761px){
+        :root{
+          /* 761px → 0, 폭이 1px 넓어질 때마다 0.01065px씩 커지는 추가분 */
+          --grow: calc((100vw - 761px) * 0.01065);
+        }
+
+        .tb-logo{font-size:calc(19px + var(--grow) * 1.462)}
+        .tb-sub{font-size:calc(12.5px + var(--grow) * 0.962)}
+        .avatar{width:calc(26px + var(--grow) * 2.0);height:calc(26px + var(--grow) * 2.0);font-size:calc(13px + var(--grow) * 1.0)}
+        .who b{font-size:calc(13px + var(--grow) * 1.0)}
+        .who span{font-size:calc(11.5px + var(--grow) * 0.885)}
+        .logout{font-size:calc(12.5px + var(--grow) * 0.962);padding:calc(8px + var(--grow) * 0.615) calc(14px + var(--grow) * 1.077)}
+        .sec-t{font-size:calc(14px + var(--grow) * 1.077)}
+        .sec-t .ico{width:calc(24px + var(--grow) * 1.846);height:calc(24px + var(--grow) * 1.846);font-size:calc(12px + var(--grow) * 0.923)}
+        .sec-note{font-size:calc(11.5px + var(--grow) * 0.885)}
+        .rk .pos{font-size:calc(10.5px + var(--grow) * 0.808)}
+        .rk .nm{font-size:calc(14px + var(--grow) * 1.077)}
+        .rk .ct{font-size:calc(19px + var(--grow) * 1.462)}
+        .rk .ct i{font-size:calc(11px + var(--grow) * 0.846)}
+        .rk .metag{font-size:calc(9.5px + var(--grow) * 0.731);padding:calc(2px + var(--grow) * 0.154) calc(7px + var(--grow) * 0.538)}
+        .rank-empty{font-size:calc(12.5px + var(--grow) * 0.962)}
+        .day{font-size:calc(10.5px + var(--grow) * 0.808);padding:calc(3px + var(--grow) * 0.231) calc(8px + var(--grow) * 0.615)}
+        .rtitle{font-size:calc(13.5px + var(--grow) * 1.038)}
+        .b-ghost{font-size:calc(12px + var(--grow) * 0.923);padding:calc(8px + var(--grow) * 0.615) calc(13px + var(--grow) * 1.0)}
+        .b-solid{font-size:calc(12px + var(--grow) * 0.923);padding:calc(8px + var(--grow) * 0.615) calc(13px + var(--grow) * 1.0)}
+        .ritem{padding:calc(11px + var(--grow) * 0.846) calc(12px + var(--grow) * 0.923) calc(11px + var(--grow) * 0.846) calc(14px + var(--grow) * 1.077)}
+        .welcome .gl{font-size:calc(24px + var(--grow) * 1.846)}
+        .welcome .gs{font-size:calc(13px + var(--grow) * 1.0)}
+        .ring{width:calc(86px + var(--grow) * 6.615);height:calc(86px + var(--grow) * 6.615)}
+        .ring .in{width:calc(68px + var(--grow) * 5.231);height:calc(68px + var(--grow) * 5.231)}
+        .ring .in b{font-size:calc(19px + var(--grow) * 1.462)}
+        .ring .in span{font-size:calc(8.5px + var(--grow) * 0.654)}
+        .wchip{font-size:calc(11.5px + var(--grow) * 0.885)}
+        .wchip u{width:calc(7px + var(--grow) * 0.538);height:calc(7px + var(--grow) * 0.538)}
+        #user-badge{font-size:calc(18px + var(--grow) * 1.385)}
+        .cat .tn{font-size:calc(14px + var(--grow) * 1.077)}
+        .cat .tn i{font-size:calc(16px + var(--grow) * 1.231)}
+        .cat .pc{font-size:calc(22px + var(--grow) * 1.692)}
+        .cat .pc small{font-size:calc(11px + var(--grow) * 0.846)}
+        .cat .cnt{font-size:calc(11px + var(--grow) * 0.846)}
+        .back{width:calc(32px + var(--grow) * 2.462);height:calc(32px + var(--grow) * 2.462);font-size:calc(14px + var(--grow) * 1.077)}
+        .lhead h4{font-size:calc(16px + var(--grow) * 1.231)}
+        .lhead .lsub{font-size:calc(11px + var(--grow) * 0.846)}
+        .lprog{font-size:calc(11px + var(--grow) * 0.846);padding:calc(5px + var(--grow) * 0.385) calc(10px + var(--grow) * 0.769)}
+        .it{padding:calc(12px + var(--grow) * 0.923) calc(14px + var(--grow) * 1.077)}
+        .it .no{width:calc(24px + var(--grow) * 1.846);font-size:calc(11px + var(--grow) * 0.846)}
+        .it .ic{width:calc(26px + var(--grow) * 2.0);height:calc(26px + var(--grow) * 2.0);font-size:calc(11px + var(--grow) * 0.846)}
+        .it .tt{font-size:calc(13px + var(--grow) * 1.0)}
+        .it .tg{font-size:calc(9.5px + var(--grow) * 0.731);padding:calc(3px + var(--grow) * 0.231) calc(7px + var(--grow) * 0.538)}
+        .play{width:calc(22px + var(--grow) * 1.692);height:calc(22px + var(--grow) * 1.692);font-size:calc(8px + var(--grow) * 0.615)}
+        .lfoot span{font-size:calc(10.5px + var(--grow) * 0.808)}
+        .vtitle{font-size:calc(13px + var(--grow) * 1.0)}
+        .vsub{font-size:calc(10.5px + var(--grow) * 0.808)}
+        .xbtn{font-size:calc(10.5px + var(--grow) * 0.808);padding:calc(6px + var(--grow) * 0.462) calc(12px + var(--grow) * 0.923)}
+        .vmeta{font-size:calc(9.5px + var(--grow) * 0.731)}
+        .tool{font-size:calc(11.5px + var(--grow) * 0.885);padding:calc(11px + var(--grow) * 0.846) calc(8px + var(--grow) * 0.615)}
+        .hint{font-size:calc(10px + var(--grow) * 0.769)}
+        .m-btn{font-size:calc(14px + var(--grow) * 1.077);padding:calc(13px + var(--grow) * 1.0)}
+        .m-btn-half{font-size:calc(14px + var(--grow) * 1.077);padding:calc(13px + var(--grow) * 1.0)}
+        .m-btn-full{font-size:calc(14px + var(--grow) * 1.077);padding:calc(13px + var(--grow) * 1.0)}
+      }
+
+      /* 1024px부터는 완만하게 이어 올린다(1024px에서 2.8px부터 시작) */
+      @media (min-width:1024px){
+        :root{ --grow: calc(2.8px + (100vw - 1024px) * 0.00421); }
+      }
+      /* 1440px부터는 더 완만하게, 약 2090px에서 최대 5.85px(=1.45배)로 고정 */
+      @media (min-width:1440px){
+        :root{ --grow: min(calc(4.55px + (100vw - 1440px) * 0.002), 5.85px); }
+      }
+
+    </style>
+  </head>
+  <body>
+
+    <div id="qr-branch" style="display:none">
+
+      <div class="qr-wrap">
+
+        <div class="qr-head">
+          <div class="mark" style="width:30px;height:30px;border-radius:9px;font-size:15px;">R</div>
+          <span style="color:#EEF1F6;font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:19px;letter-spacing:-.6px;">런수학</span>
+          <div style="width:1px;height:14px;background:#2E3647;"></div>
+          <span style="color:#7C8494;font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:13px;">집중 해설</span>
+        </div>
+
+        <div class="qr-video">
+          <iframe id="qr-iframe" width="100%" height="100%"
+                  src="about:blank" data-qr-src="https://www.youtube.com/embed/{VID}?rel=0&modestbranding=1&playsinline=1&vq=hd1080&autoplay=1"
+                  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="premium-glass-card">
+
+          <div class="core-badge">🎯 핵심 문항 풀이</div>
+
+          <button onclick="goFullscreen()" class="qr-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+            전체화면 보기
+          </button>
+
+          <div class="qr-hint">
+            화면이 돌아가지 않으면 <b>'자동 회전'</b>을 켜주세요.
+          </div>
+
+        </div>
+      </div>
+
+      <div id="rotate-toast">가로 모드로 전환해 주세요.</div>
+
+      <script>
+        function goFullscreen() {
+          var elem = document.getElementById("qr-iframe");
+          var req = elem.requestFullscreen || elem.webkitRequestFullscreen || elem.msRequestFullscreen;
+
+          if (req) {
+            req.call(elem).then(function() {
+              var toast = document.getElementById("rotate-toast");
+              toast.className = "show";
+              setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+
+              if (screen && screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock("landscape").catch(function(e) {
+                  console.log("자동 회전 잠금 실패");
+                });
+              }
+            }).catch(function(e){});
+          }
+        }
+      </script>
+
+    </div>
+
+    <!-- ▼ 앱 화면 시작 ▼ -->
+
+      <audio id="netflix-sound" src="https://cdn.jsdelivr.net/gh/skylersu101/netflix-intro@master/netflix-intro.mp3" preload="auto"></audio>
+
+      <div id="login-section" class="section active">
+        <img id="bg-img-full" src="https://i.postimg.cc/52GcPV97/leonsuhagdong-yeongsang-logeu-in-baegyeong-imiji.png" onload="showScreen()" onerror="showScreen()" alt="">
+        <div class="login-overlay"></div>
+        <div class="login-wrap">
+          <div class="login-brand">
+            <div class="mark">R</div>
+            <div class="nm">런수학학원</div>
+            <div class="dv"></div>
+            <div class="sb">동영상 강의실</div>
+          </div>
+          <div class="login-card">
+            <div class="login-title">로그인</div>
+            <p class="login-desc">이름과 등원번호를 입력하면 바로 시작됩니다.</p>
+            <label class="login-field" for="inputName">이름</label>
+            <input type="text" id="inputName" class="login-input-dark" placeholder="이름을 입력하세요" autocomplete="name">
+            <label class="login-field" for="inputId">등원번호(ID)</label>
+            <input type="text" id="inputId" class="login-input-dark" placeholder="등원번호(ID)를 입력하세요" inputmode="numeric" autocomplete="off">
+            <button id="loginBtn" class="login-btn-red" onclick="doLogin()">로그인</button>
+            <div class="login-bottom-text">수학, 무제한으로 즐기세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="boot-splash">
+        <div class="bs-mark">R</div>
+        <div class="bs-name">런수학학원</div>
+        <div class="bs-sub">동영상 강의실</div>
+        <div class="bs-spin"></div>
+        <div class="bs-txt">로그인 정보를 확인하는 중...</div>
+      </div>
+
+      <div id="dashboard-section" class="section">
+          <div class="topbar">
+            <div class="tb-inner">
+            <div class="tb-l">
+              <div class="tb-logo">런수학<em>.</em></div>
+              <div class="tb-div"></div>
+              <div class="tb-sub">동영상 강의실</div>
+            </div>
+            <div class="tb-r">
+              <div class="who"><div class="avatar" id="user-badge-top">🌱</div><b id="user-name-top"></b><span>학생</span></div>
+              <button class="logout" onclick="doLogout()">로그아웃</button>
+            </div>
+            </div>
+          </div>
+
+          <div class="container">
+          <div class="dash">
+
+            <div class="card rank">
+              <div class="sec-h">
+                <div class="sec-t"><span class="ico">🏆</span>학습 랭킹</div>
+                <div class="sec-note">총 수강 강의 수 기준</div>
+              </div>
+              <div id="rank-list-study" class="rankgrid"><div class="rank-empty">불러오는 중...</div></div>
+            </div>
+
+            <div id="review-area" class="card review">
+              <div class="sec-h">
+                <div class="sec-t"><span class="ico">🚨</span>망각 방지 복습이 필요해요!</div>
+                <div class="sec-note">인쇄로 다시 풀거나, 다 풀었으면 완전해결</div>
+              </div>
+              <div id="review-list" class="rlist"></div>
+            </div>
+
+            <div class="card welcome">
+              <div>
+                <div class="gl">환영합니다, <em><span id="user-display-name"></span></em> 님! <span id="user-badge"></span></div>
+                <div class="gs" id="main-stats-text">학습 현황을 불러오는 중...</div>
+              </div>
+              <div class="wstat">
+                <div class="ring" id="stat-ring"><div class="in"><b id="ring-count">0</b><span>강의 수강</span></div></div>
+                <div class="wcol">
+                  <div class="wchip"><u></u><span id="tier-text">🌱 새싹 등급</span></div>
+                  <div class="wchip"><u style="background:#F7C948;"></u><span id="next-text">50강 달성 시 🥇</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="sec-h" style="padding:0 2px;margin-bottom:12px;">
+                <div class="sec-t" style="font-size:15px;">단원별 강의</div>
+                <div class="sec-note">단원을 누르면 강의 목록이 열립니다</div>
+              </div>
+              <div id="dashboard-area" class="cats"></div>
+            </div>
+
+          </div>
+          </div>
+        </div>
+
+        <div id="list-section" class="section">
+          <div class="container" style="padding-top:24px;">
+          <div class="listwrap">
+            <div class="lhead">
+              <button class="back" onclick="showSection('dashboard-section')">←</button>
+              <div style="min-width:0;">
+                <h4 id="cat-title">목록</h4>
+                <div class="lsub" id="cat-sub"></div>
+              </div>
+              <div class="lprog" id="cat-prog"></div>
+            </div>
+            <div id="list-area" class="items"></div>
+            <div class="lfoot"><span id="foot-done">완료 0강</span><div class="lb"><u id="foot-bar" style="width:0%"></u></div><span id="foot-left">남은 0강</span></div>
+          </div>
+          </div>
+        </div>
+
+      <div id="fullscreen-overlay">
+        <div class="vstage">
+          <div class="vtop">
+            <div>
+              <div class="vtitle" id="now-title"></div>
+              <div class="vsub" id="now-sub"></div>
+            </div>
+            <button class="xbtn" onclick="exitVideo()">✕ 닫기</button>
+          </div>
+          <div id="player-container"><div id="yt-player"></div></div>
+          <div class="vbot">
+            <div class="vbar"><u id="vbar-fill"></u></div>
+            <div class="vmeta"><span id="vtime-cur">00:00</span><span>80% 이상 시청하면 자동 완료</span><span id="vtime-dur">00:00</span></div>
+          </div>
+        </div>
+        <div class="tools">
+          <button id="btn-print-bar" class="tool red" onclick="showPrintConfirm()">🖨️ 문제지 인쇄</button>
+          <button id="btn-qna-bar" class="tool blue" onclick="sendQuestion()">🙋 쌤, 질문있어요!</button>
+          <button id="plus-btn" class="tool" onclick="toggleControlBox()">＋ 학습 도구</button>
+        </div>
+        <div class="hint">질문을 보내면 선생님 화면에 디스코드 알림이 가고, 인쇄는 AutoPrint 폴더로 전송됩니다.</div>
+
+        <div id="control-box">
+          <div class="modal-title" style="font-size:17px;font-weight:900;margin-bottom:14px;letter-spacing:-.3px;">학습 도구</div>
+          <button id="btn-print-menu" class="m-btn m-print" onclick="showPrintConfirm()">🖨️ 문제지 인쇄</button>
+          <button id="btn-qna" class="m-btn m-qna" onclick="sendQuestion()">🙋‍♂️ 쌤, 질문있어요!</button>
+          <button class="m-btn m-close" onclick="toggleControlBox()">닫기</button>
+        </div>
+
+        <div id="print-modal-inner" class="custom-modal">
+          <div class="modal-title" style="font-size:17px;font-weight:900;margin-bottom:14px;">🖨️ 학습 자료 인쇄</div>
+          <div style="margin-bottom:20px;color:#B6BDCB;font-size:13.5px;line-height:1.5;">문제지를 인쇄하시겠습니까?</div>
+          <button class="m-btn-half m-close" onclick="closePrintPopup()">아니요</button>
+          <button id="btn-print-real" class="m-btn-half m-print" onclick="doFolderPrint()">네, 인쇄</button>
+        </div>
+
+        <div id="qna-modal-inner" class="custom-modal">
+          <div class="modal-title" style="font-size:17px;font-weight:900;margin-bottom:14px;color:#8FB4FF;">🚨 호출 완료!</div>
+          <div style="margin-bottom:20px;color:#B6BDCB;font-size:13.5px;line-height:1.5;">디스코드로 알림을 보냈습니다.<br>잠시만 기다려주세요!</div>
+          <button class="m-btn-full m-qna" onclick="closeQnaPopup()">확인</button>
+        </div>
+      </div>
+
+
+    <script>
+    /* ==========================================================
+       [Vercel 프리뷰] google.script.run 호환 레이어
+       원본 화면은 google.script.run 으로 Apps Script 함수를 불렀습니다.
+       이 화면은 같은 함수를 /api/video/rpc 프록시로 부릅니다.
+       함수 이름·인자·성공/실패 처리 방식은 원본과 같습니다.
+       ========================================================== */
+    (function () {
+      var API = '/api/video/rpc';
+      var WRITE = { markAsWatched: 1, requestPrintToFolder: 1, requestQuestionToPC: 1, setReviewCompletelySolved: 1 };
+      var succ = null, fail = null, warned = false;
+
+      // 프리뷰에서는 쓰기가 저장되지 않습니다 → 처음 한 번만 알립니다.
+      function previewWriteNotice() {
+        if (warned) return;
+        warned = true;
+        var d = document.createElement('div');
+        d.textContent = '미리보기 화면입니다 · 시청 기록·인쇄·질문 저장은 아직 연결되지 않았습니다.';
+        d.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;' +
+          'background:rgba(16,19,26,.96);color:#EEF1F6;border:1px solid #2E3647;border-radius:12px;' +
+          'padding:12px 18px;font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:700;' +
+          'box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center';
+        document.body.appendChild(d);
+        setTimeout(function () { d.style.transition = 'opacity .4s'; d.style.opacity = '0'; }, 4200);
+        setTimeout(function () { d.remove(); }, 4800);
+      }
+
+      function invoke(fn, args) {
+        var s = succ, f = fail;
+        succ = null; fail = null;
+        if (WRITE[fn]) previewWriteNotice();
+        fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fn: fn, args: args }),
+          cache: 'no-store'
+        }).then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j && j.ok) { if (s) s(j.result); }
+            else if (f) f(new Error((j && j.error) ? j.error : '서버 오류'));
+          })
+          .catch(function (e) { if (f) f(e); });
+      }
+
+      var run = {
+        withSuccessHandler: function (h) { succ = h; return run; },
+        withFailureHandler: function (h) { fail = h; return run; }
+      };
+      ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets',
+       'markAsWatched', 'requestPrintToFolder', 'requestQuestionToPC', 'setReviewCompletelySolved'
+      ].forEach(function (fn) {
+        run[fn] = function () { invoke(fn, Array.prototype.slice.call(arguments)); };
+      });
+      window.google = window.google || {};
+      window.google.script = window.google.script || {};
+      window.google.script.run = run;
+      window.__VIDEO_RPC = 'preview';   // 자동 점검용 표식(화면과 무관)
+
+      // QR 게이트: ?vid= 로 들어오면 강의 영상 화면만 보여줍니다(원본 doGet과 같은 동작)
+      (function () {
+        var m = location.search.match(/[?&]vid=([^&]+)/);
+        if (!m) return;
+        var vid = decodeURIComponent(m[1]);
+        var qr = document.getElementById('qr-branch');
+        var frame = document.getElementById('qr-iframe');
+        if (!qr || !frame) return;
+        Array.prototype.forEach.call(document.body.children, function (el) {
+          if (el !== qr) el.style.display = 'none';
+        });
+        qr.style.display = 'block';
+        frame.src = frame.getAttribute('data-qr-src').replace('{VID}', encodeURIComponent(vid));
+      })();
+    })();
+    </script>
+
+    <script>
+        let currentUser = ""; let currentStudentId = ""; let globalData = {};
+        let currentPdf = ""; let currentVideoTitle = ""; let currentVideoId = "";
+        let player; let progressInterval; let currentCat = ""; let currentIdx = -1; let isCurrentMarked = false;
+        let reviewItems = []; let categoryNames = [];
+
+        /* 로그인 유지 저장 키 */
+        const LOGIN_KEY = 'runmath_video_login';
+        const NAME_PREFIX = 'runmath_login:';
+
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        setTimeout(showScreen, 2000);
+
+        /* ---------- 로그인 유지 ---------- */
+        function saveLogin(name, id) {
+          var payload = JSON.stringify({ name: name, id: String(id) });
+          try { localStorage.setItem(LOGIN_KEY, payload); } catch (e) {}
+          try { window.name = NAME_PREFIX + payload; } catch (e) {}
+        }
+        function readLogin() {
+          var raw = null;
+          try { raw = localStorage.getItem(LOGIN_KEY); } catch (e) {}
+          if (!raw) {
+            try {
+              if (typeof window.name === 'string' && window.name.indexOf(NAME_PREFIX) === 0) {
+                raw = window.name.slice(NAME_PREFIX.length);
+              }
+            } catch (e) {}
+          }
+          if (!raw) return null;
+          try {
+            var obj = JSON.parse(raw);
+            if (obj && obj.name && obj.id !== undefined && obj.id !== null && String(obj.id) !== '') {
+              return { name: String(obj.name), id: String(obj.id) };
+            }
+          } catch (e) {}
+          return null;
+        }
+        function clearLogin() {
+          try { localStorage.removeItem(LOGIN_KEY); } catch (e) {}
+          try {
+            if (typeof window.name === 'string' && window.name.indexOf(NAME_PREFIX) === 0) window.name = '';
+          } catch (e) {}
+        }
+        function hideSplash() {
+          var sp = document.getElementById('boot-splash');
+          if (sp) sp.style.display = 'none';
+        }
+        function tryAutoLogin() {
+          var saved = readLogin();
+          if (!saved) { showScreen(); return; }
+          var sp = document.getElementById('boot-splash');
+          if (sp) sp.style.display = 'flex';
+          google.script.run
+            .withSuccessHandler(function(res) {
+              if (res && res.success) {
+                enterDashboard(res.name || saved.name, saved.id, false);
+              } else {
+                clearLogin();
+                hideSplash();
+                showScreen();
+              }
+            })
+            .withFailureHandler(function() {
+              hideSplash();
+              showScreen();
+            })
+            .tryLogin(saved.name, saved.id);
+        }
+
+        function enterDashboard(name, id, withIntro) {
+          currentUser = name; currentStudentId = id;
+          document.getElementById('user-display-name').innerText = currentUser;
+          var topName = document.getElementById('user-name-top');
+          if (topName) topName.innerText = currentUser;
+
+          if (withIntro) {
+            var sound = document.getElementById('netflix-sound');
+            if (sound) { sound.volume = 1.0; sound.play().catch(function(e){}); }
+
+            try {
+              var msg = new SpeechSynthesisUtterance();
+              msg.text = currentUser + " 학생, 환영합니다. 수학, 무제한으로 즐기세요.";
+              msg.lang = 'ko-KR';
+              msg.rate = 1.3;
+              msg.pitch = 1.2;
+              window.speechSynthesis.speak(msg);
+            } catch (e) {}
+          }
+
+          loadData(); checkReviews(); loadStats();
+          showSection('dashboard-section');
+          hideSplash();
+        }
+
+        function doLogout() {
+          currentUser = ""; currentStudentId = "";
+          clearLogin();
+          document.getElementById('inputName').value = "";
+          document.getElementById('inputId').value = "";
+          document.getElementById('loginBtn').innerText = "로그인";
+          document.getElementById('dashboard-section').style.display = 'none';
+          document.getElementById('dashboard-section').classList.remove('active');
+          document.getElementById('list-section').style.display = 'none';
+          document.getElementById('list-section').classList.remove('active');
+          var loginSec = document.getElementById('login-section');
+          loginSec.style.display = 'flex';
+          loginSec.classList.add('active');
+          loginSec.classList.add('loaded');
+        }
+
+        function onYouTubeIframeAPIReady() {
+          player = new YT.Player('yt-player', {
+            height: '100%', width: '100%', videoId: '',
+            playerVars: { 'autoplay': 1, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
+            events: { 'onStateChange': onPlayerStateChange }
+          });
+        }
+        function onPlayerStateChange(event) { if (event.data == YT.PlayerState.PLAYING) startProgressCheck(); else stopProgressCheck(); }
+        function startProgressCheck() {
+          stopProgressCheck();
+          progressInterval = setInterval(function() {
+            if (player && player.getCurrentTime) {
+              var duration = player.getDuration(); var current = player.getCurrentTime();
+              updateProgressUI(current, duration);
+              if (duration > 0 && (current / duration) >= 0.8 && !isCurrentMarked) markVideoComplete();
+            }
+          }, 1000);
+        }
+        function stopProgressCheck() { if (progressInterval) clearInterval(progressInterval); }
+        function updateProgressUI(current, duration) {
+          var fill = document.getElementById('vbar-fill');
+          var curEl = document.getElementById('vtime-cur');
+          var durEl = document.getElementById('vtime-dur');
+          if (fill && duration > 0) fill.style.width = Math.min(100, Math.round((current / duration) * 100)) + '%';
+          if (curEl) curEl.innerText = formatTime(current);
+          if (durEl && duration > 0) durEl.innerText = formatTime(duration);
+        }
+        function formatTime(sec) {
+          sec = Math.max(0, Math.floor(Number(sec) || 0));
+          var m = Math.floor(sec / 60); var s = sec % 60;
+          return (m < 10 ? '0' + m : '' + m) + ':' + (s < 10 ? '0' + s : '' + s);
+        }
+        function markVideoComplete() {
+          isCurrentMarked = true; stopProgressCheck();
+          google.script.run.markAsWatched(currentUser, currentVideoId);
+          if (globalData[currentCat] && globalData[currentCat][currentIdx]) globalData[currentCat][currentIdx].watched = true;
+          var catTitle = document.getElementById('cat-title').innerText;
+          if (catTitle === currentCat) renderList(currentCat);
+        }
+
+        function doLogin() {
+          var name = document.getElementById('inputName').value; var id = document.getElementById('inputId').value;
+          var btn = document.getElementById('loginBtn');
+          if (!name || !id) { alert("빈칸을 채워주세요."); return; }
+          btn.innerText = "확인 중...";
+          google.script.run.withFailureHandler(function(err) { alert("🔥 에러!\n" + err.message); btn.innerText = "로그인"; })
+          .withSuccessHandler(function(res) {
+            if (res.success) {
+              saveLogin(res.name || name, id);
+              enterDashboard(res.name, id, true);
+              btn.innerText = "로그인";
+            } else { alert("로그인 실패!\n이름과 등원번호를 확인하세요."); btn.innerText = "로그인"; }
+          }).tryLogin(name, id);
+        }
+        function loadData() { google.script.run.withSuccessHandler(function(data) { globalData = data || {}; renderDashboard(); }).getGroupedVideoList(currentUser); }
+
+        function loadStats() {
+          google.script.run.withSuccessHandler(function(res) {
+            var count = res.myCount || 0;
+            var badge = (count >= 80) ? "👑" : (count >= 50 ? "🥇" : "🌱");
+            document.getElementById('user-badge').innerText = badge;
+            var topBadge = document.getElementById('user-badge-top');
+            if (topBadge) topBadge.innerText = badge;
+            document.getElementById('main-stats-text').innerText = "현재 총 " + count + "강의 강의를 수강하셨습니다.";
+
+            var tier = document.getElementById('tier-text');
+            var next = document.getElementById('next-text');
+            if (tier) tier.innerText = (count >= 80) ? "👑 마스터 등급" : (count >= 50 ? "🥇 골드 등급" : "🌱 새싹 등급");
+            if (next) next.innerText = (count >= 80) ? "80강 달성 완료" : (count >= 50 ? "80강 달성 시 👑" : "50강 달성 시 🥇");
+
+            var ring = document.getElementById('stat-ring');
+            var ringCount = document.getElementById('ring-count');
+            if (ringCount) ringCount.innerText = count;
+            if (ring) {
+              var pct = Math.max(0, Math.min(100, Math.round((count / 80) * 100)));
+              ring.style.background = "conic-gradient(var(--red) 0 " + pct + "%, #232935 " + pct + "% 100%)";
+            }
+
+            var studyDiv = document.getElementById('rank-list-study');
+            if (!studyDiv) return;
+            studyDiv.innerHTML = "";
+            var list = res.topRankers || [];
+            if (list.length === 0) { studyDiv.innerHTML = '<div class="rank-empty">아직 랭킹 기록이 없습니다.</div>'; return; }
+            var max = 1;
+            for (var k = 0; k < list.length; k++) { if ((list[k].count || 0) > max) max = list[k].count || 0; }
+            for (var i = 0; i < list.length; i++) {
+              var s = list[i];
+              var isMe = (String(s.name).replace(/\s/g, '') === String(currentUser).replace(/\s/g, ''));
+              var box = document.createElement('div');
+              box.className = 'rk' + (i === 0 ? ' first' : '') + (isMe ? ' me' : '');
+              var w = Math.max(4, Math.round(((s.count || 0) / max) * 100));
+              box.innerHTML = (isMe ? '<div class="metag">나</div>' : '') +
+                '<div class="pos">' + (i + 1) + '위</div>' +
+                '<div class="nm"></div>' +
+                '<div class="ct">' + (s.count || 0) + '<i>강</i></div>' +
+                '<div class="bar"><u style="width:' + w + '%"></u></div>';
+              box.querySelector('.nm').textContent = s.name;
+              studyDiv.appendChild(box);
+            }
+          }).getStatsData(currentStudentId);
+        }
+
+        function checkReviews() { google.script.run.withSuccessHandler(function(list) {
+          var area = document.getElementById('review-area'); var div = document.getElementById('review-list');
+          div.innerHTML = "";
+          reviewItems = list || [];
+          if (reviewItems.length > 0) {
+            area.style.display = "block";
+            reviewItems.forEach(function(item, index) {
+              var m = String(item.title).match(/\[(5일차|12일차)\s*복습\]\s*(.*)$/);
+              var dayText = m ? m[1] : "";
+              var titleText = m ? m[2] : String(item.title).replace(/^[🚨🔥]\s*/, "").trim();
+
+              var row = document.createElement('div');
+              row.id = "review-item-" + index;
+              row.className = "ritem";
+              row.innerHTML = '<div class="rl"><span class="day' + (dayText === '12일차' ? ' d12' : (dayText ? '' : ' dnone')) + '"></span><span class="rtitle"></span></div>' +
+                '<div class="racts"><button class="b-ghost">🖨️ 인쇄</button><button class="b-solid">완전해결</button></div>';
+              row.querySelector('.day').textContent = dayText;
+              row.querySelector('.rtitle').textContent = titleText;
+              row.querySelector('.b-ghost').addEventListener('click', function() { printReview(this, index); });
+              row.querySelector('.b-solid').addEventListener('click', function() { solveReview(this, index); });
+              div.appendChild(row);
+            });
+          } else { area.style.display = "none"; }
+        }).getReviewTargets(currentStudentId); }
+
+        function printReview(btn, index) {
+          var item = reviewItems[index];
+          if (!item) return;
+          directPrint(btn, item.pdfUrl, item.title, item.videoId, index);
+        }
+        function solveReview(btn, index) {
+          var item = reviewItems[index];
+          if (!item) return;
+          markCompletelySolved(btn, item.videoId, index);
+        }
+        function removeReviewRow(index) {
+          var itemRow = document.getElementById('review-item-' + index);
+          if (itemRow) itemRow.remove();
+          var div = document.getElementById('review-list');
+          if (div && div.children.length === 0) { document.getElementById('review-area').style.display = 'none'; }
+        }
+
+        function directPrint(btn, pdfUrl, title, vId, index) {
+          btn.innerText = "전송..."; btn.disabled = true;
+          google.script.run.withSuccessHandler(function() {
+            removeReviewRow(index);
+          }).requestPrintToFolder(currentUser, pdfUrl, currentStudentId, title, vId);
+        }
+
+        function markCompletelySolved(btn, videoId, index) {
+          if (!confirm("이 학습지를 완전히 해결한 것으로 처리하시겠습니까?\n이후 복습 목록에 더 이상 나타나지 않습니다.")) return;
+          btn.innerText = "처리중..."; btn.disabled = true;
+          google.script.run.withSuccessHandler(function() {
+            removeReviewRow(index);
+          }).withFailureHandler(function(err) { alert("오류: " + err.message); btn.innerText = "완전해결"; btn.disabled = false; }).setReviewCompletelySolved(currentStudentId, videoId);
+        }
+
+        function renderDashboard() {
+          var div = document.getElementById('dashboard-area');
+          div.innerHTML = "";
+          categoryNames = Object.keys(globalData);
+          categoryNames.forEach(function(cat, i) {
+            var videos = globalData[cat] || [];
+            var subTotal = videos.length;
+            var subWatched = videos.filter(function(v){ return v.watched; }).length;
+            var percent = subTotal === 0 ? 0 : Math.round((subWatched / subTotal) * 100);
+
+            var card = document.createElement('div');
+            card.className = 'cat';
+            card.innerHTML = '<div class="tn"><span class="tn-name"></span><i>›</i></div>' +
+              '<div class="meta"><div class="pc">' + percent + '<small>%</small></div><div class="cnt">' + subWatched + ' / ' + subTotal + '강 완료</div></div>' +
+              '<div class="pbar' + (percent >= 100 ? ' done' : '') + '"><u style="width:' + percent + '%"></u></div>';
+            card.querySelector('.tn-name').textContent = cat;
+            card.addEventListener('click', function() { renderList(cat); });
+            div.appendChild(card);
+          });
+        }
+
+        function renderList(cat) {
+          document.getElementById('cat-title').innerText = cat;
+          currentCat = cat;
+          var videos = globalData[cat] || [];
+          var total = videos.length;
+          var done = videos.filter(function(v){ return v.watched; }).length;
+          document.getElementById('cat-sub').innerText = total + "강 중 " + done + "강 완료";
+          document.getElementById('cat-prog').innerText = done + " / " + total;
+          document.getElementById('foot-done').innerText = "완료 " + done + "강";
+          document.getElementById('foot-left').innerText = "남은 " + (total - done) + "강";
+          document.getElementById('foot-bar').style.width = (total === 0 ? 0 : Math.round((done / total) * 100)) + "%";
+
+          var div = document.getElementById('list-area');
+          div.innerHTML = "";
+          videos.forEach(function(v, idx) {
+            var lockedClass = v.locked ? " lock" : "";
+            var icon = v.locked ? "🔒" : (v.watched ? "✓" : "▶");
+            var row = document.createElement('div');
+            row.className = "it" + (v.locked ? " lock" : (v.watched ? " done" : " now"));
+            var no = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+            row.innerHTML = '<div class="no">' + no + '</div>' +
+              '<div class="ic">' + icon + '</div>' +
+              '<div class="tt"></div>' +
+              (v.pdfUrl && String(v.pdfUrl).length > 5 ? '<div class="tg">문제지 PDF</div>' : '') +
+              (v.locked ? '' : '<div class="play">▶</div>');
+            row.querySelector('.tt').textContent = v.title;
+            row.addEventListener('click', function() { startVideo(cat, idx); });
+            div.appendChild(row);
+          });
+          showSection('list-section');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        function startVideo(cat, idx) {
+          var v = globalData[cat][idx];
+          if (!v) return;
+          if (v.locked) { alert("🔒 이 강의는 아직 열리지 않았습니다."); return; }
+          currentVideoTitle = v.title; currentVideoId = v.videoId; currentPdf = v.pdfUrl; currentCat = cat; currentIdx = idx; isCurrentMarked = v.watched;
+
+          document.getElementById('now-title').innerText = v.title;
+          document.getElementById('now-sub').innerText = cat;
+          document.getElementById('vbar-fill').style.width = '0%';
+          document.getElementById('vtime-cur').innerText = '00:00';
+          document.getElementById('vtime-dur').innerText = '00:00';
+
+          var overlay = document.getElementById('fullscreen-overlay');
+          overlay.style.display = 'flex';
+          if (overlay.requestFullscreen) { try { overlay.requestFullscreen(); } catch (e) {} }
+          if (player && player.cueVideoById) player.cueVideoById(v.videoId);
+          document.getElementById('control-box').style.display = 'none';
+          closePrintPopup();
+          closeQnaPopup();
+
+          var hasPdf = (v.pdfUrl && String(v.pdfUrl).length > 5);
+          document.getElementById('print-modal-inner').style.display = hasPdf ? 'block' : 'none';
+          document.getElementById('btn-print-menu').style.display = hasPdf ? 'block' : 'none';
+          var barPrint = document.getElementById('btn-print-bar');
+          if (barPrint) barPrint.style.display = hasPdf ? 'flex' : 'none';
+        }
+
+        function toggleControlBox() { var box = document.getElementById('control-box'); box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none'; }
+        function sendQuestion() {
+          var time = "00:00";
+          if (player && player.getCurrentTime) { var sec = Math.floor(player.getCurrentTime()); time = Math.floor(sec / 60) + "분" + (sec % 60) + "초"; }
+          document.getElementById('qna-modal-inner').style.display = 'none';
+          document.getElementById('control-box').style.display = 'none';
+          google.script.run.requestQuestionToPC(currentUser, currentVideoTitle, time);
+        }
+        function closeQnaPopup() { document.getElementById('qna-modal-inner').style.display = 'none'; }
+        function showPrintConfirm() { document.getElementById('control-box').style.display = 'none'; document.getElementById('print-modal-inner').style.display = 'block'; }
+        function closePrintPopup() { document.getElementById('print-modal-inner').style.display = 'none'; }
+        function doFolderPrint() { closePrintPopup(); document.getElementById('control-box').style.display = 'none'; google.script.run.requestPrintToFolder(currentUser, currentPdf, currentStudentId, currentVideoTitle, currentVideoId); }
+        function exitVideo() {
+          if (player && player.stopVideo) player.stopVideo();
+          stopProgressCheck();
+          document.getElementById('fullscreen-overlay').style.display = 'none';
+          document.getElementById('control-box').style.display = 'none';
+          closePrintPopup(); closeQnaPopup();
+          if (document.fullscreenElement) document.exitFullscreen();
+        }
+        function showSection(id) {
+          document.querySelectorAll('.section').forEach(function(e) { e.style.display = 'none'; e.classList.remove('active'); });
+          var target = document.getElementById(id);
+          if (target) { target.style.display = (id === 'login-section') ? 'flex' : 'block'; target.classList.add('active'); }
+        }
+
+        tryAutoLogin();
+      </script>
+
+    <!-- ▲ 앱 화면 끝 ▲ -->
+
+  </body>
+</html>
