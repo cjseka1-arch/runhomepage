@@ -197,15 +197,15 @@
 
       /* ---------- 플레이어 ---------- */
       #fullscreen-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#05060A;z-index:9999;display:none;flex-direction:column;}
-      .vstage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(700px 400px at 50% 45%, #141926, #05060A 75%);overflow:hidden;min-height:0;}
-      #player-container{width:100%;height:100%;position:relative;}
+      .vstage{flex:1;position:relative;display:flex;flex-direction:column;background:#05060A;overflow:hidden;min-height:0;}
+      #player-container{flex:1;min-height:0;width:100%;position:relative;}
       #yt-player{position:absolute;top:0;left:0;width:100%;height:100%;}
-      .vtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(0,0,0,.8),transparent);pointer-events:none;}
+      .vtop{position:relative;z-index:3;width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 16px;background:#0C0F15;border-bottom:1px solid #1B2130;flex:none;}
       .vtitle{font-size:13px;font-weight:800;letter-spacing:-.2px;text-shadow:0 2px 8px rgba(0,0,0,.8);}
       .vsub{font-size:10.5px;color:#A9B0BE;margin-top:3px;}
       .xbtn{font-size:10.5px;font-weight:800;color:#D6DBE5;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit;pointer-events:auto;flex:none;}
       .xbtn:hover{background:rgba(0,0,0,.6);}
-      .vbot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px 16px 12px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);pointer-events:none;}
+      .vbot{position:relative;z-index:3;width:100%;padding:10px 16px;background:#0C0F15;border-top:1px solid #1B2130;flex:none;}
       .vbar{height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;}
       .vbar u{display:block;height:100%;width:0%;background:var(--red);transition:width .4s linear;}
       .vmeta{display:flex;justify-content:space-between;margin-top:7px;font-size:9.5px;color:#B7BECB;letter-spacing:.3px;gap:8px;}
