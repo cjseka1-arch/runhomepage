@@ -223,7 +223,7 @@
       .vsub{font-size:10.5px;color:#A9B0BE;margin-top:3px;}
       .xbtn{font-size:10.5px;font-weight:800;color:#D6DBE5;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit;pointer-events:auto;flex:none;}
       .xbtn:hover{background:rgba(0,0,0,.6);}
-      .vbot{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px 16px 12px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);pointer-events:none;}
+      .vbot{display:none !important;}
       .vbar{height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;}
       .vbar u{display:block;height:100%;width:0%;background:var(--red);transition:width .4s linear;}
       .vmeta{display:flex;justify-content:space-between;margin-top:7px;font-size:9.5px;color:#B7BECB;letter-spacing:.3px;gap:8px;}
@@ -419,7 +419,7 @@
 
         <div class="qr-video">
           <iframe id="qr-iframe" width="100%" height="100%"
-                  src="about:blank" data-qr-src="https://www.youtube.com/embed/{VID}?rel=0&modestbranding=1&playsinline=1&vq=hd1080&autoplay=1"
+                  src="about:blank" data-qr-src="https://www.youtube.com/embed/{VID}?rel=0&modestbranding=1&playsinline=1&cc_load_policy=0&iv_load_policy=3&vq=hd1080&autoplay=1"
                   frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
           </iframe>
         </div>
@@ -824,8 +824,14 @@
         function onYouTubeIframeAPIReady() {
           player = new YT.Player('yt-player', {
             height: '100%', width: '100%', videoId: '',
-            playerVars: { 'autoplay': 1, 'controls': 0, 'disablekb': 1, 'fs': 0, 'rel': 0, 'modestbranding': 1, 'iv_load_policy': 3, 'playsinline': 1 },
-            events: { 'onStateChange': onPlayerStateChange }
+            playerVars: { 'autoplay': 1, 'controls': 0, 'cc_load_policy': 0, 'iv_load_policy': 3, 'disablekb': 1, 'fs': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
+            events: {
+              'onReady': function() {
+                try { player.unloadModule('captions'); } catch (e) {}
+                try { player.unloadModule('cc'); } catch (e) {}
+              },
+              'onStateChange': onPlayerStateChange
+            }
           });
         }
         function setCoverState(visible, btnText) {
@@ -837,6 +843,8 @@
         function onPlayerStateChange(event) {
           var playBtn = document.getElementById('rm-play-btn');
           if (event.data == YT.PlayerState.PLAYING) {
+            try { player.unloadModule('captions'); } catch (e) {}
+            try { player.unloadModule('cc'); } catch (e) {}
             setCoverState(false);
             if (playBtn) playBtn.innerText = '⏸ 일시정지';
             startProgressCheck();
