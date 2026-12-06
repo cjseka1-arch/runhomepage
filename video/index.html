@@ -601,35 +601,19 @@
 
     <script>
     /* ==========================================================
-       [Vercel 프리뷰] google.script.run 호환 레이어
+       google.script.run 호환 레이어
        원본 화면은 google.script.run 으로 Apps Script 함수를 불렀습니다.
-       이 화면은 같은 함수를 /api/video/rpc 프록시로 부릅니다.
+       이 화면은 같은 함수를 /api/video/rpc 프록시 → Apps Script doPost 로 부릅니다.
        함수 이름·인자·성공/실패 처리 방식은 원본과 같습니다.
        ========================================================== */
     (function () {
       var API = '/api/video/rpc';
-      var WRITE = { markAsWatched: 1, requestPrintToFolder: 1, requestQuestionToPC: 1, setReviewCompletelySolved: 1 };
-      var succ = null, fail = null, warned = false;
+      var succ = null, fail = null;
 
-      // 프리뷰에서는 쓰기가 저장되지 않습니다 → 처음 한 번만 알립니다.
-      function previewWriteNotice() {
-        if (warned) return;
-        warned = true;
-        var d = document.createElement('div');
-        d.textContent = '미리보기 화면입니다 · 시청 기록·인쇄·질문 저장은 아직 연결되지 않았습니다.';
-        d.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;' +
-          'background:rgba(16,19,26,.96);color:#EEF1F6;border:1px solid #2E3647;border-radius:12px;' +
-          'padding:12px 18px;font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:700;' +
-          'box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center';
-        document.body.appendChild(d);
-        setTimeout(function () { d.style.transition = 'opacity .4s'; d.style.opacity = '0'; }, 4200);
-        setTimeout(function () { d.remove(); }, 4800);
-      }
-
+      // 쓰기(시청완료·인쇄·질문·완전해결)도 같은 프록시를 거쳐 Apps Script doPost 로 실제 저장됩니다.
       function invoke(fn, args) {
         var s = succ, f = fail;
         succ = null; fail = null;
-        if (WRITE[fn]) previewWriteNotice();
         fetch(API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -655,7 +639,7 @@
       window.google = window.google || {};
       window.google.script = window.google.script || {};
       window.google.script.run = run;
-      window.__VIDEO_RPC = 'preview';   // 자동 점검용 표식(화면과 무관)
+      window.__VIDEO_RPC = 'apps-post';   // 자동 점검용 표식(화면과 무관)
 
       // QR 게이트: ?vid= 로 들어오면 강의 영상 화면만 보여줍니다(원본 doGet과 같은 동작)
       (function () {

@@ -1,16 +1,18 @@
 // =====================================================================
-//  런수학학원 동영상 강의실 — Vercel 프리뷰용 RPC 프록시
+//  런수학학원 동영상 강의실 — /video RPC 프록시
 //  경로: /api/video/rpc
 //
 //  하는 일: 화면(video/index.html)이 부르던 google.script.run 함수를
 //          같은 이름·같은 반환 모양으로 대신 실행합니다.
 //
-//  데이터 출처: Apps Script `동영상웹스크립트`가 쓰는 것과 **같은 스프레드시트**
-//  (12DaiejaRu03UV5amGV2CY-prOH8svb2r1hd1F_ibxzE)의 gviz CSV 내보내기.
-//  Apps Script 웹앱은 doGet만 있고 doPost가 없어서 서버사이드에서 함수를
-//  호출할 수 없습니다(POST → "Script function not found: doPost").
-//  그래서 읽기는 시트에서 직접 읽고, 로직은 Code.gs와 1:1로 옮겼습니다.
-//  쓰기(시청완료/인쇄/질문/완전해결)는 프리뷰에서 저장되지 않습니다.
+//  실행 경로 두 가지
+//   ① Apps Script 경유(운영)  — VIDEO_APPS_URL·VIDEO_APPS_KEY 가 설정되면
+//      운영 프로젝트 `동영상웹스크립트`의 doPost(JSON 입구)를 호출합니다.
+//      읽기·쓰기 모두 원본 Code.gs 함수가 그대로 실행되므로
+//      시청완료·문제지 인쇄·질문·완전해결이 실제로 저장됩니다.
+//   ② 시트 직접 읽기(대체)     — 위 두 값이 없을 때의 예전 방식.
+//      gviz CSV 로 같은 스프레드시트를 읽어 읽기만 흉내 냅니다(쓰기 저장 안 됨).
+//      스프레드시트를 비공개로 바꾼 뒤에는 이 경로는 동작하지 않습니다.
 // =====================================================================
 'use strict';
 
@@ -18,11 +20,46 @@ const DB_ID = process.env.VIDEO_DB_ID || '12DaiejaRu03UV5amGV2CY-prOH8svb2r1hd1F
 const GVIZ = (sheet) =>
   `https://docs.google.com/spreadsheets/d/${DB_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheet)}`;
 
-const SHEET_TTL_MS = 60 * 1000;            // 시트 캐시 60초 (같은 인스턴스 안에서)
+const APPS_URL = process.env.VIDEO_APPS_URL || '';
+const APPS_KEY = process.env.VIDEO_APPS_KEY || '';
+const USE_APPS = !!(APPS_URL && APPS_KEY);
+
+const APPS_TIMEOUT_MS = 25 * 1000;         // Apps Script 한 번 호출 상한
+const RESULT_TTL_MS = 30 * 1000;           // 읽기 결과 캐시(같은 서버 인스턴스 안)
+const SHEET_TTL_MS = 60 * 1000;            // ② 경로의 시트 캐시
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;  // 한국 시간 고정 (서버 TZ와 무관하게)
 
 // ---------------------------------------------------------------------
-// CSV (따옴표·줄바꿈 처리)
+// ① Apps Script doPost 호출
+// ---------------------------------------------------------------------
+async function callApps(fn, args) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), APPS_TIMEOUT_MS);
+  try {
+    const res = await fetch(APPS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: APPS_KEY, fn, args }),
+      cache: 'no-store',
+      redirect: 'follow',
+      signal: ctl.signal
+    });
+    const text = await res.text();
+    let out;
+    try { out = JSON.parse(text); }
+    catch (e) { throw new Error(`Apps Script 응답이 JSON이 아닙니다 (HTTP ${res.status})`); }
+    if (!out || !out.ok) throw new Error((out && out.error) ? out.error : 'Apps Script 오류');
+    return out.result === undefined ? null : out.result;
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw new Error('Apps Script 응답 시간 초과');
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// ---------------------------------------------------------------------
+// CSV (따옴표·줄바꿈 처리) — ② 경로용
 // ---------------------------------------------------------------------
 function parseCsv(text) {
   const rows = [];
@@ -54,7 +91,7 @@ function parseCsv(text) {
 }
 
 // ---------------------------------------------------------------------
-// 시트 읽기 (캐시)
+// 시트 읽기 (캐시) — ② 경로용
 // ---------------------------------------------------------------------
 const sheetCache = new Map();
 
@@ -103,7 +140,7 @@ function todayKstStart() {
 }
 
 // =====================================================================
-// Code.gs 이식 (함수 이름·인자·반환 모양 동일)
+// ② Code.gs 이식 (환경값이 없을 때만 사용 — 읽기 전용)
 // =====================================================================
 
 // [로그인] tryLogin(name, id)
@@ -166,7 +203,7 @@ async function getGroupedVideoList(studentName) {
 //  Apps Script 는 함수 반환값을 자바 HashMap 을 거쳐 브라우저로 보내기 때문에
 //  화면 카드 순서가 시트 순서가 아니라 해시 버킷 순서가 됩니다.
 //  (Java String.hashCode → (h ^ h>>>16) & (cap-1), 같은 버킷은 삽입 순서)
-//  같은 순서로 보여야 화면이 글자 그대로 같아지므로 여기서 동일하게 정렬합니다.
+//  운영 화면과 카드 순서가 같아야 하므로 doPost 응답도 같은 순서로 재배열합니다.
 // ---------------------------------------------------------------------
 function javaStringHash(s) {
   let h = 0;
@@ -271,16 +308,43 @@ async function getReviewTargets(studentId) {
 }
 
 // =====================================================================
-// 쓰기 — 프리뷰에서는 저장하지 않습니다 (doPost 승인 후 연결)
+// 함수 표
 // =====================================================================
-const WRITE_FNS = {
-  markAsWatched: async () => ({ success: true }),
-  requestPrintToFolder: async () => ({ success: true }),
-  requestQuestionToPC: async () => ({ success: true }),
-  setReviewCompletelySolved: async () => ({ success: true })
-};
+const READ_FNS = ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets'];
+const WRITE_FNS = ['markAsWatched', 'requestPrintToFolder', 'requestQuestionToPC', 'setReviewCompletelySolved'];
 
-const READ_FNS = { tryLogin, getGroupedVideoList, getStatsData, getReviewTargets };
+const LEGACY_READ = { tryLogin, getGroupedVideoList, getStatsData, getReviewTargets };
+
+// 같은 인자로 짧은 시간 안에 다시 부르면 Apps Script 를 다시 부르지 않습니다.
+const resultCache = new Map();
+
+async function runRead(fn, args) {
+  const key = fn + '\u0000' + JSON.stringify(args);
+  const hit = resultCache.get(key);
+  const now = Date.now();
+  if (hit && now - hit.at < RESULT_TTL_MS) return hit.value;
+
+  let value;
+  if (USE_APPS) {
+    value = await callApps(fn, args);
+    // 운영 화면과 같은 카드 순서로 보여주기 위해 단원 키를 해시 버킷 순서로 재배열
+    if (fn === 'getGroupedVideoList' && value && typeof value === 'object' && !Array.isArray(value)) {
+      value = javaHashMapOrder(value);
+    }
+  } else {
+    value = await LEGACY_READ[fn](...args);
+  }
+  resultCache.set(key, { at: now, value });
+  return value;
+}
+
+async function runWrite(fn, args) {
+  if (!USE_APPS) {
+    // 예전 프리뷰처럼 '저장된 척' 하지 않습니다. 설정이 없으면 실패로 알립니다.
+    throw new Error('쓰기 입구가 설정되지 않았습니다(VIDEO_APPS_URL·VIDEO_APPS_KEY).');
+  }
+  return callApps(fn, args);
+}
 
 // =====================================================================
 // HTTP 핸들러
@@ -315,14 +379,16 @@ module.exports = async function handler(req, res) {
   const args = Array.isArray(body && body.args) ? body.args : [];
 
   if (typeof fn !== 'string' || !fn) return send(400, { ok: false, error: 'fn 이 없습니다.' });
-  if (!READ_FNS[fn] && !WRITE_FNS[fn]) return send(400, { ok: false, error: `알 수 없는 함수: ${fn}` });
+  const isRead = READ_FNS.indexOf(fn) >= 0;
+  const isWrite = WRITE_FNS.indexOf(fn) >= 0;
+  if (!isRead && !isWrite) return send(400, { ok: false, error: `알 수 없는 함수: ${fn}` });
 
   try {
-    if (WRITE_FNS[fn]) {
-      const result = await WRITE_FNS[fn](...args);
-      return send(200, { ok: true, preview: true, saved: false, result });
+    if (isWrite) {
+      const result = await runWrite(fn, args);
+      return send(200, { ok: true, saved: true, result });
     }
-    const result = await READ_FNS[fn](...args);
+    const result = await runRead(fn, args);
     return send(200, { ok: true, result });
   } catch (e) {
     return send(200, { ok: false, error: (e && e.message) ? e.message : String(e) });
@@ -330,4 +396,4 @@ module.exports = async function handler(req, res) {
 };
 
 // 로컬 검증용 내부 노출
-module.exports._internals = { parseCsv, kstDayStart, getSheet, videoIdOf };
+module.exports._internals = { parseCsv, kstDayStart, getSheet, videoIdOf, javaHashMapOrder, USE_APPS };
