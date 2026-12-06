@@ -2,6 +2,7 @@
 <html>
   <head>
     <base target="_top">
+    <title>런수학학원 | 동영상 강의실</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="robots" content="noindex, nofollow">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -200,7 +201,24 @@
       .vstage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(700px 400px at 50% 45%, #141926, #05060A 75%);overflow:hidden;min-height:0;}
       #player-container{width:100%;height:100%;position:relative;}
       #yt-player{position:absolute;top:0;left:0;width:100%;height:100%;}
-      .vtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(0,0,0,.8),transparent);pointer-events:none;}
+      #yt-shield{position:absolute;inset:0;z-index:5;background:transparent;cursor:pointer;}
+      #yt-pause-cover{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(5,6,10,0.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;padding:20px;text-align:center;}
+      .rm-cover-badge{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#FF6B7C;background:rgba(255,45,70,.14);border:1px solid rgba(255,45,70,.38);padding:5px 14px;border-radius:999px;}
+      .rm-cover-title{font-size:17px;font-weight:800;color:#EEF1F6;letter-spacing:-.3px;max-width:560px;line-height:1.45;word-break:keep-all;}
+      .rm-cover-btn{background:linear-gradient(180deg,#FF3B52,#D90A18);color:#fff;border:none;border-radius:999px;padding:13px 28px;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(229,9,20,.4);transition:transform .12s, filter .15s;}
+      .rm-cover-btn:hover{filter:brightness(1.08);transform:scale(1.02);}
+      .rm-controls{background:#0B0E14;border-top:1px solid #1B2130;padding:10px max(16px, calc((100vw - 1100px) / 2)) 8px;display:flex;flex-direction:column;gap:8px;}
+      .rm-seek-row{display:flex;align-items:center;gap:10px;}
+      #rm-seek{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:999px;background:#232936;outline:none;cursor:pointer;accent-color:var(--red);}
+      #rm-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(255,45,70,.5);}
+      #rm-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff;cursor:pointer;}
+      .rm-time{font-size:11px;font-weight:700;color:#B7BECB;font-variant-numeric:tabular-nums;white-space:nowrap;}
+      .rm-btn-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+      .rm-cbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:#141822;border:1px solid #2A3141;color:#E5E9F0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;transition:filter .15s, background .15s;}
+      .rm-cbtn:hover{filter:brightness(1.14);}
+      .rm-cbtn.primary{background:linear-gradient(180deg,#FF3B52,#D90A18);border:none;color:#fff;}
+      .rm-spacer{flex:1;}
+      .vtop{position:absolute;top:0;left:0;right:0;z-index:7;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(0,0,0,.8),transparent);pointer-events:none;}
       .vtitle{font-size:13px;font-weight:800;letter-spacing:-.2px;text-shadow:0 2px 8px rgba(0,0,0,.8);}
       .vsub{font-size:10.5px;color:#A9B0BE;margin-top:3px;}
       .xbtn{font-size:10.5px;font-weight:800;color:#D6DBE5;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit;pointer-events:auto;flex:none;}
@@ -288,6 +306,12 @@
         .vtitle{font-size:11.5px;}
         .vsub{font-size:9.5px;}
         .vbot{padding:10px 12px 9px;}
+        .rm-cover-title{font-size:14.5px;}
+        .rm-cover-btn{padding:11px 22px;font-size:13.5px;}
+        .rm-controls{padding:8px 10px 6px;gap:6px;}
+        .rm-btn-row{gap:5px;}
+        .rm-cbtn{flex:1 1 auto;padding:7px 8px;font-size:11px;}
+        .rm-spacer{display:none;}
         .tools{padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));gap:6px;}
         .tool{font-size:10.5px;padding:10px 4px;gap:4px;}
         .hint{display:none;}
@@ -564,10 +588,33 @@
             </div>
             <button class="xbtn" onclick="exitVideo()">✕ 닫기</button>
           </div>
-          <div id="player-container"><div id="yt-player"></div></div>
+          <div id="player-container">
+            <div id="yt-player"></div>
+            <div id="yt-shield" onclick="togglePlayPause()" oncontextmenu="return false;"></div>
+            <div id="yt-pause-cover" onclick="togglePlayPause()" oncontextmenu="return false;">
+              <div class="rm-cover-badge">RUN MATH VOD</div>
+              <div class="rm-cover-title" id="rm-cover-title"></div>
+              <button type="button" class="rm-cover-btn" id="rm-cover-btn">▶ 재생하기</button>
+            </div>
+          </div>
           <div class="vbot">
             <div class="vbar"><u id="vbar-fill"></u></div>
             <div class="vmeta"><span id="vtime-cur">00:00</span><span>80% 이상 시청하면 자동 완료</span><span id="vtime-dur">00:00</span></div>
+          </div>
+        </div>
+        <div class="rm-controls">
+          <div class="rm-seek-row">
+            <input type="range" id="rm-seek" min="0" max="1000" value="0" oninput="onSeekInput(this.value)" onchange="onSeekCommit(this.value)">
+            <div class="rm-time"><span id="rm-time-cur">00:00</span> / <span id="rm-time-dur">00:00</span></div>
+          </div>
+          <div class="rm-btn-row">
+            <button type="button" id="rm-play-btn" class="rm-cbtn primary" onclick="togglePlayPause()">▶ 재생</button>
+            <button type="button" class="rm-cbtn" onclick="seekBy(-10)">-10초</button>
+            <button type="button" class="rm-cbtn" onclick="seekBy(10)">+10초</button>
+            <div class="rm-spacer"></div>
+            <button type="button" id="rm-speed-btn" class="rm-cbtn" onclick="cycleSpeed()">1.0x</button>
+            <button type="button" id="rm-mute-btn" class="rm-cbtn" onclick="toggleMute()">🔊</button>
+            <button type="button" class="rm-cbtn" onclick="togglePlayerFullscreen()">⛶</button>
           </div>
         </div>
         <div class="tools">
@@ -662,6 +709,7 @@
         let currentUser = ""; let currentStudentId = ""; let globalData = {};
         let currentPdf = ""; let currentVideoTitle = ""; let currentVideoId = "";
         let player; let progressInterval; let currentCat = ""; let currentIdx = -1; let isCurrentMarked = false;
+        let isSeeking = false; let currentSpeedIndex = 0; const PLAYBACK_SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
         let reviewItems = []; let categoryNames = [];
 
         /* 로그인 유지 저장 키 */
@@ -776,11 +824,90 @@
         function onYouTubeIframeAPIReady() {
           player = new YT.Player('yt-player', {
             height: '100%', width: '100%', videoId: '',
-            playerVars: { 'autoplay': 1, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
+            playerVars: { 'autoplay': 1, 'controls': 0, 'disablekb': 1, 'fs': 0, 'rel': 0, 'modestbranding': 1, 'iv_load_policy': 3, 'playsinline': 1 },
             events: { 'onStateChange': onPlayerStateChange }
           });
         }
-        function onPlayerStateChange(event) { if (event.data == YT.PlayerState.PLAYING) startProgressCheck(); else stopProgressCheck(); }
+        function setCoverState(visible, btnText) {
+          var cover = document.getElementById('yt-pause-cover');
+          var cbtn = document.getElementById('rm-cover-btn');
+          if (cover) cover.style.display = visible ? 'flex' : 'none';
+          if (cbtn && btnText) cbtn.innerText = btnText;
+        }
+        function onPlayerStateChange(event) {
+          var playBtn = document.getElementById('rm-play-btn');
+          if (event.data == YT.PlayerState.PLAYING) {
+            setCoverState(false);
+            if (playBtn) playBtn.innerText = '⏸ 일시정지';
+            startProgressCheck();
+          } else if (event.data == YT.PlayerState.BUFFERING) {
+            setCoverState(false);
+          } else if (event.data == YT.PlayerState.PAUSED) {
+            setCoverState(true, '▶ 이어서 보기');
+            if (playBtn) playBtn.innerText = '▶ 재생';
+            stopProgressCheck();
+          } else if (event.data == YT.PlayerState.ENDED) {
+            setCoverState(true, '↻ 다시 보기');
+            if (playBtn) playBtn.innerText = '↻ 다시보기';
+            stopProgressCheck();
+            if (!isCurrentMarked) markVideoComplete();
+          } else if (event.data == YT.PlayerState.CUED) {
+            setCoverState(true, '▶ 재생하기');
+            if (playBtn) playBtn.innerText = '▶ 재생';
+          }
+        }
+        function togglePlayPause() {
+          if (!player || !player.getPlayerState) return;
+          var st = player.getPlayerState();
+          if (st === YT.PlayerState.PLAYING || st === YT.PlayerState.BUFFERING) player.pauseVideo();
+          else player.playVideo();
+        }
+        function seekBy(sec) {
+          if (!player || !player.getCurrentTime || !player.seekTo) return;
+          var dur = player.getDuration ? (player.getDuration() || 0) : 0;
+          var cur = player.getCurrentTime() || 0;
+          var next = Math.max(0, dur > 0 ? Math.min(dur, cur + sec) : cur + sec);
+          player.seekTo(next, true);
+          updateProgressUI(next, dur);
+        }
+        function onSeekInput(val) {
+          isSeeking = true;
+          if (!player || !player.getDuration) return;
+          var dur = player.getDuration() || 0;
+          if (dur > 0) {
+            var rmCur = document.getElementById('rm-time-cur');
+            if (rmCur) rmCur.innerText = formatTime((Number(val) / 1000) * dur);
+          }
+        }
+        function onSeekCommit(val) {
+          isSeeking = false;
+          if (!player || !player.getDuration || !player.seekTo) return;
+          var dur = player.getDuration() || 0;
+          if (dur > 0) {
+            var target = (Number(val) / 1000) * dur;
+            player.seekTo(target, true);
+            updateProgressUI(target, dur);
+          }
+        }
+        function cycleSpeed() {
+          currentSpeedIndex = (currentSpeedIndex + 1) % PLAYBACK_SPEEDS.length;
+          var rate = PLAYBACK_SPEEDS[currentSpeedIndex];
+          if (player && player.setPlaybackRate) player.setPlaybackRate(rate);
+          var btn = document.getElementById('rm-speed-btn');
+          if (btn) btn.innerText = ((rate === 1 || rate === 2) ? rate.toFixed(1) : String(rate)) + 'x';
+        }
+        function toggleMute() {
+          if (!player || !player.isMuted) return;
+          var btn = document.getElementById('rm-mute-btn');
+          if (player.isMuted()) { player.unMute(); if (btn) btn.innerText = '🔊'; }
+          else { player.mute(); if (btn) btn.innerText = '🔇'; }
+        }
+        function togglePlayerFullscreen() {
+          var overlay = document.getElementById('fullscreen-overlay');
+          if (!overlay) return;
+          if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen(); }
+          else if (overlay.requestFullscreen) { try { overlay.requestFullscreen(); } catch (e) {} }
+        }
         function startProgressCheck() {
           stopProgressCheck();
           progressInterval = setInterval(function() {
@@ -796,9 +923,15 @@
           var fill = document.getElementById('vbar-fill');
           var curEl = document.getElementById('vtime-cur');
           var durEl = document.getElementById('vtime-dur');
+          var rmSeek = document.getElementById('rm-seek');
+          var rmCur = document.getElementById('rm-time-cur');
+          var rmDur = document.getElementById('rm-time-dur');
           if (fill && duration > 0) fill.style.width = Math.min(100, Math.round((current / duration) * 100)) + '%';
           if (curEl) curEl.innerText = formatTime(current);
           if (durEl && duration > 0) durEl.innerText = formatTime(duration);
+          if (rmSeek && !isSeeking && duration > 0) rmSeek.value = Math.min(1000, Math.max(0, Math.round((current / duration) * 1000)));
+          if (rmCur) rmCur.innerText = formatTime(current);
+          if (rmDur && duration > 0) rmDur.innerText = formatTime(duration);
         }
         function formatTime(sec) {
           sec = Math.max(0, Math.floor(Number(sec) || 0));
@@ -997,10 +1130,28 @@
           document.getElementById('vbar-fill').style.width = '0%';
           document.getElementById('vtime-cur').innerText = '00:00';
           document.getElementById('vtime-dur').innerText = '00:00';
+          isSeeking = false;
+          currentSpeedIndex = 0;
+          var rmCoverTitle = document.getElementById('rm-cover-title');
+          if (rmCoverTitle) rmCoverTitle.innerText = v.title;
+          var rmSeek = document.getElementById('rm-seek');
+          if (rmSeek) rmSeek.value = 0;
+          var rmCur = document.getElementById('rm-time-cur');
+          if (rmCur) rmCur.innerText = '00:00';
+          var rmDur = document.getElementById('rm-time-dur');
+          if (rmDur) rmDur.innerText = '00:00';
+          var rmSpeed = document.getElementById('rm-speed-btn');
+          if (rmSpeed) rmSpeed.innerText = '1.0x';
+          var rmPlay = document.getElementById('rm-play-btn');
+          if (rmPlay) rmPlay.innerText = '▶ 재생';
+          var rmMute = document.getElementById('rm-mute-btn');
+          if (rmMute) rmMute.innerText = (player && player.isMuted && player.isMuted()) ? '🔇' : '🔊';
+          setCoverState(true, '▶ 재생하기');
 
           var overlay = document.getElementById('fullscreen-overlay');
           overlay.style.display = 'flex';
           if (overlay.requestFullscreen) { try { overlay.requestFullscreen(); } catch (e) {} }
+          if (player && player.setPlaybackRate) player.setPlaybackRate(1);
           if (player && player.cueVideoById) player.cueVideoById(v.videoId);
           document.getElementById('control-box').style.display = 'none';
           closePrintPopup();
@@ -1017,7 +1168,7 @@
         function sendQuestion() {
           var time = "00:00";
           if (player && player.getCurrentTime) { var sec = Math.floor(player.getCurrentTime()); time = Math.floor(sec / 60) + "분" + (sec % 60) + "초"; }
-          document.getElementById('qna-modal-inner').style.display = 'none';
+          document.getElementById('qna-modal-inner').style.display = 'block';
           document.getElementById('control-box').style.display = 'none';
           google.script.run.requestQuestionToPC(currentUser, currentVideoTitle, time);
         }
@@ -1028,6 +1179,8 @@
         function exitVideo() {
           if (player && player.stopVideo) player.stopVideo();
           stopProgressCheck();
+          isSeeking = false;
+          setCoverState(false);
           document.getElementById('fullscreen-overlay').style.display = 'none';
           document.getElementById('control-box').style.display = 'none';
           closePrintPopup(); closeQnaPopup();
