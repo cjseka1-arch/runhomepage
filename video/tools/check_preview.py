@@ -132,6 +132,11 @@ def collect(url, name, sid, width, height, shots=None, tag="x"):
             if not frame:
                 out["login_ok"] = False
                 break
+            # Apps Script 상단 안내 배너("이 애플리케이션은 ...") 닫기 — 화면 비교를 가리지 않도록
+            try:
+                page.click("text=닫기", timeout=1500)
+            except Exception:
+                pass
             saved = False
             try:
                 saved = bool(frame.evaluate("() => { try { return !!localStorage.getItem('runmath_video_login'); } catch(e) { return false; } }"))
@@ -201,6 +206,40 @@ def short(v, n=110):
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def java_hash(s):
+    h = 0
+    for ch in s:
+        h = (31 * h + ord(ch)) & 0xFFFFFFFF
+    return h - 2 ** 32 if h >= 2 ** 31 else h
+
+
+def java_bucket(s, n):
+    cap = 16
+    while n > cap * 0.75:
+        cap *= 2
+    h = java_hash(s) & 0xFFFFFFFF
+    return (h ^ (h >> 16)) & (cap - 1)
+
+
+def order_equiv(a, b):
+    """운영 화면은 자바 HashMap 을 거치면서 같은 해시 버킷에 들어간 단원끼리
+    호출마다 순서가 바뀝니다(실측). 그래서 '버킷 순서 + 버킷 안 이름 집합'으로 비교합니다."""
+    if len(a) != len(b):
+        return False, "개수 다름"
+    ba = [java_bucket(x, len(a)) for x in a]
+    bb = [java_bucket(x, len(b)) for x in b]
+    if ba != bb:
+        return False, "버킷 순서 다름"
+    groups = {}
+    for bucket, name in zip(ba, a):
+        groups.setdefault(bucket, set()).add(name)
+    for bucket, name in zip(bb, b):
+        if name not in groups.get(bucket, set()):
+            return False, "버킷 안 이름 다름"
+    collided = len(set(ba)) != len(ba)
+    return True, ("버킷 순서까지 동일" if not collided else "동일(같은 버킷 단원은 운영에서도 순서가 바뀜)")
+
+
 def compare(live, mine):
     problems, infos = [], []
     if not mine.get("login_ok"):
@@ -210,9 +249,15 @@ def compare(live, mine):
     L, M = live["screen"], mine["screen"]
 
     cmp("단원 카드 개수", len(L["cards"]), len(M["cards"]), problems, infos)
-    cmp("단원 이름·순서", [c["name"] for c in L["cards"]], [c["name"] for c in M["cards"]], problems, infos)
-    cmp("단원별 완료수·%", [(c["cnt"], c["percent"]) for c in L["cards"]],
-        [(c["cnt"], c["percent"]) for c in M["cards"]], problems, infos)
+    cmp("단원 이름 집합", sorted(c["name"] for c in L["cards"]), sorted(c["name"] for c in M["cards"]), problems, infos)
+    ok_order, order_note = order_equiv([c["name"] for c in L["cards"]], [c["name"] for c in M["cards"]])
+    if ok_order:
+        infos.append("%-34s 동일  %s" % ("단원 순서", order_note))
+    else:
+        problems.append("%-34s 다름\n     운영: %s\n     프리뷰: %s" % (
+            "단원 순서", [c["name"] for c in L["cards"]], [c["name"] for c in M["cards"]]))
+    cmp("단원별 완료수·%", {c["name"]: (c["cnt"], c["percent"]) for c in L["cards"]},
+        {c["name"]: (c["cnt"], c["percent"]) for c in M["cards"]}, problems, infos)
     cmp("복습 항목 수", len(L["review"]), len(M["review"]), problems, infos)
     cmp("복습 5일차 수", sum(1 for r in L["review"] if r["day"] == "5일차"),
         sum(1 for r in M["review"] if r["day"] == "5일차"), problems, infos)
@@ -225,13 +270,14 @@ def compare(live, mine):
     cmp("질문 랭킹 3명", L["rankPassion"], M["rankPassion"], problems, infos)
 
     total_l = total_m = 0
-    for cat in L["lists"]:
-        lr, mr = L["lists"][cat]["rows"], (M["lists"].get(cat) or {}).get("rows", [])
+    for cat in live["lists"]:
+        lr = live["lists"][cat]["rows"]
+        mr = (mine["lists"].get(cat) or {}).get("rows", [])
         total_l += len(lr); total_m += len(mr)
         cmp("목록 [%s] 개수·번호·제목·표식" % cat, lr, mr, problems, infos)
     cmp("강의 전체 개수", total_l, total_m, problems, infos)
-    cmp("목록 머리말(완료/남음)", {c: (v["sub"], v["prog"], v["footDone"], v["footLeft"]) for c, v in L["lists"].items()},
-        {c: (v["sub"], v["prog"], v["footDone"], v["footLeft"]) for c, v in M["lists"].items()}, problems, infos)
+    cmp("목록 머리말(완료/남음)", {c: (v["sub"], v["prog"], v["footDone"], v["footLeft"]) for c, v in live["lists"].items()},
+        {c: (v["sub"], v["prog"], v["footDone"], v["footLeft"]) for c, v in mine["lists"].items()}, problems, infos)
 
     if mine.get("noindex"):
         infos.append("%-34s 있음" % "검색 노출 방지(noindex)")
