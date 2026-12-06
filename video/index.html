@@ -198,8 +198,8 @@
 
       /* ---------- 플레이어 ---------- */
       #fullscreen-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#05060A;z-index:9999;display:none;flex-direction:column;}
-      .vstage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:radial-gradient(700px 400px at 50% 45%, #141926, #05060A 75%);overflow:hidden;min-height:0;}
-      #player-container{width:100%;height:100%;position:relative;}
+      .vstage{flex:1;position:relative;display:flex;flex-direction:column;background:#05060A;overflow:hidden;min-height:0;}
+      #player-container{flex:1;min-height:0;width:100%;position:relative;}
       #yt-player{position:absolute;top:0;left:0;width:100%;height:100%;}
       #yt-shield{position:absolute;inset:0;z-index:5;background:transparent;cursor:pointer;}
       #yt-pause-cover{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(5,6,10,0.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;padding:20px;text-align:center;}
@@ -232,6 +232,7 @@
       .tool:hover{filter:brightness(1.12);}
       .tool.red{background:linear-gradient(180deg,#FF3B52,#D90A18);border:none;color:#fff;box-shadow:0 8px 18px rgba(229,9,20,.28);}
       .tool.blue{background:linear-gradient(180deg,#3E6FD9,#2C55B4);border:none;color:#fff;}
+      .tool.xclose{flex:0 0 auto;color:#AEB6C4;}   /* v178: ✕ 닫기 — 남는 폭만 차지해 다른 버튼을 밀지 않음 */
       .hint{font-size:10px;color:var(--dim);padding:0 max(16px, calc((100vw - 1100px) / 2)) 12px;background:#0C0F15;letter-spacing:-.1px;line-height:1.5;}
 
       #control-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(16,19,26,.98);padding:24px;border-radius:16px;width:86%;max-width:330px;text-align:center;border:1px solid #2E3647;display:none;z-index:10002;box-shadow:0 30px 70px rgba(0,0,0,.7);}
@@ -586,7 +587,6 @@
               <div class="vtitle" id="now-title"></div>
               <div class="vsub" id="now-sub"></div>
             </div>
-            <button class="xbtn" onclick="exitVideo()">✕ 닫기</button>
           </div>
           <div id="player-container">
             <div id="yt-player"></div>
@@ -621,6 +621,7 @@
           <button id="btn-print-bar" class="tool red" onclick="showPrintConfirm()">🖨️ 문제지 인쇄</button>
           <button id="btn-qna-bar" class="tool blue" onclick="sendQuestion()">🙋 쌤, 질문있어요!</button>
           <button id="plus-btn" class="tool" onclick="toggleControlBox()">＋ 학습 도구</button>
+          <button class="tool xclose" onclick="exitVideo()">✕ 닫기</button>
         </div>
         <div class="hint">질문을 보내면 선생님 화면에 디스코드 알림이 가고, 인쇄는 AutoPrint 폴더로 전송됩니다.</div>
 
