@@ -24,7 +24,16 @@ const APPS_URL = process.env.VIDEO_APPS_URL || '';
 const APPS_KEY = process.env.VIDEO_APPS_KEY || '';
 const USE_APPS = !!(APPS_URL && APPS_KEY);
 
-const APPS_TIMEOUT_MS = 25 * 1000;         // Apps Script 한 번 호출 상한
+// Apps Script 한 번 호출 상한.
+// 플랫폼(버셀 함수 기본 상한 10초)이 먼저 끊으면 504 HTML이 내려와 화면이 JSON을 못 읽습니다.
+// 그래서 우리가 먼저(9초) JSON 오류를 돌려주도록 25초 → 9초로 낮췄습니다.
+//
+// 쓰기 계열(requestPrintToFolder · requestQuestionToPC · markAsWatched · setReviewCompletelySolved)
+// 주의: 우리가 응답을 포기해도 Apps Script 쪽 실행은 계속될 수 있습니다.
+//   특히 requestPrintToFolder 는 인쇄 폴더에 사본을 만들면 학원 PC가 실제로 종이를 뽑습니다.
+//   따라서 화면은 응답 시간 초과/오류를 '전송 확인 실패(인쇄는 시작됐을 수 있음)'로 안내하고
+//   복습 행은 그대로 정리합니다. 같은 요청을 자동으로 다시 보내지는 않습니다(종이 중복 방지).
+const APPS_TIMEOUT_MS = 9 * 1000;          // Apps Script 한 번 호출 상한
 const RESULT_TTL_MS = 30 * 1000;           // 읽기 결과 캐시(같은 서버 인스턴스 안)
 const SHEET_TTL_MS = 60 * 1000;            // ② 경로의 시트 캐시
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;  // 한국 시간 고정 (서버 TZ와 무관하게)
@@ -343,6 +352,8 @@ async function runWrite(fn, args) {
     // 예전 프리뷰처럼 '저장된 척' 하지 않습니다. 설정이 없으면 실패로 알립니다.
     throw new Error('쓰기 입구가 설정되지 않았습니다(VIDEO_APPS_URL·VIDEO_APPS_KEY).');
   }
+  // 응답이 늦어도 화면이 막히지 않도록 짧은 상한으로 먼저 JSON을 돌려줍니다(위 주석 참고).
+  // 실패해도 화면은 행을 정리하고 안내만 남기므로, 사용자가 같은 버튼을 다시 누를 수 있습니다.
   return callApps(fn, args);
 }
 

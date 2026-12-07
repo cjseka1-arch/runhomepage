@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/video/rpc.js": { "maxDuration": 30 }
+  },
   "headers": [
     {
       "source": "/rxc/(.*)",
