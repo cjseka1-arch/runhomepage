@@ -235,6 +235,24 @@
       .tool.xclose{flex:0 0 auto;color:#AEB6C4;}   /* v178: ✕ 닫기 — 남는 폭만 차지해 다른 버튼을 밀지 않음 */
       .hint{font-size:10px;color:var(--dim);padding:0 max(16px, calc((100vw - 1100px) / 2)) 12px;background:#0C0F15;letter-spacing:-.1px;line-height:1.5;}
 
+      /* ---------- A안: 전체화면 모드 — 영상 100% + 컨트롤 3초 자동 숨김 ---------- */
+      #fullscreen-overlay.rm-expanded .tools{display:none !important;}
+      #fullscreen-overlay.rm-expanded .hint{display:none !important;}
+      #fullscreen-overlay.rm-expanded .vstage{flex:1;height:100%;}
+      #fullscreen-overlay.rm-expanded .rm-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;border-top:none;background:linear-gradient(180deg, rgba(5,6,10,0) 0%, rgba(5,6,10,0.78) 28%, rgba(5,6,10,0.92) 100%);padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));transition:opacity 0.25s ease, transform 0.25s ease;}
+      #fullscreen-overlay.rm-expanded.rm-ctrl-hidden .rm-controls{opacity:0;pointer-events:none;transform:translateY(8px);}
+      .rm-cbtn.active{background:rgba(255,45,70,.18);border-color:rgba(255,45,70,.6);color:#FF8A96;}
+      .rm-fs-toast{position:absolute;top:calc(14px + env(safe-area-inset-top, 0px));left:50%;z-index:20;display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:rgba(5,6,10,.8);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#EEF1F6;font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;max-width:calc(100% - 24px);opacity:0;pointer-events:none;transform:translate(-50%,-6px);transition:opacity .25s ease, transform .25s ease;}
+      .rm-fs-toast.show{opacity:1;transform:translate(-50%,0);}
+      .rm-fs-toast .k{color:#FF6B7C;}
+      .rm-fs-toast .d{color:#A9B0BE;font-weight:700;}
+      .rm-fs-toast .d:before{content:"\00b7";margin-right:6px;color:#5C6474;}
+      @media (max-width:430px){
+        .rm-fs-toast{font-size:11px;padding:8px 14px;gap:2px;flex-direction:column;white-space:normal;text-align:center;line-height:1.35;}
+        .rm-fs-toast .d:before{content:none;margin:0;}
+        #rm-fs-btn{padding:7px 8px;font-size:10.5px;}
+      }
+
       #control-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(16,19,26,.98);padding:24px;border-radius:16px;width:86%;max-width:330px;text-align:center;border:1px solid #2E3647;display:none;z-index:10002;box-shadow:0 30px 70px rgba(0,0,0,.7);}
       .m-btn{width:100%;padding:13px;border:none;border-radius:9px;cursor:pointer;font-weight:800;margin:6px 0;font-size:14px;display:block;font-family:inherit;}
       .m-print{background:linear-gradient(180deg,#FF3B52,#D90A18);color:white;}
@@ -590,7 +608,7 @@
           </div>
           <div id="player-container">
             <div id="yt-player"></div>
-            <div id="yt-shield" onclick="togglePlayPause()" oncontextmenu="return false;"></div>
+            <div id="yt-shield" onclick="onShieldClick()" oncontextmenu="return false;"></div>
             <div id="yt-pause-cover" onclick="togglePlayPause()" oncontextmenu="return false;">
               <div class="rm-cover-badge">RUN MATH VOD</div>
               <div class="rm-cover-title" id="rm-cover-title"></div>
@@ -602,6 +620,7 @@
             <div class="vmeta"><span id="vtime-cur">00:00</span><span>80% 이상 시청하면 자동 완료</span><span id="vtime-dur">00:00</span></div>
           </div>
         </div>
+        <div id="rm-fs-toast" class="rm-fs-toast" role="status" aria-live="polite"><span class="k">⛶</span> 전체화면 모드<span class="d">화면을 누르면 메뉴가 나와요</span></div>
         <div class="rm-controls">
           <div class="rm-seek-row">
             <input type="range" id="rm-seek" min="0" max="1000" value="0" oninput="onSeekInput(this.value)" onchange="onSeekCommit(this.value)">
@@ -614,7 +633,7 @@
             <div class="rm-spacer"></div>
             <button type="button" id="rm-speed-btn" class="rm-cbtn" onclick="cycleSpeed()">1.0x</button>
             <button type="button" id="rm-mute-btn" class="rm-cbtn" onclick="toggleMute()">🔊</button>
-            <button type="button" class="rm-cbtn" onclick="togglePlayerFullscreen()">⛶</button>
+            <button type="button" id="rm-fs-btn" class="rm-cbtn" onclick="togglePlayerFullscreen()" aria-pressed="false" title="전체화면 모드">⛶ 전체화면</button>
           </div>
         </div>
         <div class="tools">
@@ -849,20 +868,24 @@
             setCoverState(false);
             if (playBtn) playBtn.innerText = '⏸ 일시정지';
             startProgressCheck();
+            showControlsTemporarily();
           } else if (event.data == YT.PlayerState.BUFFERING) {
             setCoverState(false);
           } else if (event.data == YT.PlayerState.PAUSED) {
             setCoverState(true, '▶ 이어서 보기');
             if (playBtn) playBtn.innerText = '▶ 재생';
             stopProgressCheck();
+            clearCtrlTimer();
           } else if (event.data == YT.PlayerState.ENDED) {
             setCoverState(true, '↻ 다시 보기');
             if (playBtn) playBtn.innerText = '↻ 다시보기';
             stopProgressCheck();
+            clearCtrlTimer();
             if (!isCurrentMarked) markVideoComplete();
           } else if (event.data == YT.PlayerState.CUED) {
             setCoverState(true, '▶ 재생하기');
             if (playBtn) playBtn.innerText = '▶ 재생';
+            clearCtrlTimer();
           }
         }
         function togglePlayPause() {
@@ -911,12 +934,120 @@
           if (player.isMuted()) { player.unMute(); if (btn) btn.innerText = '🔊'; }
           else { player.mute(); if (btn) btn.innerText = '🔇'; }
         }
-        function togglePlayerFullscreen() {
-          var overlay = document.getElementById('fullscreen-overlay');
-          if (!overlay) return;
-          if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen(); }
-          else if (overlay.requestFullscreen) { try { overlay.requestFullscreen(); } catch (e) {} }
+        /* ---------- A안: 전체화면 모드 상태 ---------- */
+        var ctrlHideTimer = null;
+        var fsToastTimer = null;
+        var fsNativeEntered = false;
+
+        function fsOverlay() { return document.getElementById('fullscreen-overlay'); }
+        function isFullscreenMode() { var o = fsOverlay(); return !!(o && o.classList.contains('rm-expanded')); }
+        function isPlayerPlaying() {
+          try {
+            if (!player || !player.getPlayerState) return false;
+            var playingState = (window.YT && YT.PlayerState) ? YT.PlayerState.PLAYING : 1;
+            return player.getPlayerState() === playingState;
+          } catch (e) { return false; }
         }
+        function updateFsBtn() {
+          var btn = document.getElementById('rm-fs-btn');
+          if (!btn) return;
+          var on = isFullscreenMode();
+          btn.innerText = on ? '⛶ 나가기' : '⛶ 전체화면';
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.title = on ? '기본 화면으로 돌아가기' : '전체화면 모드';
+        }
+        function showFsToast() {
+          var t = document.getElementById('rm-fs-toast');
+          if (!t) return;
+          t.classList.add('show');
+          if (fsToastTimer) clearTimeout(fsToastTimer);
+          fsToastTimer = setTimeout(function () { t.classList.remove('show'); fsToastTimer = null; }, 2000);
+        }
+        function hideFsToast() {
+          if (fsToastTimer) { clearTimeout(fsToastTimer); fsToastTimer = null; }
+          var t = document.getElementById('rm-fs-toast');
+          if (t) t.classList.remove('show');
+        }
+        function clearCtrlTimer() {
+          if (ctrlHideTimer) { clearTimeout(ctrlHideTimer); ctrlHideTimer = null; }
+          var o = fsOverlay();
+          if (o) o.classList.remove('rm-ctrl-hidden');
+        }
+        function showControlsTemporarily() {
+          var o = fsOverlay();
+          if (!o) return;
+          o.classList.remove('rm-ctrl-hidden');
+          if (ctrlHideTimer) { clearTimeout(ctrlHideTimer); ctrlHideTimer = null; }
+          if (!o.classList.contains('rm-expanded')) return;
+          ctrlHideTimer = setTimeout(function () {
+            ctrlHideTimer = null;
+            if (!isFullscreenMode() || !isPlayerPlaying()) return;   /* 일시정지·종료·CUED 에서는 계속 표시 */
+            o.classList.add('rm-ctrl-hidden');
+          }, 3000);
+        }
+        function setFullscreenMode(on) {
+          var o = fsOverlay();
+          if (!o) return;
+          if (on) {
+            o.classList.add('rm-expanded');
+            updateFsBtn();
+            showFsToast();
+            showControlsTemporarily();
+            if (document.fullscreenElement || document.webkitFullscreenElement) { fsNativeEntered = true; return; }
+            var req = o.requestFullscreen || o.webkitRequestFullscreen;
+            if (!req) return;
+            fsNativeEntered = true;
+            try {
+              var p = req.call(o);
+              if (p && p.catch) p.catch(function () { fsNativeEntered = false; });
+            } catch (e) { fsNativeEntered = false; }
+          } else {
+            o.classList.remove('rm-expanded');
+            clearCtrlTimer();
+            hideFsToast();
+            updateFsBtn();
+            fsNativeEntered = false;
+            if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
+            else if (document.webkitFullscreenElement) { try { document.webkitExitFullscreen(); } catch (e) {} }
+          }
+        }
+        function togglePlayerFullscreen() { setFullscreenMode(!isFullscreenMode()); }
+        function onShieldClick() {
+          if (!isFullscreenMode()) { togglePlayPause(); return; }
+          var o = fsOverlay();
+          if (o && o.classList.contains('rm-ctrl-hidden')) { showControlsTemporarily(); return; }   /* 숨김 상태: 영상은 그대로 두고 컨트롤만 표시 */
+          togglePlayPause();
+          showControlsTemporarily();
+        }
+        function onNativeFullscreenChange() {
+          if (!document.fullscreenElement && !document.webkitFullscreenElement && fsNativeEntered) {
+            fsNativeEntered = false;
+            if (isFullscreenMode()) setFullscreenMode(false);
+          }
+        }
+        document.addEventListener('fullscreenchange', onNativeFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', onNativeFullscreenChange);
+        (function bindFullscreenControls() {
+          var o = fsOverlay();
+          if (!o) return;
+          var rc = o.querySelector('.rm-controls');
+          if (rc) {
+            ['pointerdown', 'touchstart', 'mousemove', 'input', 'change'].forEach(function (ev) {
+              rc.addEventListener(ev, function () { if (isFullscreenMode()) showControlsTemporarily(); }, { passive: true });
+            });
+          }
+          var lastTouchTs = 0;
+          o.addEventListener('touchstart', function () { lastTouchTs = Date.now(); }, { passive: true });
+          o.addEventListener('mousemove', function (e) {
+            /* 터치로 생긴 합성 마우스 이벤트는 무시 — 터치 한 번에 '컨트롤 표시 + 일시정지'가 겹치지 않게 */
+            if (Date.now() - lastTouchTs < 800) return;
+            if (e && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+            if (!isFullscreenMode()) return;
+            showControlsTemporarily();
+          }, { passive: true });
+          updateFsBtn();
+        })();
         function startProgressCheck() {
           stopProgressCheck();
           progressInterval = setInterval(function() {
@@ -1158,6 +1289,9 @@
           setCoverState(true, '▶ 재생하기');
 
           var overlay = document.getElementById('fullscreen-overlay');
+          overlay.classList.remove('rm-expanded');
+          overlay.classList.remove('rm-ctrl-hidden');
+          clearCtrlTimer(); hideFsToast(); updateFsBtn();
           overlay.style.display = 'flex';
           if (overlay.requestFullscreen) { try { overlay.requestFullscreen(); } catch (e) {} }
           if (player && player.setPlaybackRate) player.setPlaybackRate(1);
@@ -1190,6 +1324,12 @@
           stopProgressCheck();
           isSeeking = false;
           setCoverState(false);
+          clearCtrlTimer();
+          hideFsToast();
+          var fsOv = document.getElementById('fullscreen-overlay');
+          if (fsOv) { fsOv.classList.remove('rm-expanded'); fsOv.classList.remove('rm-ctrl-hidden'); }
+          updateFsBtn();
+          fsNativeEntered = false;
           document.getElementById('fullscreen-overlay').style.display = 'none';
           document.getElementById('control-box').style.display = 'none';
           closePrintPopup(); closeQnaPopup();
