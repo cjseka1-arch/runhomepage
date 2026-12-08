@@ -676,6 +676,9 @@ body.editing .cmt .ed{padding:8px 10px;}
       },
       score: { raw: rawScore, full: full, loss: lossTotal, correct: correctCount, total: total, rate: rate, parts: parts },
       units: units, levels: levels, items: items, mistakes: mistakes, reads: reads,
+      routine: (raw.routine || []).map(function (r) {
+        return { day: clean(r && r.where), title: clean(r && r.title), what: clean(r && r.what), check: clean(r && r.check) };
+      }).filter(function (r) { return r.day || r.title || r.what; }),
       exam: exam,
       blank: blankOf(raw),
       summary: clean(raw.summary),
@@ -1225,18 +1228,28 @@ body.editing .cmt .ed{padding:8px 10px;}
 
   function sec6() {
     var mk = REP.mistakes || [];
-    if (!mk.length) return '';
+    var plan = (REP.routine || []).filter(function (x) { return x && x.title; });
+    if (!mk.length && !plan.length) return '';
     var h = '<section class="sec" id="sec6">' + secHead('06', '이번 시험 처방', '등원 후 3일 · 수업 시간 안에서 진행');
 
     h += '<div class="daysh"><span class="t">등원 후 3일 집중 처방</span><span class="x">하루 4문항 · 수업 시간 안에서</span></div>';
     h += '<div class="days">';
-    mk.slice(0, 3).forEach(function (x, i) {
-      var cls = i === 1 ? ' d2' : (i === 2 ? ' d3' : '');
-      var nos = x.items.join(' · ');
-      h += '<div class="day' + cls + '"><div class="dh"><span class="dn">' + (i + 1) + '<small>일차</small></span></div>'
-        + '<div class="dt">' + esc(DAYTITLE[x.type] || x.type) + '</div>'
-        + '<div class="dd"><b>' + nos + '번</b> 유형. ' + esc(DAYSAY[x.type] || '') + '</div></div>';
-    });
+    if (plan.length) {
+      plan.slice(0, 3).forEach(function (x, i) {
+        var cls = i === 1 ? ' d2' : (i === 2 ? ' d3' : '');
+        h += '<div class="day' + cls + '"><div class="dh"><span class="dn">' + (i + 1) + '<small>일차</small></span></div>'
+          + '<div class="dt">' + esc(x.title) + '</div>'
+          + '<div class="dd">' + [esc(x.what), esc(x.check)].filter(Boolean).join(' ') + '</div></div>';
+      });
+    } else {
+      mk.slice(0, 3).forEach(function (x, i) {
+        var cls = i === 1 ? ' d2' : (i === 2 ? ' d3' : '');
+        var nos = x.items.join(' · ');
+        h += '<div class="day' + cls + '"><div class="dh"><span class="dn">' + (i + 1) + '<small>일차</small></span></div>'
+          + '<div class="dt">' + esc(DAYTITLE[x.type] || x.type) + '</div>'
+          + '<div class="dd"><b>' + nos + '번</b> 유형. ' + esc(DAYSAY[x.type] || '') + '</div></div>';
+      });
+    }
     h += '</div>';
     return h + '</section>';
   }
