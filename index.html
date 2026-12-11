@@ -805,6 +805,27 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- 원장 직강반 수업 시스템 소개 영상 (클릭 재생) -->
+                        <div class="relative mt-5 bg-white/[0.06] border border-white/10 rounded-2xl p-4 sm:p-5">
+                            <div class="flex items-center justify-between gap-3 mb-3">
+                                <div class="text-[12px] sm:text-[13px] font-bold text-gold-light">수업 시스템 소개 영상 · 40초</div>
+                                <span class="text-[11px] text-slate-300 shrink-0">클릭해서 재생 ▶</span>
+                            </div>
+                            <div class="relative aspect-video rounded-xl overflow-hidden bg-navy-dark border border-white/15 group">
+                                <video class="w-full h-full object-cover" controls preload="metadata" playsinline poster="video/promo_poster.jpg" onplay="var o=this.parentNode.querySelector('[data-play-overlay]');if(o)o.style.display='none';">
+                                    <source src="video/promo.mp4" type="video/mp4">
+                                </video>
+                                <div data-play-overlay class="absolute inset-0 bg-navy-dark/30 flex items-center justify-center transition group-hover:bg-navy-dark/15 cursor-pointer" onclick="var w=this.parentNode.querySelector('video');var pr=w.play();if(pr&&pr.catch)pr.catch(function(){});">
+                                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gold text-white shadow-lg flex items-center justify-center ring-4 ring-white/25">
+                                        <svg class="w-6 h-6 sm:w-7 sm:h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mt-3 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                                "듣고 끝나는 수업이 아닙니다. 확인하고, 끝까지 추적하는 수업입니다."
+                            </p>
+                        </div>
                     </article>
 
                     <!-- Track B: 1:1 과외식 소수 정예 밀착반 -->
