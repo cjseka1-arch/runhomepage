@@ -445,14 +445,14 @@
          대시보드 v3 — 딥네이비·플랫 (시안 dash_v3_hierarchy 기준)
          기존 규칙 뒤에 덮어쓰는 방식. 기능(JS)에는 손대지 않는다.
          ========================================================== */
-      :root{ --v3-bg:#0a1020; --v3-card:#121a2b; --v3-line:#232a3a; --v3-line2:#1b2333;
-             --v3-text:#e8edf7; --v3-muted:#8b96ab; --v3-dim:#66718a; --v3-blue:var(--red); }
-      body{background:#0a1020;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;}
+      :root{ --v3-bg:#0C0B0A; --v3-card:#14120F; --v3-line:#272119; --v3-line2:#1D1915;
+             --v3-text:#EFEAE2; --v3-muted:#9A9188; --v3-dim:#6E665E; --v3-blue:var(--red); --v3-gold:#C8A24A; }
+      body{background:#0C0B0A;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;}
       #dashboard-section{background-color:var(--v3-bg);
-        background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
-        background-size:64px 64px;min-height:100vh;padding-bottom:56px;}
+        background-image:none;
+        min-height:100vh;padding-bottom:56px;}
       #dashboard-section .container{max-width:1240px;padding:0 28px 0;}
-      .topbar{background:rgba(10,16,32,.95);border-bottom:1px solid var(--v3-line);}
+      .topbar{background:rgba(12,11,10,.96);border-bottom:1px solid var(--v3-line);}
       .tb-inner{max-width:1240px;padding:16px 28px;}
       .tb-logo{font-size:19px;letter-spacing:-.8px;}
       .tb-logo em{color:var(--v3-blue);}
@@ -465,7 +465,7 @@
       .logout:hover{background:#161f33;color:#e8edf7;}
 
       .dash{gap:18px;padding-top:26px;}
-      .dash .card{background:var(--v3-card);background-image:none;border:1px solid var(--v3-line);border-radius:6px;box-shadow:none;}
+      .dash .card{background:var(--v3-card);background-image:none;border:0;border-radius:4px;box-shadow:none;}
 
       /* 상단 복습 과제 행 */
       .taskcard{display:none;padding:0;overflow:hidden;}
@@ -502,8 +502,8 @@
       .cont-play:before{content:"";display:block;margin-left:4px;border-left:16px solid #e8edf7;border-top:10px solid transparent;border-bottom:10px solid transparent;}
       .cont-title{font-size:21px;font-weight:800;color:#f4f7fc;letter-spacing:-.5px;line-height:1.35;}
       .cont-cat{font-size:12.5px;color:var(--v3-muted);margin-top:-6px;}
-      .cont-bar{height:4px;background:#1b2436;border-radius:2px;overflow:hidden;}
-      .cont-bar u{display:block;height:100%;background:var(--v3-blue);}
+      .cont-bar{height:4px;background:#221D18;border-radius:2px;overflow:hidden;}
+      .cont-bar u{display:block;height:100%;background:var(--v3-gold);}
       .cont-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;}
       .cont-info{font-size:12px;color:var(--v3-dim);}
       .welcome{display:none;flex-direction:column;gap:12px;padding:22px;}
