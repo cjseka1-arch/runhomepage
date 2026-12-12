@@ -693,13 +693,25 @@
             <label class="login-field" for="inputName">이름</label>
             <input type="text" id="inputName" class="login-input-dark" placeholder="이름을 입력하세요" autocomplete="name">
             <label class="login-field" for="inputId">등원번호(ID)</label>
-            <input type="text" id="inputId" class="login-input-dark" placeholder="등원번호(ID)를 입력하세요" inputmode="numeric" autocomplete="off">
+            <input type="text" id="inputId" class="login-input-dark" placeholder="등원번호(ID)를 입력하세요" inputmode="numeric" autocomplete="off" enterkeyhint="go">
             <button id="loginBtn" class="login-btn-gold" onclick="doLogin()">내 강의실 입장하기</button>
           </div>
         </div>
       </div>
 
       <script>
+      /* 엔터로 바로 입장 — 이름·등원번호 어느 칸에서든 Enter면 로그인 */
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.keyCode !== 13) return;
+        var ls = document.getElementById('login-section');
+        if (!ls || !ls.classList.contains('active')) return;
+        var t = e.target;
+        if (!t || (t.tagName !== 'INPUT' && t.tagName !== 'TEXTAREA')) return;
+        e.preventDefault();
+        var btn = document.getElementById('loginBtn');
+        if (btn && !btn.disabled) doLogin();
+      });
+
       /* 배경은 이미지(login_bg.jpg) — 로딩을 기다리지 않고 바로 화면을 띄운다 */
       (function () {
         var bg = new Image();
