@@ -757,7 +757,7 @@
             <div class="tb-inner">
             <div class="tb-l">
               <img class="tb-mark" src="https://runmath-suwan.vercel.app/logo_mark.png" alt="런수학학원">
-              <span class="tb-logo">런수학<em>.</em></span>
+              <span class="tb-logo">런수학학원</span>
               <div class="tb-div"></div>
               <div class="tb-sub">동영상 강의실</div>
             </div>
@@ -934,7 +934,7 @@
         withSuccessHandler: function (h) { succ = h; return run; },
         withFailureHandler: function (h) { fail = h; return run; }
       };
-      ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets',
+      ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets', 'getRecentWatched',
        'markAsWatched', 'requestPrintToFolder', 'requestQuestionToPC', 'setReviewCompletelySolved'
       ].forEach(function (fn) {
         run[fn] = function () { invoke(fn, Array.prototype.slice.call(arguments)); };
@@ -965,6 +965,8 @@
         let currentUser = ""; let currentStudentId = ""; let globalData = {};
         let currentPdf = ""; let currentVideoTitle = ""; let currentVideoId = "";
         let player; let progressInterval; let currentCat = ""; let currentIdx = -1; let isCurrentMarked = false;
+        /* 이어서 보기 기준 — 학습기록에서 온 '최근에 본 강의'와, 이번 로그인에서 직접 연 강의 */
+        let recentWatchedId = ""; let recentTitle = ""; let recentReady = false; let recentFromServer = false; let lastOpenedVideoId = "";
         let isSeeking = false; let currentSpeedIndex = 0; const PLAYBACK_SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
         let reviewItems = []; let categoryNames = [];
 
@@ -1061,7 +1063,7 @@
             } catch (e) {}
           }
 
-          loadData(); checkReviews(); loadStats();
+          loadData(); loadRecent(); checkReviews(); loadStats();
           showSection('dashboard-section');
           hideSplash();
         }
@@ -1070,7 +1072,8 @@
         function resetDashContent() {
           bumpSession();
           reviewItems = [];
-          /* 앞 학생이 열어 둔 강의가 다음 학생의 '이어서 보기' 기준으로 남지 않게 지웁니다. */
+          /* 학생이 바뀌면 앞 학생의 최근 시청·열어 둔 강의·카드 글자가 남지 않게 지웁니다. */
+          recentWatchedId = ""; recentTitle = ""; recentReady = false; recentFromServer = false; lastOpenedVideoId = "";
           currentCat = ""; currentIdx = -1; continuePick = null;
           var ct = document.getElementById('continue-title'); if (ct) ct.textContent = '';
           var ccat = document.getElementById('continue-cat'); if (ccat) ccat.textContent = '';
@@ -1375,6 +1378,25 @@
           }).getGroupedVideoList(currentUser);
         }
 
+        /* 최근에 본 강의 — 학습기록 시트에서 그 학생의 '날짜 최댓값' 행을 서버가 한 번에 골라 줍니다. */
+        function loadRecent() {
+          var seq = sessionSeq;
+          google.script.run
+            .withSuccessHandler(function(res) {
+              if (seq !== sessionSeq) return;
+              recentWatchedId = (res && res.videoId) ? String(res.videoId) : "";
+              recentTitle = (res && res.title) ? String(res.title) : "";
+              recentReady = true; recentFromServer = true;
+              buildContinueCard();
+            })
+            .withFailureHandler(function() {
+              if (seq !== sessionSeq) return;
+              recentWatchedId = ""; recentTitle = ""; recentReady = true; recentFromServer = false;
+              buildContinueCard();
+            })
+            .getRecentWatched(currentStudentId);
+        }
+
         function loadStats() {
           var seq = sessionSeq;
           google.script.run.withSuccessHandler(function(res) {
@@ -1555,7 +1577,65 @@
         /* ---------- 이어서 듣기 카드 (표시용 — 기존 데이터만 사용, 새 시트 호출 없음) ---------- */
         var continuePick = null;
 
+        /* ---------- 이어서 듣기 카드 ---------- */
+        /* 기준은 '그 학생이 실제로 가장 최근에 본 강의'(학습기록 시트의 날짜·시각)입니다.
+           그 강의 다음 미시청·미잠금 강의를 띄웁니다(같은 과목 → 없으면 다른 과목).
+           이번 로그인에서 직접 연 강의가 있으면 그 강의가 기준입니다.
+           최근에 본 강의가 없거나 그 다음이 없으면 카드를 숨기고 환영 안내 카드를 보여 줍니다. */
+        var continuePick = null;
+
+        function findVideoPos(videoId, title) {
+          if (!videoId) return null;
+          var cats = Object.keys(globalData || {});
+          var byId = null;
+          for (var i = 0; i < cats.length; i++) {
+            var vids = globalData[cats[i]] || [];
+            for (var j = 0; j < vids.length; j++) {
+              if (String(vids[j].videoId) !== String(videoId)) continue;
+              var hit = { cat: cats[i], idx: j };
+              if (!title) return hit;
+              /* 같은 영상ID가 둘 이상 과목에 있을 수 있어 강의명까지 같은 행을 먼저 고릅니다. */
+              if (String(vids[j].title).replace(/\s/g, '') === String(title).replace(/\s/g, '')) return hit;
+              if (!byId) byId = hit;
+            }
+          }
+          return byId;
+        }
+
+        /* 기준 강의 다음 미시청·미잠금 강의: 같은 과목에서 먼저, 없으면 다른 과목을 이어서 */
+        function nextAfterPos(pos) {
+          var list = globalData[pos.cat] || [];
+          for (var k = pos.idx + 1; k < list.length; k++) {
+            if (!list[k].locked && !list[k].watched) return { cat: pos.cat, idx: k };
+          }
+          var cats = Object.keys(globalData || {});
+          var ci = cats.indexOf(pos.cat);
+          for (var s = 1; s < cats.length; s++) {
+            var c2 = cats[(ci + s) % cats.length];
+            var v2 = globalData[c2] || [];
+            for (var m = 0; m < v2.length; m++) {
+              if (!v2[m].locked && !v2[m].watched) return { cat: c2, idx: m };
+            }
+          }
+          return null;
+        }
+
         function pickContinue() {
+          /* ① 이번 로그인에서 직접 연 강의가 기준 */
+          var pos = findVideoPos(lastOpenedVideoId);
+          /* ② 없으면 학습기록에서 찾은 '실제 가장 최근에 본 강의'가 기준 */
+          if (!pos) {
+            if (recentFromServer) pos = findVideoPos(recentWatchedId, recentTitle);
+            else return legacyPickContinue();   /* 최근 시청을 못 받은 경우(통신 실패)만 예전 방식 */
+          }
+          if (!pos) return null;   /* 최근에 본 강의를 못 찾으면 기준이 없습니다 → 환영 안내 카드 */
+          var rv = globalData[pos.cat][pos.idx];
+          if (!rv.locked && !rv.watched) return pos;   /* 90%를 못 넘긴 강의는 그 강의부터 */
+          return nextAfterPos(pos);
+        }
+
+        /* 서버에서 최근 시청을 못 받았을 때만 쓰는 예전 기준: 목록상 마지막 시청 강의 */
+        function legacyPickContinue() {
           var cats = Object.keys(globalData || {});
           var lastWatched = null;
           for (var i = 0; i < cats.length; i++) {
@@ -1565,34 +1645,25 @@
               if (v.watched && !v.locked) lastWatched = { cat: cats[i], idx: j };
             }
           }
-          /* 기준 강의: 이번에 연 강의 → 없으면 데이터 순서상 마지막 시청 강의
-             (시트에는 시청 순서·시청률이 없어 watched(90% 시청완료)만으로 판단한다) */
-          var ref = null;
-          if (currentIdx >= 0 && globalData[currentCat] && globalData[currentCat][currentIdx]) {
-            ref = { cat: currentCat, idx: currentIdx };
-          } else if (lastWatched) {
-            ref = lastWatched;
-          }
-          if (ref) {
-            var rv = globalData[ref.cat][ref.idx];
-            if (!rv.watched) return ref;
-            var list = globalData[ref.cat] || [];
-            for (var k = ref.idx + 1; k < list.length; k++) {
-              if (!list[k].locked && !list[k].watched) return { cat: ref.cat, idx: k };
-            }
-            return null;
-          }
-          /* 시청 기록이 아예 없는 학생에게는 1강을 대신 띄우지 않고 환영 안내 카드를 보여 줍니다. */
-          return null;
+          if (!lastWatched) return null;
+          var lv = globalData[lastWatched.cat][lastWatched.idx];
+          if (!lv.watched) return lastWatched;
+          return nextAfterPos(lastWatched);
         }
 
         function buildContinueCard() {
           var card = document.getElementById('continue-card');
           var mid = document.getElementById('dash-mid');
           if (!card) return;
+          var welcome = document.getElementById('welcome-card');
+          /* 강의 목록과 최근 시청 조회가 모두 끝나기 전에는 엉뚱한 카드가 잠깐 보이지 않게 비워 둡니다. */
+          if (!recentReady || !Object.keys(globalData || {}).length) {
+            card.style.display = 'none';
+            if (welcome) welcome.style.display = 'none';
+            return;
+          }
           var pick = pickContinue();
           continuePick = pick;
-          var welcome = document.getElementById('welcome-card');
           if (!pick) {
             /* 이어서 들을 것이 없는(새로 온) 학생에게는 같은 자리에 환경 안내 카드를 보여줍니다. */
             card.style.display = 'none';
@@ -1725,6 +1796,7 @@
           if (!v) return;
           if (v.locked) { alert("이 강의는 아직 열리지 않았습니다."); return; }
           currentVideoTitle = v.title; currentVideoId = v.videoId; currentPdf = v.pdfUrl; currentCat = cat; currentIdx = idx; isCurrentMarked = v.watched;
+          lastOpenedVideoId = v.videoId ? String(v.videoId) : "";
 
           document.getElementById('now-title').innerText = v.title;
           document.getElementById('now-sub').innerText = cat;

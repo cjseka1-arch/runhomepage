@@ -264,6 +264,31 @@ async function getStatsData(studentId) {
   return { myCount, topRankers: allStudents.slice(0, 3), passionRankers: passionRankers.slice(0, 3) };
 }
 
+// [이어서 보기] getRecentWatched(studentId) — 학습기록에서 그 학생의 가장 최근 행(날짜 최댓값, 같은 날짜면 아래 행)
+async function getRecentWatched(studentId) {
+  const target = stripWs(studentId).replace(/^0+(?=\d)/, '');
+  if (!target) return null;
+  const data = await getSheet('학습기록');
+  if (data.length < 2) return null;
+
+  let best = null, fallback = null;
+  for (let i = 1; i < data.length; i++) {
+    const id = stripWs(cell(data[i], 2)).replace(/^0+(?=\d)/, '');
+    if (id !== target) continue;
+    const vId = String(cell(data[i], 4) || '').trim();
+    if (!vId) continue;
+    fallback = { row: i, videoId: vId, title: cell(data[i], 3) };   // 날짜를 못 읽을 때 쓰는 마지막 행
+    const t = kstDayStart(cell(data[i], 0));
+    if (isNaN(t)) continue;
+    if (!best || t > best.t || (t === best.t && i > best.row)) {
+      best = { t, row: i, videoId: vId, title: cell(data[i], 3) };
+    }
+  }
+  const pick = best || fallback;
+  if (!pick) return null;
+  return { videoId: pick.videoId, title: pick.title };
+}
+
 // [망각 시스템] getReviewTargets(studentId)
 async function getReviewTargets(studentId) {
   const lData = await getSheet('강의목록');
@@ -319,10 +344,10 @@ async function getReviewTargets(studentId) {
 // =====================================================================
 // 함수 표
 // =====================================================================
-const READ_FNS = ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets'];
+const READ_FNS = ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets', 'getRecentWatched'];
 const WRITE_FNS = ['markAsWatched', 'requestPrintToFolder', 'requestQuestionToPC', 'setReviewCompletelySolved'];
 
-const LEGACY_READ = { tryLogin, getGroupedVideoList, getStatsData, getReviewTargets };
+const LEGACY_READ = { tryLogin, getGroupedVideoList, getStatsData, getReviewTargets, getRecentWatched };
 
 // 같은 인자로 짧은 시간 안에 다시 부르면 Apps Script 를 다시 부르지 않습니다.
 const resultCache = new Map();
