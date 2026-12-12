@@ -691,22 +691,38 @@
 
           <div class="login-card">
             <label class="login-field" for="inputName">이름</label>
-            <input type="text" id="inputName" class="login-input-dark" placeholder="이름을 입력하세요" autocomplete="name">
+            <input type="text" id="inputName" class="login-input-dark" placeholder="이름을 입력하세요" autocomplete="name" enterkeyhint="next" onkeydown="loginKey(event)">
             <label class="login-field" for="inputId">등원번호(ID)</label>
-            <input type="text" id="inputId" class="login-input-dark" placeholder="등원번호(ID)를 입력하세요" inputmode="numeric" autocomplete="off" enterkeyhint="go">
+            <input type="text" id="inputId" class="login-input-dark" placeholder="등원번호(ID)를 입력하세요" inputmode="numeric" autocomplete="off" enterkeyhint="go" onkeydown="loginKey(event)">
             <button id="loginBtn" class="login-btn-gold" onclick="doLogin()">내 강의실 입장하기</button>
           </div>
         </div>
       </div>
 
       <script>
-      /* 엔터로 바로 입장 — 이름·등원번호 어느 칸에서든 Enter면 로그인 */
+      /* 엔터로 바로 입장 — 이름 칸에서는 등원번호로 이동, 등원번호 칸에서는 로그인 */
+      function loginKey(ev) {
+        if (!ev) return;
+        if (ev.key !== 'Enter' && ev.keyCode !== 13) return;
+        ev.preventDefault();
+        if (ev.target && ev.target.id === 'inputName') {
+          var idEl = document.getElementById('inputId');
+          if (idEl) { idEl.focus(); }
+          return;
+        }
+        var btn = document.getElementById('loginBtn');
+        if (btn && btn.disabled) return;
+        doLogin();
+      }
+
+      /* 입력칸 밖에서 올라온 Enter도 한 번 더 받아 줍니다 */
       document.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter' && e.keyCode !== 13) return;
         var ls = document.getElementById('login-section');
-        if (!ls || !ls.classList.contains('active')) return;
+        if (!ls || ls.offsetParent === null) return;
         var t = e.target;
         if (!t || (t.tagName !== 'INPUT' && t.tagName !== 'TEXTAREA')) return;
+        if (t.getAttribute('onkeydown')) return;
         e.preventDefault();
         var btn = document.getElementById('loginBtn');
         if (btn && !btn.disabled) doLogin();
