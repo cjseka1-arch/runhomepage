@@ -480,6 +480,7 @@
       .taskcard .day.d12{color:#e3b04c;background:rgba(227,176,76,.1);border-color:rgba(227,176,76,.38);}
       .taskcard .day.dnone{display:none;}
       .taskcard .rtitle{font-size:17px;font-weight:700;color:#f2f5fb;letter-spacing:-.35px;}
+      .taskcard .rcat{font-size:13px;font-weight:600;color:#8b96ab;white-space:nowrap;flex:none;}
       .taskcard .racts{display:flex;gap:8px;flex:none;}
       .b-ghost{background:transparent;border:1px solid #2c3648;color:#c3ccdd;border-radius:5px;font-size:13px;font-weight:600;padding:9px 16px;box-shadow:none;}
       .b-ghost:hover{background:#182135;}
@@ -1356,13 +1357,26 @@
               var m = String(item.title).match(/\[(5일차|12일차)\s*복습\]\s*(.*)$/);
               var dayText = m ? m[1] : "";
               var titleText = m ? m[2] : String(item.title).replace(/^[🚨🔥]\s*/, "").trim();
+              var catName = "";
+              var vId0 = item.videoId ? String(item.videoId) : "";
+              if (vId0) {
+                var gk = Object.keys(globalData || {});
+                for (var gi = 0; gi < gk.length && !catName; gi++) {
+                  var gv = globalData[gk[gi]] || [];
+                  for (var gj = 0; gj < gv.length; gj++) {
+                    if (String(gv[gj].videoId) === vId0) { catName = gk[gi]; break; }
+                  }
+                }
+              }
 
               var row = document.createElement('div');
               row.id = "review-item-" + index;
               row.className = "ritem" + (dayText === '12일차' ? ' is12' : '');
-              row.innerHTML = '<div class="rl"><span class="day' + (dayText === '12일차' ? ' d12' : (dayText ? '' : ' dnone')) + '"></span><span class="rtitle"></span></div>' +
+              row.innerHTML = '<div class="rl"><span class="day' + (dayText === '12일차' ? ' d12' : (dayText ? '' : ' dnone')) + '"></span><span class="rcat"></span><span class="rtitle"></span></div>' +
                 '<div class="racts"><button class="b-ghost">인쇄</button><button class="b-solid">완전해결</button></div>';
               row.querySelector('.day').textContent = dayText;
+              var rc = row.querySelector('.rcat');
+              if (catName) { rc.textContent = catName; } else { rc.style.display = 'none'; }
               row.querySelector('.rtitle').textContent = titleText;
               row.querySelector('.b-ghost').addEventListener('click', function() { printReview(this, index); });
               row.querySelector('.b-solid').addEventListener('click', function() { solveReview(this, index); });
