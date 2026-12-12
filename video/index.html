@@ -1074,6 +1074,7 @@
           reviewItems = [];
           /* 학생이 바뀌면 앞 학생의 최근 시청·열어 둔 강의·카드 글자가 남지 않게 지웁니다. */
           recentWatchedId = ""; recentTitle = ""; recentReady = false; recentFromServer = false; lastOpenedVideoId = "";
+          globalData = {};   /* 앞 학생의 강의 목록도 지움 — 새 목록이 오기 전에 옛 목록으로 카드가 그려지지 않게 */
           currentCat = ""; currentIdx = -1; continuePick = null;
           var ct = document.getElementById('continue-title'); if (ct) ct.textContent = '';
           var ccat = document.getElementById('continue-cat'); if (ccat) ccat.textContent = '';
