@@ -521,6 +521,9 @@
       .dash-sub .sec-t{font-size:16px;font-weight:800;color:#eef2f9;letter-spacing:-.3px;}
       .dash-sub .sec-note{font-size:11.5px;color:var(--v3-dim);}
       .course-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px;align-items:start;}
+      .dash-sub.side .course-wrap{grid-template-columns:minmax(0,1fr);gap:12px;}
+      .dash-sub.side .sec-note{display:none;}
+      .dash-sub.side .cats{grid-template-columns:minmax(0,1fr);}
       .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
       .cat{background:var(--v3-card);border:1px solid var(--v3-line);border-radius:6px;padding:18px 18px 16px;gap:14px;box-shadow:none;}
       .cat:after{display:none;}
@@ -736,25 +739,15 @@
                 </div>
               </div>
 
-              <div class="card stats">
-                <div class="stats-h">강의 수강</div>
-                <div class="ring" id="stat-ring"><div class="in"><b id="ring-count">0</b><span>/ 전체 강의</span></div></div>
-                <div class="legend">
-                  <div class="lg"><u class="dot"></u><span id="tier-text">새싹 등급</span></div>
-                  <div class="lg"><u class="dot hollow"></u><span id="next-text">50강 달성 시</span></div>
+              <div class="dash-sub side">
+                <div class="sec-h">
+                  <div class="sec-t">과목별 강의</div>
+                  <div class="sec-note">과목을 누르면 강의 목록이 열립니다</div>
                 </div>
-                <div class="stats-sub" id="main-stats-text"></div>
-              </div>
-            </div>
-
-            <div class="dash-sub">
-              <div class="sec-h">
-                <div class="sec-t">과목별 강의</div>
-                <div class="sec-note">과목을 누르면 강의 목록이 열립니다</div>
-              </div>
-              <div class="course-wrap">
-                <div id="dashboard-area" class="cats"></div>
-                <div id="zero-area" class="zerolist"></div>
+                <div class="course-wrap">
+                  <div id="dashboard-area" class="cats"></div>
+                  <div id="zero-area" class="zerolist"></div>
+                </div>
               </div>
             </div>
           </div>
@@ -1290,7 +1283,8 @@
             document.getElementById('user-badge').innerText = badge;
             var topBadge = document.getElementById('user-badge-top');
             if (topBadge) topBadge.innerText = badge;
-            document.getElementById('main-stats-text').innerText = "현재 총 " + count + "강의 강의를 수강하셨습니다.";
+            var st = document.getElementById('main-stats-text');
+            if (st) st.innerText = "현재 총 " + count + "강의 강의를 수강하셨습니다.";
 
             var tier = document.getElementById('tier-text');
             var next = document.getElementById('next-text');
