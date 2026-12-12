@@ -732,7 +732,7 @@
 
             <div class="dash-mid" id="dash-mid">
               <div class="card cont" id="continue-card">
-                <div class="cont-h">이어서 듣기</div>
+                <div class="cont-h" id="continue-h">이어서 듣기</div>
                 <div class="cont-media" id="continue-media" onclick="playContinue()" role="button" tabindex="0" aria-label="이어서 보기">
                   <img id="continue-thumb" alt="" style="display:none" onerror="this.style.display='none';var m=this.parentNode;if(m)m.classList.remove('has-thumb')">
                   <span class="cont-play"></span>
@@ -742,7 +742,7 @@
                 <div class="cont-bar"><u id="continue-bar" style="width:0%"></u></div>
                 <div class="cont-foot">
                   <span class="cont-info" id="continue-info"></span>
-                  <button type="button" class="btn-blue" onclick="playContinue()">이어서 보기</button>
+                  <button type="button" class="btn-blue" id="continue-btn" onclick="playContinue()">이어서 보기</button>
                 </div>
               </div>
 
@@ -1464,6 +1464,17 @@
           var mid = document.getElementById('dash-mid');
           if (!card) return;
           var pick = pickContinue();
+          var isFirst = false;
+          if (!pick) {
+            /* 이어서 들을 강의가 없으면(새로 온 학생 등) 첫 열린 강의를 시작 카드로 보여줍니다. */
+            var catsF = Object.keys(globalData || {});
+            for (var a = 0; a < catsF.length && !pick; a++) {
+              var vf = globalData[catsF[a]] || [];
+              for (var bI = 0; bI < vf.length; bI++) {
+                if (!vf[bI].locked) { pick = { cat: catsF[a], idx: bI }; isFirst = true; break; }
+              }
+            }
+          }
           continuePick = pick;
           if (!pick) {
             card.style.display = 'none';
@@ -1472,6 +1483,10 @@
           }
           card.style.display = 'flex';
           if (mid) mid.classList.remove('single');
+          var ch = document.getElementById('continue-h');
+          if (ch) ch.textContent = isFirst ? '처음 시작하기' : '이어서 듣기';
+          var cbtn = document.getElementById('continue-btn');
+          if (cbtn) cbtn.textContent = isFirst ? '강의 시작하기' : '이어서 보기';
           var v = globalData[pick.cat][pick.idx];
           var list = globalData[pick.cat] || [];
           var done = list.filter(function(x){ return x.watched; }).length;
