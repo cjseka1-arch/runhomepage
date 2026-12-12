@@ -40,33 +40,56 @@
       }
       .section{display:none;} .section.active{display:block;}
 
-      /* ---------- 로그인 ---------- */
-      #login-section{position:relative;width:100%;min-height:100vh;display:flex;justify-content:center;align-items:center;background-color:#05060A;overflow:hidden;opacity:0;transition:opacity .4s ease-out;}
-      #login-section.loaded{opacity:1 !important;}
-      #bg-img-full{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:.82;filter:saturate(.95) brightness(.85);}
-      .login-overlay{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;
+      /* ---------- 로그인 (2026-12-13 최종 시안: 딥네이비·골드) ---------- */
+      #login-section{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px 44px;overflow:hidden;opacity:0;transition:opacity .4s ease-out;
         background:
-          radial-gradient(900px 500px at 15% 0%, rgba(229,9,20,.18), transparent 65%),
-          radial-gradient(700px 500px at 90% 10%, rgba(91,141,239,.10), transparent 70%),
-          radial-gradient(660px 840px at 50% 44%, rgba(6,7,10,.5), rgba(6,7,10,.14) 60%, transparent 80%),
-          linear-gradient(180deg, rgba(6,7,10,.22) 0%, rgba(6,7,10,.62) 55%, rgba(6,7,10,.88) 100%);}
-      .login-wrap{position:relative;z-index:10;width:100%;max-width:410px;padding:26px;}
-      .login-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;justify-content:center;}
+          radial-gradient(ellipse 68% 58% at 86% 56%, rgba(235,175,72,.26) 0%, rgba(168,118,42,.10) 40%, rgba(7,11,20,0) 72%),
+          radial-gradient(ellipse 52% 48% at 14% 26%, rgba(26,42,74,.22) 0%, rgba(7,11,20,0) 70%),
+          linear-gradient(135deg,#06090f 0%,#0e1220 46%,#07090f 100%);}
+      #login-section.loaded{opacity:1 !important;}
+      #bg-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+      /* QR 안내 등 다른 화면에서 함께 쓰는 마크 */
       .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#FF3B52,#C7060F);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;letter-spacing:-.5px;box-shadow:0 8px 22px rgba(229,9,20,.45);}
-      .login-brand .nm{font-weight:900;font-size:20px;letter-spacing:-.6px;}
-      .login-brand .dv{width:1px;height:16px;background:var(--line2);}
-      .login-brand .sb{font-size:12px;color:var(--muted);letter-spacing:.4px;}
-      .login-card{position:relative;z-index:10;background:linear-gradient(180deg, rgba(18,21,29,.94), rgba(10,12,17,.96));border:1px solid var(--line2);border-radius:20px;padding:34px 30px 28px;box-shadow:0 30px 80px rgba(0,0,0,.72);}
-      .login-title{font-size:24px;font-weight:900;letter-spacing:-.8px;margin:0 0 6px;}
-      .login-desc{font-size:12.5px;color:var(--muted);margin:0 0 24px;}
-      .login-field{display:block;font-size:11.5px;color:#9AA2B2;font-weight:700;letter-spacing:.2px;margin:0 0 7px 2px;}
-      .login-input-dark{background:#0B0E14;border:1px solid #2A3141;border-radius:10px;color:#fff;height:50px;padding:0 16px;width:100%;margin-bottom:16px;font-size:15px;font-family:inherit;transition:border-color .15s, background .15s;-webkit-appearance:none;}
-      .login-input-dark::placeholder{color:#5C6474;}
-      .login-input-dark:focus{background:#0E121A;outline:none;border-color:rgba(255,45,70,.7);box-shadow:0 0 0 3px rgba(255,45,70,.1);}
-      .login-btn-red{margin-top:10px;background:linear-gradient(180deg,#FF3B52,#D90A18);color:#fff;border:none;border-radius:11px;font-size:15.5px;font-weight:900;letter-spacing:-.2px;padding:16px;width:100%;cursor:pointer;font-family:inherit;box-shadow:0 10px 24px rgba(229,9,20,.3);transition:transform .12s, filter .15s;}
-      .login-btn-red:hover{filter:brightness(1.07);}
-      .login-btn-red:active{transform:translateY(1px);}
-      .login-bottom-text{margin-top:22px;color:#5C6474;line-height:1.5;text-align:center;font-size:12px;}
+      .login-wrap{position:relative;z-index:10;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;padding:0;}
+      .brand-block{display:flex;flex-direction:column;align-items:center;margin-bottom:34px;}
+      .brand-logo-row{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;}
+      .brand-rm{width:128px;height:auto;display:block;filter:drop-shadow(0 4px 14px rgba(210,32,42,.28));}
+      .brand-en{position:absolute;right:10px;bottom:-2px;font-size:16px;font-weight:900;letter-spacing:-.2px;color:#f8fafc;text-shadow:0 2px 8px rgba(0,0,0,.65);}
+      .brand-ko{margin-top:6px;font-size:28px;font-weight:900;letter-spacing:-.9px;color:#ffffff;text-shadow:0 2px 14px rgba(0,0,0,.55);}
+      .hero-title{font-size:34px;font-weight:900;letter-spacing:-1px;color:#ffffff;text-align:center;margin:0 0 14px;text-shadow:0 2px 18px rgba(0,0,0,.55);}
+      .hero-sub{font-size:14.5px;line-height:1.55;color:#cbd5e1;text-align:center;margin:0 0 34px;font-weight:400;}
+      .hero-sub .gold{color:#f2bc52;font-weight:700;}
+      .login-card{position:relative;z-index:10;width:100%;background:linear-gradient(180deg, rgba(18,23,35,.80) 0%, rgba(13,17,27,.86) 100%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:26px 24px 24px;box-shadow:0 28px 70px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06);}
+      .login-field{display:block;font-size:12.5px;font-weight:600;color:#cbd5e1;margin:0 0 8px;}
+      .login-input-dark{width:100%;height:46px;padding:0 15px;margin-bottom:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#ffffff;font-size:14.5px;font-family:inherit;outline:none;transition:border-color .15s, background .15s;-webkit-appearance:none;}
+      .login-input-dark::placeholder{color:#7c8598;}
+      .login-input-dark:focus{background:rgba(255,255,255,.08);border-color:rgba(242,188,82,.72);}
+      .login-btn-gold{width:100%;height:48px;margin-top:6px;border:none;border-radius:8px;background:linear-gradient(180deg,#f8cc5d 0%,#e1a12e 100%);color:#16120b;font-size:15.5px;font-weight:900;letter-spacing:-.2px;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(229,165,52,.25), inset 0 1px 0 rgba(255,245,210,.45);transition:filter .15s, transform .12s;}
+      .login-btn-gold:hover{filter:brightness(1.05);}
+      .login-btn-gold:active{transform:translateY(1px);}
+      /* 낯은 화면(가로 태블릿 1024×640 등) — 내용을 줄여 잘리지 않게 한다 */
+      @media (max-height:800px) and (min-width:761px){
+        #login-section{padding:20px 20px 24px;}
+        .brand-rm{width:96px;}
+        .brand-block{margin-bottom:22px;}
+        .brand-ko{font-size:24px;margin-top:4px;}
+        .hero-title{font-size:29px;margin-bottom:10px;}
+        .hero-sub{font-size:13.5px;margin-bottom:22px;}
+        .login-card{padding:20px 22px 20px;}
+        .login-input-dark{height:44px;margin-bottom:14px;}
+        .login-btn-gold{height:46px;margin-top:2px;}
+      }
+      @media (max-height:560px){
+        #login-section{justify-content:flex-start;overflow-y:auto;padding-top:18px;padding-bottom:18px;}
+        .brand-rm{width:80px;}
+        .brand-block{margin-bottom:16px;}
+        .brand-ko{font-size:21px;margin-top:2px;}
+        .hero-title{font-size:25px;margin-bottom:8px;}
+        .hero-sub{font-size:12.5px;margin-bottom:16px;}
+        .login-card{padding:18px 18px 18px;}
+        .login-input-dark{height:42px;margin-bottom:12px;}
+        .login-btn-gold{height:44px;margin-top:0;}
+      }
 
       /* 부팅 스플래시 (저장된 로그인 확인 중) */
       #boot-splash{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(700px 400px at 50% 30%, rgba(229,9,20,.16), transparent 70%), #06070A;}
@@ -322,9 +345,15 @@
         .it .no{width:18px;font-size:10px;}
         .it .tg{display:none;}
         .lprog{font-size:10.5px;padding:4px 8px;}
-        .login-wrap{padding:20px;max-width:100%;}
-        .login-card{padding:28px 22px 24px;border-radius:17px;}
-        .login-brand{justify-content:center;}
+        #login-section{padding:26px 16px 32px;}
+        .login-wrap{max-width:100%;}
+        .login-card{padding:22px 18px 20px;border-radius:15px;}
+        .brand-rm{width:96px;}
+        .brand-en{font-size:14px;right:-8px;}
+        .brand-ko{font-size:23px;}
+        .brand-block{margin-bottom:26px;}
+        .hero-title{font-size:27px;margin-bottom:12px;}
+        .hero-sub{font-size:13.5px;margin-bottom:26px;}
         .vtop{padding:10px 12px;}
         .vtitle{font-size:11.5px;}
         .vsub{font-size:9.5px;}
@@ -495,27 +524,129 @@
       <audio id="netflix-sound" src="https://cdn.jsdelivr.net/gh/skylersu101/netflix-intro@master/netflix-intro.mp3" preload="auto"></audio>
 
       <div id="login-section" class="section active">
-        <img id="bg-img-full" src="https://i.postimg.cc/52GcPV97/leonsuhagdong-yeongsang-logeu-in-baegyeong-imiji.png" onload="showScreen()" onerror="showScreen()" alt="">
-        <div class="login-overlay"></div>
+        <canvas id="bg-canvas"></canvas>
         <div class="login-wrap">
-          <div class="login-brand">
-            <div class="mark">R</div>
-            <div class="nm">런수학학원</div>
-            <div class="dv"></div>
-            <div class="sb">동영상 강의실</div>
+          <div class="brand-block">
+            <div class="brand-logo-row">
+              <img class="brand-rm" src="https://runmath-suwan.vercel.app/logo_mark.png" alt="RM">
+              <span class="brand-en">RunMath</span>
+            </div>
+            <div class="brand-ko">런수학학원</div>
           </div>
+
+          <h1 class="hero-title">런수학 동영상 강의실</h1>
+          <p class="hero-sub">
+            듣고 끝나는 수업이 아닙니다.<br>
+            <span class="gold">확인하고, 끝까지 추적하는 수업</span>입니다.
+          </p>
+
           <div class="login-card">
-            <div class="login-title">로그인</div>
-            <p class="login-desc">이름과 등원번호를 입력하면 바로 시작됩니다.</p>
             <label class="login-field" for="inputName">이름</label>
             <input type="text" id="inputName" class="login-input-dark" placeholder="이름을 입력하세요" autocomplete="name">
             <label class="login-field" for="inputId">등원번호(ID)</label>
             <input type="text" id="inputId" class="login-input-dark" placeholder="등원번호(ID)를 입력하세요" inputmode="numeric" autocomplete="off">
-            <button id="loginBtn" class="login-btn-red" onclick="doLogin()">로그인</button>
-            <div class="login-bottom-text">수학, 무제한으로 즐기세요.</div>
+            <button id="loginBtn" class="login-btn-gold" onclick="doLogin()">내 강의실 입장하기</button>
           </div>
         </div>
       </div>
+
+      <script>
+      /* 로그인 배경(좌표 그리드 · 골드 곡선 · 동심원 · 입자) — 외부 이미지 없이 Canvas로 그린다 */
+      (function () {
+        var c = document.getElementById('bg-canvas');
+        if (!c || !c.getContext) { showScreen(); return; }
+        var ctx = c.getContext('2d');
+        function draw() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var w = c.clientWidth || window.innerWidth;
+          var h = c.clientHeight || window.innerHeight;
+          c.width = Math.round(w * dpr);
+          c.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          /* 1. 은은한 사각 좌표 그리드 */
+          var step = 64;
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = 'rgba(180,200,235,0.055)';
+          for (var x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, h); ctx.stroke(); }
+          for (var y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); ctx.stroke(); }
+
+          /* 2. 오른쪽 중앙 발광 골드 동심원 */
+          var cx = w * 0.865, cy = h * 0.545;
+          var maxR = Math.max(w, h) * 0.325;
+          var glow = ctx.createRadialGradient(cx, cy, 2, cx, cy, maxR * 1.3);
+          glow.addColorStop(0, 'rgba(255,246,222,0.85)');
+          glow.addColorStop(0.06, 'rgba(255,232,180,0.58)');
+          glow.addColorStop(0.18, 'rgba(250,212,140,0.32)');
+          glow.addColorStop(0.42, 'rgba(232,178,92,0.16)');
+          glow.addColorStop(0.70, 'rgba(190,134,52,0.07)');
+          glow.addColorStop(1, 'rgba(10,15,28,0)');
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(cx, cy, maxR * 1.3, 0, Math.PI * 2); ctx.fill();
+
+          for (var i = 1; i <= 18; i++) {
+            var r = (maxR / 18) * i;
+            var bright = (i <= 5) ? 0.80 : (i <= 10 ? 0.60 : 0.44);
+            if (i % 5 === 0) bright += 0.14;
+            var alpha = bright - (i / 18) * 0.16;
+            ctx.strokeStyle = 'rgba(250,216,152,' + alpha.toFixed(3) + ')';
+            ctx.lineWidth = (i % 4 === 1) ? 1.6 : 0.9;
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+          }
+
+          /* 3. 왼쪽에서 내려오는 발광 골드 곡선 */
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(w * 0.235, -10);
+          ctx.bezierCurveTo(w * 0.335, h * 0.27, w * 0.15, h * 0.53, -10, h * 0.70);
+          ctx.strokeStyle = 'rgba(255,222,158,0.72)';
+          ctx.lineWidth = 2.4;
+          ctx.shadowColor = 'rgba(246,190,90,0.95)';
+          ctx.shadowBlur = 22;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(-10, h * 0.62);
+          ctx.bezierCurveTo(w * 0.22, h * 0.68, w * 0.55, h * 0.88, w * 0.92, h * 0.74);
+          ctx.strokeStyle = 'rgba(242,188,95,0.22)';
+          ctx.lineWidth = 1.2;
+          ctx.shadowBlur = 10;
+          ctx.stroke();
+          ctx.restore();
+
+          /* 4. 미세한 골드 입자 */
+          var seed = 42;
+          function rand() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+          for (var k = 0; k < 105; k++) {
+            var px = rand() * w, py = rand() * h, pr = 0.6 + rand() * 2.1, pa = 0.10 + rand() * 0.42;
+            ctx.fillStyle = 'rgba(255,218,145,' + pa.toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+          }
+          /* 4-1. 흐릿한 황금 보케 */
+          for (var b = 0; b < 16; b++) {
+            var bx = rand() * w, by = rand() * h, br = 3.4 + rand() * 4.2, ba = 0.12 + rand() * 0.24;
+            var bg = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+            bg.addColorStop(0, 'rgba(255,230,175,' + ba.toFixed(3) + ')');
+            bg.addColorStop(0.55, 'rgba(252,205,130,' + (ba * 0.45).toFixed(3) + ')');
+            bg.addColorStop(1, 'rgba(240,180,90,0)');
+            ctx.fillStyle = bg;
+            ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+          }
+
+          /* 5. 가장자리 비네트 */
+          var vg = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.30, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
+          vg.addColorStop(0, 'rgba(4,7,13,0)');
+          vg.addColorStop(1, 'rgba(4,7,13,0.55)');
+          ctx.fillStyle = vg;
+          ctx.fillRect(0, 0, w, h);
+        }
+        draw();
+        showScreen();
+        var rt;
+        window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
+      })();
+      </script>
 
       <div id="boot-splash">
         <div class="bs-mark">R</div>
@@ -834,7 +965,7 @@
           clearLogin();
           document.getElementById('inputName').value = "";
           document.getElementById('inputId').value = "";
-          document.getElementById('loginBtn').innerText = "로그인";
+          document.getElementById('loginBtn').innerText = "내 강의실 입장하기";
           document.getElementById('dashboard-section').style.display = 'none';
           document.getElementById('dashboard-section').classList.remove('active');
           document.getElementById('list-section').style.display = 'none';
@@ -1097,13 +1228,13 @@
           var btn = document.getElementById('loginBtn');
           if (!name || !id) { alert("빈칸을 채워주세요."); return; }
           btn.innerText = "확인 중...";
-          google.script.run.withFailureHandler(function(err) { alert("🔥 에러!\n" + err.message); btn.innerText = "로그인"; })
+          google.script.run.withFailureHandler(function(err) { alert("🔥 에러!\n" + err.message); btn.innerText = "내 강의실 입장하기"; })
           .withSuccessHandler(function(res) {
             if (res.success) {
               saveLogin(res.name || name, id);
               enterDashboard(res.name, id, true);
-              btn.innerText = "로그인";
-            } else { alert("로그인 실패!\n이름과 등원번호를 확인하세요."); btn.innerText = "로그인"; }
+              btn.innerText = "내 강의실 입장하기";
+            } else { alert("로그인 실패!\n이름과 등원번호를 확인하세요."); btn.innerText = "내 강의실 입장하기"; }
           }).tryLogin(name, id);
         }
         function loadData() { google.script.run.withSuccessHandler(function(data) { globalData = data || {}; renderDashboard(); }).getGroupedVideoList(currentUser); }
