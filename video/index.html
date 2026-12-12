@@ -1482,7 +1482,7 @@
             if (vid) {
               media.classList.add('has-thumb');
               th.style.display = '';
-              var chain = ['maxresdefault','hq720','hqdefault','mqdefault'];
+              var chain = ['sddefault','hqdefault','mqdefault'];
               th.onerror = function(){
                 var step = parseInt(th.dataset.step || '0', 10) + 1;
                 if (step >= chain.length) { th.style.display = 'none'; return; }
@@ -1490,7 +1490,7 @@
                 th.src = 'https://img.youtube.com/vi/' + encodeURIComponent(vid) + '/' + chain[step] + '.jpg';
               };
               th.dataset.step = '0';
-              th.src = 'https://img.youtube.com/vi/' + encodeURIComponent(vid) + '/maxresdefault.jpg';
+              th.src = 'https://img.youtube.com/vi/' + encodeURIComponent(vid) + '/sddefault.jpg';
             } else {
               th.style.display = 'none';
               th.removeAttribute('src');
