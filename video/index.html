@@ -505,6 +505,13 @@
       .cont-bar u{display:block;height:100%;background:var(--v3-blue);}
       .cont-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;}
       .cont-info{font-size:12px;color:var(--v3-dim);}
+      .welcome{display:none;flex-direction:column;gap:12px;padding:22px;}
+      .welcome .w-title{font-size:21px;font-weight:800;color:#f4f7fc;letter-spacing:-.5px;line-height:1.4;}
+      .welcome .w-sub{font-size:12.5px;color:var(--v3-muted);margin:-4px 0 2px;}
+      .welcome .w-step{display:flex;gap:12px;align-items:flex-start;}
+      .welcome .w-num{width:22px;height:22px;border-radius:50%;background:rgba(255,45,70,.12);border:1px solid rgba(255,45,70,.38);color:#ff8a96;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;}
+      .welcome .w-t{display:block;font-size:14.5px;font-weight:700;color:#e8edf7;}
+      .welcome .w-d{display:block;font-size:12.5px;color:var(--v3-dim);margin-top:3px;line-height:1.5;}
       .btn-blue{background:transparent;border:1px solid rgba(255,45,70,.55);color:#ff8a96;border-radius:5px;padding:9px 18px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;}
       .btn-blue:hover{background:rgba(255,45,70,.1);}
 
@@ -744,6 +751,15 @@
                   <span class="cont-info" id="continue-info"></span>
                   <button type="button" class="btn-blue" id="continue-btn" onclick="playContinue()">이어서 보기</button>
                 </div>
+              </div>
+
+              <div class="card cont welcome" id="welcome-card">
+                <div class="cont-h">환영합니다</div>
+                <div class="w-title">런수학 동영상 강의실에 오신 걸 환영합니다</div>
+                <div class="w-sub">아래 세 가지만 기억하시면 됩니다</div>
+                <div class="w-step"><span class="w-num">1</span><span><span class="w-t">과목을 골라 강의를 보세요</span><span class="w-d">과목별 강의에서 필요한 단원을 열면 강의 목록이 나옵니다</span></span></div>
+                <div class="w-step"><span class="w-num">2</span><span><span class="w-t">학습지를 인쇄해서 푸세요</span><span class="w-d">강의마다 학습지가 있고, 누르면 학원 프린터로 나갑니다</span></span></div>
+                <div class="w-step"><span class="w-num">3</span><span><span class="w-t">복습으로 마무리하세요</span><span class="w-d">다 본 강의는 복습 목록에 올라와 다시 풀 수 있습니다</span></span></div>
               </div>
 
               <div class="dash-sub side">
@@ -1464,29 +1480,22 @@
           var mid = document.getElementById('dash-mid');
           if (!card) return;
           var pick = pickContinue();
-          var isFirst = false;
-          if (!pick) {
-            /* 이어서 들을 강의가 없으면(새로 온 학생 등) 첫 열린 강의를 시작 카드로 보여줍니다. */
-            var catsF = Object.keys(globalData || {});
-            for (var a = 0; a < catsF.length && !pick; a++) {
-              var vf = globalData[catsF[a]] || [];
-              for (var bI = 0; bI < vf.length; bI++) {
-                if (!vf[bI].locked) { pick = { cat: catsF[a], idx: bI }; isFirst = true; break; }
-              }
-            }
-          }
           continuePick = pick;
+          var welcome = document.getElementById('welcome-card');
           if (!pick) {
+            /* 이어서 들을 것이 없는(새로 온) 학생에게는 같은 자리에 환경 안내 카드를 보여줍니다. */
             card.style.display = 'none';
-            if (mid) mid.classList.add('single');
+            if (mid) mid.classList.remove('single');
+            if (welcome) {
+              var wt = welcome.querySelector('.w-title');
+              if (wt) wt.textContent = (currentUser ? currentUser + ' 학생, ' : '') + '런수학 동영상 강의실에 오신 걸 환영합니다';
+              welcome.style.display = 'flex';
+            }
             return;
           }
+          if (welcome) welcome.style.display = 'none';
           card.style.display = 'flex';
           if (mid) mid.classList.remove('single');
-          var ch = document.getElementById('continue-h');
-          if (ch) ch.textContent = isFirst ? '처음 시작하기' : '이어서 듣기';
-          var cbtn = document.getElementById('continue-btn');
-          if (cbtn) cbtn.textContent = isFirst ? '강의 시작하기' : '이어서 보기';
           var v = globalData[pick.cat][pick.idx];
           var list = globalData[pick.cat] || [];
           var done = list.filter(function(x){ return x.watched; }).length;
