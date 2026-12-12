@@ -1550,6 +1550,11 @@
 
         function backToDashboard() { showSection('dashboard-section'); buildContinueCard(); }
 
+        window.addEventListener('popstate', function () {
+          var ls = document.getElementById('list-section');
+          if (ls && ls.classList.contains('active')) backToDashboard();
+        });
+
         function renderDashboard() {
           var div = document.getElementById('dashboard-area');
           var zero = document.getElementById('zero-area');
@@ -1615,6 +1620,7 @@
             div.appendChild(row);
           });
           showSection('list-section');
+          try { if (!(history.state && history.state.rm === 'list')) history.pushState({ rm: 'list' }, ''); } catch (e) {}
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
