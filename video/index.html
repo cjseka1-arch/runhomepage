@@ -1070,6 +1070,11 @@
         function resetDashContent() {
           bumpSession();
           reviewItems = [];
+          /* 앞 학생이 열어 둔 강의가 다음 학생의 '이어서 보기' 기준으로 남지 않게 지웁니다. */
+          currentCat = ""; currentIdx = -1; continuePick = null;
+          var ct = document.getElementById('continue-title'); if (ct) ct.textContent = '';
+          var ccat = document.getElementById('continue-cat'); if (ccat) ccat.textContent = '';
+          var cth = document.getElementById('continue-thumb'); if (cth) cth.removeAttribute('src');
           var rl = document.getElementById('review-list'); if (rl) rl.innerHTML = '';
           var ra = document.getElementById('review-area'); if (ra) ra.style.display = 'none';
           if (typeof renderReviewHead === 'function') renderReviewHead();
@@ -1552,12 +1557,11 @@
 
         function pickContinue() {
           var cats = Object.keys(globalData || {});
-          var lastWatched = null, firstUnwatched = null;
+          var lastWatched = null;
           for (var i = 0; i < cats.length; i++) {
             var vids = globalData[cats[i]] || [];
             for (var j = 0; j < vids.length; j++) {
               var v = vids[j];
-              if (!firstUnwatched && !v.watched && !v.locked) firstUnwatched = { cat: cats[i], idx: j };
               if (v.watched && !v.locked) lastWatched = { cat: cats[i], idx: j };
             }
           }
@@ -1578,7 +1582,8 @@
             }
             return null;
           }
-          return firstUnwatched;
+          /* 시청 기록이 아예 없는 학생에게는 1강을 대신 띄우지 않고 환영 안내 카드를 보여 줍니다. */
+          return null;
         }
 
         function buildContinueCard() {
