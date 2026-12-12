@@ -471,7 +471,10 @@
       .taskcard{display:none;padding:0;overflow:hidden;background:linear-gradient(180deg,#191512,#16130F);border:1px solid #2B241C;border-radius:6px;}
       .taskcard .taskcard-h{background:rgba(255,45,70,.05);border-bottom:1px solid #2B241C;}
       .taskcard .rlist{display:block;}
-      .taskcard .taskcard-h{font-size:15px;font-weight:700;color:#dfe6f4;padding:18px 22px 4px;}
+      .taskcard .taskcard-h{font-size:15px;font-weight:700;color:#dfe6f4;padding:18px 22px 4px;display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
+      .taskcard .taskcard-h .cnt{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:0;}
+      .taskcard .taskcard-h .cnt.c5{color:#ff8a96;background:rgba(255,45,70,.12);border:1px solid rgba(255,45,70,.34);}
+      .taskcard .taskcard-h .cnt.c12{color:#e3b04c;background:rgba(227,176,76,.1);border:1px solid rgba(227,176,76,.36);}
       .taskcard .ritem{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;border:0;border-bottom:1px solid var(--v3-line2);border-radius:0;padding:18px 22px 18px 40px;}
       .taskcard .ritem:before{content:"";position:absolute;left:22px;top:22px;bottom:22px;width:3px;border-radius:2px;background:#ff2d46;opacity:.85;}
       .taskcard .ritem.is12:before{background:#e3b04c;}
@@ -766,7 +769,7 @@
             <span id="user-display-name" hidden></span><span id="user-badge" hidden></span>
 
             <div id="review-area" class="card taskcard">
-              <div class="taskcard-h">복습</div>
+              <div class="taskcard-h" id="review-head">복습</div>
               <div id="review-list" class="rlist"></div>
             </div>
 
@@ -1380,6 +1383,21 @@
           }).getStatsData(currentStudentId);
         }
 
+        function renderReviewHead() {
+          var h = document.getElementById('review-head');
+          if (!h) return;
+          var c5 = 0, c12 = 0;
+          (reviewItems || []).forEach(function(it) {
+            var m = String(it && it.title ? it.title : '').match(/\[(5일차|12일차)\s*복습\]/);
+            if (!m) return;
+            if (m[1] === '12일차') c12++; else c5++;
+          });
+          var html = '복습';
+          if (c5) html += '<span class="cnt c5">5일차 ' + c5 + '개</span>';
+          if (c12) html += '<span class="cnt c12">12일차 ' + c12 + '개</span>';
+          h.innerHTML = html;
+        }
+
         function checkReviews() { google.script.run.withSuccessHandler(function(list) {
           var area = document.getElementById('review-area'); var div = document.getElementById('review-list');
           div.innerHTML = "";
@@ -1416,6 +1434,7 @@
               div.appendChild(row);
             });
           } else { area.style.display = "none"; }
+          renderReviewHead();
         }).getReviewTargets(currentStudentId); }
 
         function printReview(btn, index) {
@@ -1433,6 +1452,7 @@
           if (itemRow) itemRow.remove();
           var div = document.getElementById('review-list');
           if (div && div.children.length === 0) { document.getElementById('review-area').style.display = 'none'; }
+          renderReviewHead();
         }
 
         /* 화면 알림 — 버튼이 멈춘 것처럼 보이지 않게 결과를 짧게 알려 줍니다. */
