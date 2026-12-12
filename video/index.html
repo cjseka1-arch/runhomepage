@@ -487,7 +487,11 @@
       .dash-mid.single{grid-template-columns:1fr;}
       .cont{padding:20px 22px 18px;display:flex;flex-direction:column;gap:13px;}
       .cont-h{font-size:15px;font-weight:700;color:#dfe6f4;}
-      .cont-media{height:196px;border:1px solid #1c2435;background:#0d1524;border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+      .cont-media{position:relative;height:196px;border:1px solid #1c2435;background:#0d1524;border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;}
+      .cont-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+      .cont-media.has-thumb{background:#0d1524;}
+      .cont-media.has-thumb .cont-play{position:relative;margin:0;background:rgba(9,14,25,.55);border-color:rgba(255,255,255,.55);}
+      .cont-media.has-thumb .cont-play:before{border-left-color:#fff;}
       .cont-media:hover{border-color:#2b3a55;}
       .cont-play{width:58px;height:58px;border-radius:50%;border:1px solid #4a5670;display:flex;align-items:center;justify-content:center;}
       .cont-play:before{content:"";display:block;margin-left:4px;border-left:16px solid #e8edf7;border-top:10px solid transparent;border-bottom:10px solid transparent;}
@@ -719,7 +723,8 @@
             <div class="dash-mid" id="dash-mid">
               <div class="card cont" id="continue-card">
                 <div class="cont-h">이어서 듣기</div>
-                <div class="cont-media" onclick="playContinue()" role="button" tabindex="0" aria-label="이어서 보기">
+                <div class="cont-media" id="continue-media" onclick="playContinue()" role="button" tabindex="0" aria-label="이어서 보기">
+                  <img id="continue-thumb" alt="" style="display:none" onerror="this.style.display='none';var m=this.parentNode;if(m)m.classList.remove('has-thumb')">
                   <span class="cont-play"></span>
                 </div>
                 <div class="cont-title" id="continue-title"></div>
@@ -1480,6 +1485,22 @@
           var list = globalData[pick.cat] || [];
           var done = list.filter(function(x){ return x.watched; }).length;
           var pct = list.length ? Math.round((done / list.length) * 100) : 0;
+          var media = document.getElementById('continue-media');
+          var th = document.getElementById('continue-thumb');
+          if (th && media) {
+            var vid = v.videoId ? String(v.videoId) : '';
+            if (vid) {
+              media.classList.add('has-thumb');
+              th.style.display = '';
+              th.onerror = function(){ if (th.dataset.fb) { th.style.display='none'; return; } th.dataset.fb='1'; th.src='https://img.youtube.com/vi/'+encodeURIComponent(vid)+'/mqdefault.jpg'; };
+              delete th.dataset.fb;
+              th.src = 'https://img.youtube.com/vi/' + encodeURIComponent(vid) + '/hq720.jpg';
+            } else {
+              th.style.display = 'none';
+              th.removeAttribute('src');
+              media.classList.remove('has-thumb');
+            }
+          }
           var t = document.getElementById('continue-title'); if (t) t.textContent = v.title;
           var c = document.getElementById('continue-cat'); if (c) c.textContent = pick.cat;
           var b = document.getElementById('continue-bar'); if (b) b.style.width = pct + '%';
