@@ -1498,7 +1498,7 @@
             }
           }
           var t = document.getElementById('continue-title'); if (t) t.textContent = v.title;
-          var c = document.getElementById('continue-cat'); if (c) c.textContent = pick.cat;
+          var c = document.getElementById('continue-cat'); if (c) c.textContent = (currentUser ? currentUser + ' 학생 · ' : '') + pick.cat;
           var b = document.getElementById('continue-bar'); if (b) b.style.width = pct + '%';
           var info = document.getElementById('continue-info'); if (info) info.textContent = done + ' / ' + list.length + '강 완료 · ' + pct + '%';
         }
