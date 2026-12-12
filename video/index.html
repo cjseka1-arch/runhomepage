@@ -1057,7 +1057,24 @@
           hideSplash();
         }
 
+        /* 로그인한 사람이 바뀔 때 이전 사람의 화면 내용이 잠깐 비치지 않게 비웁니다. */
+        function resetDashContent() {
+          reviewItems = [];
+          var rl = document.getElementById('review-list'); if (rl) rl.innerHTML = '';
+          var ra = document.getElementById('review-area'); if (ra) ra.style.display = 'none';
+          if (typeof renderReviewHead === 'function') renderReviewHead();
+          var da = document.getElementById('dashboard-area'); if (da) da.innerHTML = '';
+          var za = document.getElementById('zero-area'); if (za) za.innerHTML = '';
+          var cc = document.getElementById('continue-card'); if (cc) cc.style.display = 'none';
+          var wc = document.getElementById('welcome-card'); if (wc) wc.style.display = 'none';
+          var tn = document.getElementById('user-name-top'); if (tn) tn.innerText = '';
+          var dn = document.getElementById('user-display-name'); if (dn) dn.innerText = '';
+          var rc = document.getElementById('ring-count'); if (rc) rc.innerText = '0';
+          var st = document.getElementById('main-stats-text'); if (st) st.innerText = '';
+        }
+
         function doLogout() {
+          resetDashContent();
           currentUser = ""; currentStudentId = "";
           clearLogin();
           document.getElementById('inputName').value = "";
@@ -1325,6 +1342,7 @@
           var btn = document.getElementById('loginBtn');
           if (!name || !id) { alert("빈칸을 채워주세요."); return; }
           btn.innerText = "확인 중...";
+          resetDashContent();
           google.script.run.withFailureHandler(function(err) { alert("🔥 에러!\n" + err.message); btn.innerText = "내 강의실 입장하기"; })
           .withSuccessHandler(function(res) {
             if (res.success) {
