@@ -976,6 +976,10 @@
         setTimeout(showScreen, 2000);
 
         /* ---------- 로그인 유지 ---------- */
+        /* 이전 학생의 늦게 도착한 응답이 새 화면을 덮지 않게 세션 번호로 막습니다. */
+        var sessionSeq = 0;
+        function bumpSession() { sessionSeq++; return sessionSeq; }
+
         function saveLogin(name, id) {
           var payload = JSON.stringify({ name: name, id: String(id) });
           try { localStorage.setItem(LOGIN_KEY, payload); } catch (e) {}
@@ -1033,6 +1037,7 @@
         }
 
         function enterDashboard(name, id, withIntro) {
+          bumpSession();
           currentUser = name; currentStudentId = id;
           document.getElementById('user-display-name').innerText = currentUser;
           var topName = document.getElementById('user-name-top');
@@ -1059,6 +1064,7 @@
 
         /* 로그인한 사람이 바뀔 때 이전 사람의 화면 내용이 잠깐 비치지 않게 비웁니다. */
         function resetDashContent() {
+          bumpSession();
           reviewItems = [];
           var rl = document.getElementById('review-list'); if (rl) rl.innerHTML = '';
           var ra = document.getElementById('review-area'); if (ra) ra.style.display = 'none';
@@ -1352,10 +1358,18 @@
             } else { alert("로그인 실패!\n이름과 등원번호를 확인하세요."); btn.innerText = "내 강의실 입장하기"; }
           }).tryLogin(name, id);
         }
-        function loadData() { google.script.run.withSuccessHandler(function(data) { globalData = data || {}; renderDashboard(); }).getGroupedVideoList(currentUser); }
+        function loadData() {
+          var seq = sessionSeq;
+          google.script.run.withSuccessHandler(function(data) {
+            if (seq !== sessionSeq) return;
+            globalData = data || {}; renderDashboard();
+          }).getGroupedVideoList(currentUser);
+        }
 
         function loadStats() {
+          var seq = sessionSeq;
           google.script.run.withSuccessHandler(function(res) {
+            if (seq !== sessionSeq) return;
             var count = res.myCount || 0;
             var badge = (count >= 80) ? "마스터" : (count >= 50 ? "골드" : "새싹");
             document.getElementById('user-badge').innerText = badge;
@@ -1416,7 +1430,10 @@
           h.innerHTML = html;
         }
 
-        function checkReviews() { google.script.run.withSuccessHandler(function(list) {
+        function checkReviews() {
+          var seq = sessionSeq;
+          google.script.run.withSuccessHandler(function(list) {
+          if (seq !== sessionSeq) return;
           var area = document.getElementById('review-area'); var div = document.getElementById('review-list');
           div.innerHTML = "";
           reviewItems = list || [];
