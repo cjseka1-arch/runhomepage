@@ -93,6 +93,7 @@
       .topbar{position:-webkit-sticky;position:sticky;top:0;z-index:60;background:rgba(6,7,10,.92);border-bottom:1px solid #191E29;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);}
       .tb-inner{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
       .tb-l{display:flex;align-items:center;gap:12px;min-width:0;}
+      .tb-mark{height:40px;width:auto;display:block;flex:none;filter:brightness(1.55);}
       .tb-logo{font-weight:900;font-size:19px;letter-spacing:-1px;white-space:nowrap;}
       .tb-logo em{font-style:normal;color:var(--red);}
       .tb-div{width:1px;height:15px;background:var(--line2);}
@@ -359,6 +360,7 @@
       @media (max-width:380px){
         .tool{font-size:9.5px;}
         .tb-logo{font-size:17px;}
+        .tb-mark{height:33px;}
       }
       /* ==========================================================
          [유동 확대] 화면 폭이 커질수록 글씨·버튼·아이콘이 함께 커짐 — v175
@@ -375,6 +377,7 @@
         }
 
         .tb-logo{font-size:calc(19px + var(--grow) * 1.462)}
+        .tb-mark{height:calc(40px + var(--grow) * 2.0)}
         .tb-sub{font-size:calc(12.5px + var(--grow) * 0.962)}
         .avatar{width:calc(26px + var(--grow) * 2.0);height:calc(26px + var(--grow) * 2.0);font-size:calc(13px + var(--grow) * 1.0)}
         .who b{font-size:calc(13px + var(--grow) * 1.0)}
@@ -753,7 +756,8 @@
           <div class="topbar">
             <div class="tb-inner">
             <div class="tb-l">
-              <div class="tb-logo">런수학<em>.</em></div>
+              <img class="tb-mark" src="https://runmath-suwan.vercel.app/logo_mark.png" alt="런수학학원">
+              <span class="tb-logo">런수학<em>.</em></span>
               <div class="tb-div"></div>
               <div class="tb-sub">동영상 강의실</div>
             </div>
