@@ -5,7 +5,10 @@
     <title>런수학학원 | 동영상 강의실</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="robots" content="noindex, nofollow">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
     <script>
       function showScreen() {
@@ -28,7 +31,7 @@
       *{box-sizing:border-box;}
       html,body{margin:0;padding:0;}
       body{
-        font-family:'Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;
+        font-family:'Pretendard Variable','Pretendard','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;
         background:
           radial-gradient(900px 420px at 12% -8%, rgba(229,9,20,.18), transparent 70%),
           radial-gradient(700px 420px at 92% 4%, rgba(91,141,239,.10), transparent 70%),
@@ -41,55 +44,37 @@
       .section{display:none;} .section.active{display:block;}
 
       /* ---------- 로그인 (2026-12-13 최종 시안: 딥네이비·골드) ---------- */
-      #login-section{position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px 44px;overflow:hidden;opacity:0;transition:opacity .4s ease-out;
-        background:
-          radial-gradient(ellipse 68% 58% at 86% 56%, rgba(235,175,72,.26) 0%, rgba(168,118,42,.10) 40%, rgba(7,11,20,0) 72%),
-          radial-gradient(ellipse 52% 48% at 14% 26%, rgba(26,42,74,.22) 0%, rgba(7,11,20,0) 70%),
-          linear-gradient(135deg,#06090f 0%,#0e1220 46%,#07090f 100%);}
+      #login-section{
+        font-size: min(calc(100vw * 16 / 1029), calc(100vh * 16 / 829));
+        position:relative;width:100%;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+        padding:1.5em 1.25em;overflow:hidden;opacity:0;transition:opacity .4s ease-out;
+        background-color:#07090f;background-image:url("login_bg.jpg");background-size:cover;background-position:center center;background-repeat:no-repeat;}
       #login-section.loaded{opacity:1 !important;}
-      #bg-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;}
-      /* QR 안내 등 다른 화면에서 함께 쓰는 마크 */
       .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#FF3B52,#C7060F);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;letter-spacing:-.5px;box-shadow:0 8px 22px rgba(229,9,20,.45);}
-      .login-wrap{position:relative;z-index:10;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;padding:0;}
-      .brand-block{display:flex;flex-direction:column;align-items:center;margin-bottom:34px;}
+      .login-wrap{position:relative;z-index:10;width:27em;max-width:100%;display:flex;flex-direction:column;align-items:center;padding:0;}
+      .brand-block{display:flex;flex-direction:column;align-items:center;margin-bottom:1.875em;}
       .brand-logo-row{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;}
-      .brand-rm{width:128px;height:auto;display:block;filter:drop-shadow(0 4px 14px rgba(210,32,42,.28));}
-      .brand-en{position:absolute;right:10px;bottom:-2px;font-size:16px;font-weight:900;letter-spacing:-.2px;color:#f8fafc;text-shadow:0 2px 8px rgba(0,0,0,.65);}
-      .brand-ko{margin-top:6px;font-size:28px;font-weight:900;letter-spacing:-.9px;color:#ffffff;text-shadow:0 2px 14px rgba(0,0,0,.55);}
-      .hero-title{font-size:34px;font-weight:900;letter-spacing:-1px;color:#ffffff;text-align:center;margin:0 0 14px;text-shadow:0 2px 18px rgba(0,0,0,.55);}
-      .hero-sub{font-size:14.5px;line-height:1.55;color:#cbd5e1;text-align:center;margin:0 0 34px;font-weight:400;}
-      .hero-sub .gold{color:#f2bc52;font-weight:700;}
-      .login-card{position:relative;z-index:10;width:100%;background:linear-gradient(180deg, rgba(18,23,35,.80) 0%, rgba(13,17,27,.86) 100%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:26px 24px 24px;box-shadow:0 28px 70px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06);}
-      .login-field{display:block;font-size:12.5px;font-weight:600;color:#cbd5e1;margin:0 0 8px;}
-      .login-input-dark{width:100%;height:46px;padding:0 15px;margin-bottom:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:#ffffff;font-size:14.5px;font-family:inherit;outline:none;transition:border-color .15s, background .15s;-webkit-appearance:none;}
+      .brand-rm{width:7.125em;height:auto;display:block;filter:drop-shadow(0 .25em .875em rgba(210,32,42,.28));}
+      .brand-en{position:absolute;right:-.125em;bottom:.0625em;font-size:1.1875em;line-height:1;font-weight:800;letter-spacing:-.2px;color:#f8fafc;text-shadow:0 .125em .5em rgba(0,0,0,.65);}
+      .brand-ko{margin-top:.125em;font-size:2.1875em;line-height:1.18;font-weight:800;letter-spacing:-.029em;color:#ffffff;text-shadow:0 .0625em .875em rgba(0,0,0,.55);}
+      .hero-title{font-size:2.625em;line-height:1.2;font-weight:800;letter-spacing:-.038em;color:#ffffff;text-align:center;margin:0 0 1.125em;text-shadow:0 .0625em 1.125em rgba(0,0,0,.55);}
+      .hero-sub{font-size:1em;line-height:1.6;color:#cbd5e1;text-align:center;margin:0 0 1.875em;font-weight:400;}
+      .hero-sub .gold{display:inline-block;font-size:1.125em;font-weight:700;color:#f2bc52;}
+      .login-card{position:relative;z-index:10;width:100%;background:linear-gradient(180deg, rgba(18,23,35,.80) 0%, rgba(13,17,27,.86) 100%);backdrop-filter:blur(.875em);-webkit-backdrop-filter:blur(.875em);border:1px solid rgba(255,255,255,.13);border-radius:1em;padding:1.8125em 1.625em 1.5625em;box-shadow:0 1.75em 4.375em rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06);}
+      .login-field{display:block;font-size:.8125em;line-height:1.2;font-weight:500;color:#cbd5e1;margin:0 0 .4375em;}
+      .login-input-dark{width:100%;height:3.1875em;padding:0 1em;margin-bottom:1.125em;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:.5625em;color:#ffffff;font-size:.96875em;font-family:inherit;outline:none;transition:border-color .15s, background .15s;-webkit-appearance:none;}
       .login-input-dark::placeholder{color:#7c8598;}
       .login-input-dark:focus{background:rgba(255,255,255,.08);border-color:rgba(242,188,82,.72);}
-      .login-btn-gold{width:100%;height:48px;margin-top:6px;border:none;border-radius:8px;background:linear-gradient(180deg,#f8cc5d 0%,#e1a12e 100%);color:#16120b;font-size:15.5px;font-weight:900;letter-spacing:-.2px;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(229,165,52,.25), inset 0 1px 0 rgba(255,245,210,.45);transition:filter .15s, transform .12s;}
+      .login-btn-gold{width:100%;height:3.375em;margin-top:0;border:none;border-radius:.625em;background:linear-gradient(180deg,#f8cc5d 0%,#e1a12e 100%);color:#16120b;font-size:1.03125em;font-weight:800;letter-spacing:-.2px;font-family:inherit;cursor:pointer;box-shadow:0 .625em 1.625em rgba(229,165,52,.25), inset 0 1px 0 rgba(255,245,210,.45);transition:filter .15s, transform .12s;}
       .login-btn-gold:hover{filter:brightness(1.05);}
       .login-btn-gold:active{transform:translateY(1px);}
-      /* 낯은 화면(가로 태블릿 1024×640 등) — 내용을 줄여 잘리지 않게 한다 */
-      @media (max-height:800px) and (min-width:761px){
-        #login-section{padding:20px 20px 24px;}
-        .brand-rm{width:96px;}
-        .brand-block{margin-bottom:22px;}
-        .brand-ko{font-size:24px;margin-top:4px;}
-        .hero-title{font-size:29px;margin-bottom:10px;}
-        .hero-sub{font-size:13.5px;margin-bottom:22px;}
-        .login-card{padding:20px 22px 20px;}
-        .login-input-dark{height:44px;margin-bottom:14px;}
-        .login-btn-gold{height:46px;margin-top:2px;}
+      @media (max-width:760px){
+        #login-section{font-size: min(calc(100vw * 16 / 470), calc(100vh * 16 / 780));}
       }
-      @media (max-height:560px){
-        #login-section{justify-content:flex-start;overflow-y:auto;padding-top:18px;padding-bottom:18px;}
-        .brand-rm{width:80px;}
-        .brand-block{margin-bottom:16px;}
-        .brand-ko{font-size:21px;margin-top:2px;}
-        .hero-title{font-size:25px;margin-bottom:8px;}
-        .hero-sub{font-size:12.5px;margin-bottom:16px;}
-        .login-card{padding:18px 18px 18px;}
-        .login-input-dark{height:42px;margin-bottom:12px;}
-        .login-btn-gold{height:44px;margin-top:0;}
+      @media (max-height:560px) and (min-width:761px){
+        #login-section{font-size: calc(100vh * 16 / 640);}
       }
+
 
       /* 부팅 스플래시 (저장된 로그인 확인 중) */
       #boot-splash{position:fixed;inset:0;z-index:9000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(700px 400px at 50% 30%, rgba(229,9,20,.16), transparent 70%), #06070A;}
@@ -455,6 +440,146 @@
       }
 
     </style>
+
+      /* ==========================================================
+         대시보드 v3 — 딥네이비·플랫 (시안 dash_v3_hierarchy 기준)
+         기존 규칙 뒤에 덮어쓰는 방식. 기능(JS)에는 손대지 않는다.
+         ========================================================== */
+      :root{ --v3-bg:#0a1020; --v3-card:#121a2b; --v3-line:#232a3a; --v3-line2:#1b2333;
+             --v3-text:#e8edf7; --v3-muted:#8b96ab; --v3-dim:#66718a; --v3-blue:#2f6bff; }
+      body{background:#0a1020;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;}
+      #dashboard-section{background-color:var(--v3-bg);
+        background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+        background-size:64px 64px;min-height:100vh;padding-bottom:56px;}
+      #dashboard-section .container{max-width:1240px;padding:0 28px 0;}
+      .topbar{background:rgba(10,16,32,.95);border-bottom:1px solid var(--v3-line);}
+      .tb-inner{max-width:1240px;padding:16px 28px;}
+      .tb-logo{font-size:19px;letter-spacing:-.8px;}
+      .tb-logo em{color:var(--v3-blue);}
+      .tb-div{background:#26314a;}
+      .tb-sub{color:var(--v3-muted);font-size:13px;}
+      .tb-who{display:flex;align-items:baseline;gap:8px;font-size:13.5px;color:#dbe3f2;white-space:nowrap;min-width:0;}
+      .tb-who b{font-weight:700;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;}
+      .tb-who span{color:var(--v3-muted);font-size:12px;}
+      .logout{background:transparent;border:1px solid var(--v3-line);color:#a9b4c9;border-radius:6px;padding:8px 13px;font-size:12.5px;font-weight:600;box-shadow:none;}
+      .logout:hover{background:#161f33;color:#e8edf7;}
+
+      .dash{gap:18px;padding-top:26px;}
+      .dash .card{background:var(--v3-card);background-image:none;border:1px solid var(--v3-line);border-radius:6px;box-shadow:none;}
+
+      /* 상단 복습 과제 행 */
+      .taskcard{display:none;padding:0;overflow:hidden;}
+      .taskcard .rlist{display:block;}
+      .taskcard .ritem{display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;border:0;border-bottom:1px solid var(--v3-line2);border-radius:0;padding:18px 22px;}
+      .taskcard .ritem:last-child{border-bottom:0;}
+      .taskcard .rl{display:flex;align-items:center;gap:14px;min-width:0;}
+      .taskcard .day{font-size:12px;font-weight:700;color:#ff7080;background:rgba(255,80,95,.07);border:1px solid rgba(255,80,95,.32);border-radius:4px;padding:4px 9px;letter-spacing:0;flex:none;}
+      .taskcard .day.d12{color:#e3b04c;background:rgba(227,176,76,.07);border-color:rgba(227,176,76,.32);}
+      .taskcard .rtitle{font-size:19px;font-weight:700;color:#f2f5fb;letter-spacing:-.4px;}
+      .taskcard .racts{display:flex;gap:8px;flex:none;}
+      .b-ghost{background:transparent;border:1px solid #2c3648;color:#c3ccdd;border-radius:5px;font-size:13px;font-weight:600;padding:9px 16px;box-shadow:none;}
+      .b-ghost:hover{background:#182135;}
+      .b-solid{background:var(--v3-blue);border:1px solid var(--v3-blue);color:#fff;border-radius:5px;font-size:13px;font-weight:700;padding:9px 16px;box-shadow:none;background-image:none;}
+      .b-solid:hover{filter:brightness(1.06);}
+
+      /* 이어서 듣기 + 강의 수강 */
+      .dash-mid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start;}
+      .dash-mid.single{grid-template-columns:1fr;}
+      .cont{padding:20px 22px 18px;display:flex;flex-direction:column;gap:13px;}
+      .cont-h{font-size:15px;font-weight:700;color:#dfe6f4;}
+      .cont-media{height:196px;border:1px solid #1c2435;background:#0d1524;border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+      .cont-media:hover{border-color:#2b3a55;}
+      .cont-play{width:58px;height:58px;border-radius:50%;border:1px solid #4a5670;display:flex;align-items:center;justify-content:center;}
+      .cont-play:before{content:"";display:block;margin-left:4px;border-left:16px solid #e8edf7;border-top:10px solid transparent;border-bottom:10px solid transparent;}
+      .cont-title{font-size:21px;font-weight:800;color:#f4f7fc;letter-spacing:-.5px;line-height:1.35;}
+      .cont-cat{font-size:12.5px;color:var(--v3-muted);margin-top:-6px;}
+      .cont-bar{height:4px;background:#1b2436;border-radius:2px;overflow:hidden;}
+      .cont-bar u{display:block;height:100%;background:var(--v3-blue);}
+      .cont-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+      .cont-info{font-size:12px;color:var(--v3-dim);}
+      .btn-blue{background:transparent;border:1px solid #2f5bd0;color:#7ea6ff;border-radius:5px;padding:9px 18px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;}
+      .btn-blue:hover{background:rgba(47,107,255,.1);}
+
+      .stats{padding:20px 22px;display:flex;flex-direction:column;gap:14px;}
+      .stats-h{font-size:15px;font-weight:700;color:#dfe6f4;}
+      .stats .ring{width:168px;height:168px;background:conic-gradient(var(--v3-blue) 0 0%, #1b2436 0 100%);align-self:center;margin:4px 0 2px;box-shadow:none;}
+      .stats .ring .in{width:136px;height:136px;background:var(--v3-card);gap:2px;}
+      .stats .ring .in b{font-size:40px;font-weight:800;color:#f4f7fc;letter-spacing:-1.5px;}
+      .stats .ring .in span{font-size:11px;color:var(--v3-dim);letter-spacing:0;}
+      .legend{display:flex;flex-direction:column;gap:9px;}
+      .lg{display:flex;align-items:center;gap:9px;font-size:12.5px;color:#b8c2d4;}
+      .lg .dot{width:9px;height:9px;border-radius:50%;background:var(--v3-blue);display:block;flex:none;}
+      .lg .dot.hollow{background:transparent;border:1.5px solid var(--v3-blue);}
+      .stats-sub{font-size:11.5px;color:var(--v3-dim);line-height:1.5;}
+
+      /* 과목별 강의 */
+      .dash-sub .sec-h{margin-bottom:12px;align-items:baseline;}
+      .dash-sub .sec-t{font-size:16px;font-weight:800;color:#eef2f9;letter-spacing:-.3px;}
+      .dash-sub .sec-note{font-size:11.5px;color:var(--v3-dim);}
+      .course-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px;align-items:start;}
+      .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+      .cat{background:var(--v3-card);border:1px solid var(--v3-line);border-radius:6px;padding:18px 18px 16px;gap:14px;box-shadow:none;}
+      .cat:after{display:none;}
+      .cat:hover{border-color:#2f3b53;background:#141d30;transform:none;}
+      .cat .tn{font-size:14.5px;font-weight:700;color:#eef2f9;}
+      .cat .tn i{color:#5a6a86;}
+      .cat .pc{font-size:26px;font-weight:800;color:#f4f7fc;letter-spacing:-1.2px;}
+      .cat .pc small{font-size:12px;color:var(--v3-muted);}
+      .cat .cnt{font-size:11.5px;color:var(--v3-dim);}
+      .pbar{height:4px;border-radius:2px;background:#1b2436;}
+      .pbar u{background:var(--v3-blue);border-radius:2px;}
+      .pbar.done u{background:#3fbf8f;}
+      .zerolist{display:flex;flex-direction:column;border:1px solid var(--v3-line);border-radius:6px;overflow:hidden;background:var(--v3-card);}
+      .zrow{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--v3-line2);cursor:pointer;font-family:inherit;}
+      .zrow:last-child{border-bottom:0;}
+      .zrow:hover{background:#161f33;}
+      .zrow .zn{flex:1;min-width:0;color:#dfe6f4;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .zrow .zp{color:#8b96ab;font-size:12.5px;white-space:nowrap;}
+      .zrow .zc{color:#5a6a86;font-size:11.5px;white-space:nowrap;}
+      .zrow .za{color:#4d5a72;font-style:normal;font-size:14px;}
+
+      /* 학습 랭킹 (기능 유지 — 하단 슬림 카드) */
+      .rank{padding:18px 22px;}
+      .rankgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}
+      .rk{background:#0f1728;border:1px solid var(--v3-line);border-radius:5px;padding:12px 14px;box-shadow:none;}
+      .rk .pos{font-size:10.5px;color:#5a6a86;letter-spacing:.4px;}
+      .rk .nm{font-size:13.5px;color:#e8edf7;font-weight:700;}
+      .rk .ct{font-size:17px;color:#f4f7fc;font-weight:800;}
+      .rk .bar{background:#1b2436;height:3px;}
+      .rk .bar u{background:var(--v3-blue);}
+      .rk.me{border-color:rgba(47,107,255,.5);background:rgba(47,107,255,.08);box-shadow:none;}
+      .rk.me .bar u{background:var(--v3-blue);}
+      .rk .metag{color:#8fb0ff;border-color:rgba(47,107,255,.4);background:rgba(47,107,255,.12);}
+      .rk.first:before{display:none;}
+      .rank-empty{font-size:12.5px;color:var(--v3-dim);}
+
+      /* 반응형 */
+      @media (max-width:980px){
+        .dash-mid{grid-template-columns:1fr;}
+        .course-wrap{grid-template-columns:1fr;}
+      }
+      @media (max-width:760px){
+        #dashboard-section{padding-bottom:40px;}
+        #dashboard-section .container{padding:0 16px;}
+        .tb-inner{padding:12px 16px;}
+        .dash{gap:14px;padding-top:18px;}
+        .taskcard .ritem{padding:14px;gap:10px;}
+        .taskcard .rtitle{font-size:15px;}
+        .taskcard .day{font-size:11px;padding:3px 7px;}
+        .taskcard .rl{gap:9px;}
+        .b-ghost,.b-solid{padding:8px 11px;font-size:12px;}
+        .cont{padding:16px;}
+        .cont-media{height:150px;}
+        .cont-title{font-size:17px;}
+        .cont-foot{gap:8px;}
+        .cont-info{font-size:11px;}
+        .btn-blue{padding:8px 13px;font-size:12px;}
+        .cats{grid-template-columns:1fr;}
+        .stats .ring{width:140px;height:140px;}
+        .stats .ring .in{width:112px;height:112px;}
+        .stats .ring .in b{font-size:32px;}
+        .dash-sub .sec-note{display:none;}
+      }
   </head>
   <body>
 
@@ -524,7 +649,6 @@
       <audio id="netflix-sound" src="https://cdn.jsdelivr.net/gh/skylersu101/netflix-intro@master/netflix-intro.mp3" preload="auto"></audio>
 
       <div id="login-section" class="section active">
-        <canvas id="bg-canvas"></canvas>
         <div class="login-wrap">
           <div class="brand-block">
             <div class="brand-logo-row">
@@ -537,7 +661,7 @@
           <h1 class="hero-title">런수학 동영상 강의실</h1>
           <p class="hero-sub">
             듣고 끝나는 수업이 아닙니다.<br>
-            <span class="gold">확인하고, 끝까지 추적하는 수업</span>입니다.
+            <span class="gold">확인하고, 끝까지 추적하는 수업입니다.</span>
           </p>
 
           <div class="login-card">
@@ -551,100 +675,12 @@
       </div>
 
       <script>
-      /* 로그인 배경(좌표 그리드 · 골드 곡선 · 동심원 · 입자) — 외부 이미지 없이 Canvas로 그린다 */
+      /* 배경은 이미지(login_bg.jpg) — 로딩을 기다리지 않고 바로 화면을 띄운다 */
       (function () {
-        var c = document.getElementById('bg-canvas');
-        if (!c || !c.getContext) { showScreen(); return; }
-        var ctx = c.getContext('2d');
-        function draw() {
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
-          var w = c.clientWidth || window.innerWidth;
-          var h = c.clientHeight || window.innerHeight;
-          c.width = Math.round(w * dpr);
-          c.height = Math.round(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, w, h);
-
-          /* 1. 은은한 사각 좌표 그리드 */
-          var step = 64;
-          ctx.lineWidth = 1;
-          ctx.strokeStyle = 'rgba(180,200,235,0.055)';
-          for (var x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, h); ctx.stroke(); }
-          for (var y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); ctx.stroke(); }
-
-          /* 2. 오른쪽 중앙 발광 골드 동심원 */
-          var cx = w * 0.865, cy = h * 0.545;
-          var maxR = Math.max(w, h) * 0.325;
-          var glow = ctx.createRadialGradient(cx, cy, 2, cx, cy, maxR * 1.3);
-          glow.addColorStop(0, 'rgba(255,246,222,0.85)');
-          glow.addColorStop(0.06, 'rgba(255,232,180,0.58)');
-          glow.addColorStop(0.18, 'rgba(250,212,140,0.32)');
-          glow.addColorStop(0.42, 'rgba(232,178,92,0.16)');
-          glow.addColorStop(0.70, 'rgba(190,134,52,0.07)');
-          glow.addColorStop(1, 'rgba(10,15,28,0)');
-          ctx.fillStyle = glow;
-          ctx.beginPath(); ctx.arc(cx, cy, maxR * 1.3, 0, Math.PI * 2); ctx.fill();
-
-          for (var i = 1; i <= 18; i++) {
-            var r = (maxR / 18) * i;
-            var bright = (i <= 5) ? 0.80 : (i <= 10 ? 0.60 : 0.44);
-            if (i % 5 === 0) bright += 0.14;
-            var alpha = bright - (i / 18) * 0.16;
-            ctx.strokeStyle = 'rgba(250,216,152,' + alpha.toFixed(3) + ')';
-            ctx.lineWidth = (i % 4 === 1) ? 1.6 : 0.9;
-            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-          }
-
-          /* 3. 왼쪽에서 내려오는 발광 골드 곡선 */
-          ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(w * 0.235, -10);
-          ctx.bezierCurveTo(w * 0.335, h * 0.27, w * 0.15, h * 0.53, -10, h * 0.70);
-          ctx.strokeStyle = 'rgba(255,222,158,0.72)';
-          ctx.lineWidth = 2.4;
-          ctx.shadowColor = 'rgba(246,190,90,0.95)';
-          ctx.shadowBlur = 22;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(-10, h * 0.62);
-          ctx.bezierCurveTo(w * 0.22, h * 0.68, w * 0.55, h * 0.88, w * 0.92, h * 0.74);
-          ctx.strokeStyle = 'rgba(242,188,95,0.22)';
-          ctx.lineWidth = 1.2;
-          ctx.shadowBlur = 10;
-          ctx.stroke();
-          ctx.restore();
-
-          /* 4. 미세한 골드 입자 */
-          var seed = 42;
-          function rand() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
-          for (var k = 0; k < 105; k++) {
-            var px = rand() * w, py = rand() * h, pr = 0.6 + rand() * 2.1, pa = 0.10 + rand() * 0.42;
-            ctx.fillStyle = 'rgba(255,218,145,' + pa.toFixed(3) + ')';
-            ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
-          }
-          /* 4-1. 흐릿한 황금 보케 */
-          for (var b = 0; b < 16; b++) {
-            var bx = rand() * w, by = rand() * h, br = 3.4 + rand() * 4.2, ba = 0.12 + rand() * 0.24;
-            var bg = ctx.createRadialGradient(bx, by, 0, bx, by, br);
-            bg.addColorStop(0, 'rgba(255,230,175,' + ba.toFixed(3) + ')');
-            bg.addColorStop(0.55, 'rgba(252,205,130,' + (ba * 0.45).toFixed(3) + ')');
-            bg.addColorStop(1, 'rgba(240,180,90,0)');
-            ctx.fillStyle = bg;
-            ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
-          }
-
-          /* 5. 가장자리 비네트 */
-          var vg = ctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.30, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
-          vg.addColorStop(0, 'rgba(4,7,13,0)');
-          vg.addColorStop(1, 'rgba(4,7,13,0.55)');
-          ctx.fillStyle = vg;
-          ctx.fillRect(0, 0, w, h);
-        }
-        draw();
+        var bg = new Image();
+        bg.onload = bg.onerror = function () { showScreen(); };
+        bg.src = "login_bg.jpg";
         showScreen();
-        var rt;
-        window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
       })();
       </script>
 
