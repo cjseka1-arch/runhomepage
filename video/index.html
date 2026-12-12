@@ -876,10 +876,12 @@
           } else if (event.data == YT.PlayerState.BUFFERING) {
             setCoverState(false);
           } else if (event.data == YT.PlayerState.PAUSED) {
-            setCoverState(true, '▶ 이어서 보기');
+            /* 일시정지: 검은 막·블러를 띄우지 않고 영상 화면을 그대로 둔다(일시정지 화면에 필기하기 위해).
+               막은 재생 전(CUED)·끝(ENDED)에서만 띄운다. */
+            setCoverState(false);
             if (playBtn) playBtn.innerText = '▶ 재생';
             stopProgressCheck();
-            clearCtrlTimer();
+            clearCtrlTimer();   /* 하단 컨트롤 바는 보이게 유지 — ▶ 재생을 바로 누를 수 있게 */
           } else if (event.data == YT.PlayerState.ENDED) {
             setCoverState(true, '↻ 다시 보기');
             if (playBtn) playBtn.innerText = '↻ 다시보기';
