@@ -1492,9 +1492,15 @@
             if (vid) {
               media.classList.add('has-thumb');
               th.style.display = '';
-              th.onerror = function(){ if (th.dataset.fb) { th.style.display='none'; return; } th.dataset.fb='1'; th.src='https://img.youtube.com/vi/'+encodeURIComponent(vid)+'/mqdefault.jpg'; };
-              delete th.dataset.fb;
-              th.src = 'https://img.youtube.com/vi/' + encodeURIComponent(vid) + '/hq720.jpg';
+              var chain = ['maxresdefault','hq720','hqdefault','mqdefault'];
+              th.onerror = function(){
+                var step = parseInt(th.dataset.step || '0', 10) + 1;
+                if (step >= chain.length) { th.style.display = 'none'; return; }
+                th.dataset.step = String(step);
+                th.src = 'https://img.youtube.com/vi/' + encodeURIComponent(vid) + '/' + chain[step] + '.jpg';
+              };
+              th.dataset.step = '0';
+              th.src = 'https://img.youtube.com/vi/' + encodeURIComponent(vid) + '/maxresdefault.jpg';
             } else {
               th.style.display = 'none';
               th.removeAttribute('src');
