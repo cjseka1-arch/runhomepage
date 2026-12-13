@@ -1451,11 +1451,12 @@
           var h = document.getElementById('review-head');
           if (!h) return;
           var c5 = 0, c12 = 0;
-          (reviewItems || []).forEach(function(it) {
-            var m = String(it && it.title ? it.title : '').match(/\[(5일차|12일차)\s*복습\]/);
-            if (!m) return;
-            if (m[1] === '12일차') c12++; else c5++;
-          });
+          var rows = document.querySelectorAll('#review-list .ritem');
+          for (var i = 0; i < rows.length; i++) {
+            var d = rows[i].querySelector('.day');
+            var dt = d ? String(d.textContent || '').trim() : '';
+            if (dt === '12일차') c12++; else if (dt === '5일차') c5++;
+          }
           var html = '복습';
           if (c5) html += '<span class="cnt c5">5일차 ' + c5 + '개</span>';
           if (c12) html += '<span class="cnt c12">12일차 ' + c12 + '개</span>';
