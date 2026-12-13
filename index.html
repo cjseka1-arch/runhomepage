@@ -25,12 +25,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="런수학학원 수완지구 수업 현장">
-    <!-- 정사각형 대표사진 (네이버 검색 썸네일용 · 카카오/SNS 공유는 위 1200x630 유지) -->
-    <meta property="og:image" content="https://runmath-suwan.vercel.app/og_square.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="630">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="런수학학원 수완지구 수업 현장 (정사각형)">
+    <!-- 정사각형 대표사진 (네이버 검색 썸네일용). og:image 는 위 1200x630 하나만 쓴다 — 중복 og:image 는 대표 이미지를 덮어쓴다 -->
     <meta name="thumbnail" content="https://runmath-suwan.vercel.app/og_square.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://runmath-suwan.vercel.app/og_image.jpg">
@@ -183,14 +178,43 @@
         "https://runmath-suwan.vercel.app/og_image.jpg"
       ],
       "sameAs": [
-        "https://blog.naver.com/runmath80"
+        "https://blog.naver.com/runmath80",
+        "https://naver.me/GNB5K5aI",
+        "https://www.youtube.com/channel/UCjSrIp4ECpSZ_6j3TLatU6Q",
+        "https://maps.google.com/?cid=8241585636160260279"
+      ],
+      "hasMap": "https://naver.me/GNB5K5aI",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 35.1909409,
+        "longitude": 126.8267177
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "15:00",
+          "closes": "22:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "11:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "11:00",
+          "closes": "18:00"
+        }
       ],
       "description": "광주광역시 광산구 수완지구에 위치한 초등부·중등부·고등부 수학전문학원(등록번호 제6772호). 틀린 문제를 다시 틀리지 않게 만드는 4단계 오답 완전 정복 시스템(등원 직후 1차 숙제·오답 점검 → 1:5 매칭/최대 6명 1:1 밀착 교정 → 백지 재풀이·고등부 학교별 기출 인강 반복 → 데일리·월간 테스트 재검증 및 원장 직접 리포트)을 중심으로 프리미엄 Two-Track 수업과 1~2시간 단위 레고블록 커스텀 시간표를 운영합니다.",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "광주광역시",
-        "addressRegion": "광산구",
-        "streetAddress": "수완지구",
+        "addressRegion": "광주광역시",
+        "addressLocality": "광산구",
+        "streetAddress": "장신로147번길 6-2, 301호",
         "addressCountry": "KR"
       },
       "areaServed": {
