@@ -215,20 +215,35 @@
       #player-container{flex:1;min-height:0;width:100%;position:relative;}
       #yt-player{position:absolute;top:0;left:0;width:100%;height:100%;}
       #yt-shield{position:absolute;inset:0;z-index:5;background:transparent;cursor:pointer;}
-      #yt-pause-cover{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(5,6,10,0.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;padding:20px;text-align:center;}
+      /* 화질 설정 모드: 유튜브 자체 톱니바퀴(설정 → 화질)를 누를 수 있게 방패를 잠시만 열어 둡니다 */
+      #fullscreen-overlay.qa-open #yt-shield{pointer-events:none;cursor:default;}
+      #fullscreen-overlay.qa-open #player-container:after{content:"";position:absolute;inset:0;z-index:7;border:3px solid rgba(255,45,70,.82);pointer-events:none;}
+      #yt-quality-hint{position:absolute;top:calc(10px + env(safe-area-inset-top, 0px));left:50%;transform:translate(-50%,-6px);z-index:8;display:none;align-items:center;gap:10px;max-width:calc(100% - 20px);padding:7px 8px 7px 14px;border-radius:999px;background:rgba(5,6,10,.88);border:1px solid rgba(255,45,70,.6);box-shadow:0 10px 30px rgba(0,0,0,.5);color:#EEF1F6;font-size:12.5px;font-weight:800;letter-spacing:-.2px;line-height:1.35;pointer-events:none;}
+      #fullscreen-overlay.qa-open #yt-quality-hint{display:flex;}
+      #yt-quality-hint b{color:#FF8A96;}
+      #yt-quality-hint .qh-close{pointer-events:auto;flex:none;min-height:34px;padding:6px 13px;border:none;border-radius:999px;background:linear-gradient(180deg,#FF3B52,#D90A18);color:#fff;font-size:12px;font-weight:900;font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+      #yt-pause-cover{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(5,6,10,0.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;padding:20px;text-align:center;}
       .rm-cover-badge{font-size:11px;font-weight:900;letter-spacing:1.4px;color:#FF6B7C;background:rgba(255,45,70,.14);border:1px solid rgba(255,45,70,.38);padding:5px 14px;border-radius:999px;}
       .rm-cover-title{font-size:17px;font-weight:800;color:#EEF1F6;letter-spacing:-.3px;max-width:560px;line-height:1.45;word-break:keep-all;}
       .rm-cover-btn{background:linear-gradient(180deg,#FF3B52,#D90A18);color:#fff;border:none;border-radius:999px;padding:13px 28px;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(229,9,20,.4);transition:transform .12s, filter .15s;}
       .rm-cover-btn:hover{filter:brightness(1.08);transform:scale(1.02);}
       .rm-controls{background:#0B0E14;border-top:1px solid #1B2130;padding:10px max(16px, calc((100vw - 1100px) / 2)) 8px;display:flex;flex-direction:column;gap:8px;}
       .rm-seek-row{display:flex;align-items:center;gap:10px;}
-      #rm-seek{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:999px;background:#232936;outline:none;cursor:pointer;accent-color:var(--red);}
-      #rm-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(255,45,70,.5);}
-      #rm-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff;cursor:pointer;}
-      .rm-time{font-size:11px;font-weight:700;color:#B7BECB;font-variant-numeric:tabular-nums;white-space:nowrap;}
-      .rm-btn-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-      .rm-cbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:#141822;border:1px solid #2A3141;color:#E5E9F0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;transition:filter .15s, background .15s;}
+      /* 시크바: 손가락으로 잡기 쉬운 44px 높이 + 손가락 위치까지 채워지는 트랙 */
+      #rm-seek{flex:1;min-width:0;width:100%;height:44px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;outline:none;cursor:pointer;touch-action:none;--pct:0%;}
+      #rm-seek::-webkit-slider-runnable-track{-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--red) 0 var(--pct),#2A3141 var(--pct) 100%);}
+      #rm-seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:var(--red);border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(255,45,70,.5);transition:transform .1s, box-shadow .1s;}
+      #rm-seek.seeking::-webkit-slider-thumb{transform:scale(1.35);box-shadow:0 0 0 7px rgba(255,45,70,.22),0 0 10px rgba(255,45,70,.6);}
+      #rm-seek::-moz-range-track{height:6px;border-radius:999px;background:#2A3141;}
+      #rm-seek::-moz-range-progress{height:6px;border-radius:999px;background:var(--red);}
+      #rm-seek::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--red);border:2px solid #fff;cursor:pointer;}
+      #rm-seek.seeking::-moz-range-thumb{transform:scale(1.35);}
+      .rm-time{font-size:11.5px;font-weight:700;color:#B7BECB;font-variant-numeric:tabular-nums;white-space:nowrap;}
+      .rm-btn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+      .rm-cbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;background:#141822;border:1px solid #2A3141;color:#E5E9F0;border-radius:10px;padding:9px 13px;font-size:12.5px;font-weight:800;font-family:inherit;cursor:pointer;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:filter .12s, background .12s, transform .08s;}
       .rm-cbtn:hover{filter:brightness(1.14);}
+      .rm-cbtn:active{transform:scale(.95);filter:brightness(1.25);}
+      .rm-cbtn:not(.primary):active{background:#1C2333;}
       .rm-cbtn.primary{background:linear-gradient(180deg,#FF3B52,#D90A18);border:none;color:#fff;}
       .rm-spacer{flex:1;}
       .vtop{display:none !important;}
@@ -241,8 +256,9 @@
       .vbar u{display:block;height:100%;width:0%;background:var(--red);transition:width .4s linear;}
       .vmeta{display:flex;justify-content:space-between;margin-top:7px;font-size:9.5px;color:#B7BECB;letter-spacing:.3px;gap:8px;}
       .tools{display:flex;gap:8px;padding:12px max(16px, calc((100vw - 1100px) / 2));background:#0C0F15;border-top:1px solid #1B2130;}
-      .tool{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:800;border-radius:9px;padding:11px 8px;border:1px solid #2A3141;background:#141822;color:#D7DCE6;font-family:inherit;cursor:pointer;white-space:nowrap;transition:filter .15s;}
+      .tool{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:800;border-radius:9px;padding:11px 8px;border:1px solid #2A3141;background:#141822;color:#D7DCE6;font-family:inherit;cursor:pointer;white-space:nowrap;transition:filter .15s, transform .08s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;}
       .tool:hover{filter:brightness(1.12);}
+      .tool:active{transform:scale(.97);filter:brightness(1.2);}
       .tool.red{background:linear-gradient(180deg,#FF3B52,#D90A18);border:none;color:#fff;box-shadow:0 8px 18px rgba(229,9,20,.28);}
       .tool.blue{background:linear-gradient(180deg,#3E6FD9,#2C55B4);border:none;color:#fff;}
       .tool.xclose{flex:0 0 auto;color:#AEB6C4;}   /* v178: ✕ 닫기 — 남는 폭만 차지해 다른 버튼을 밀지 않음 */
@@ -254,6 +270,8 @@
       #fullscreen-overlay.rm-expanded .vstage{flex:1;height:100%;}
       #fullscreen-overlay.rm-expanded .rm-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;border-top:none;background:linear-gradient(180deg, rgba(5,6,10,0) 0%, rgba(5,6,10,0.78) 28%, rgba(5,6,10,0.92) 100%);padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));transition:opacity 0.25s ease, transform 0.25s ease;}
       #fullscreen-overlay.rm-expanded.rm-ctrl-hidden .rm-controls{opacity:0;pointer-events:none;transform:translateY(8px);}
+      /* 화질 설정 중에는 아래 자체 컨트롤바가 유튜브 톱니바퀴를 가리지 않게 잠시 숨김 */
+      #fullscreen-overlay.rm-expanded.qa-open .rm-controls{opacity:0;pointer-events:none;transform:translateY(8px);}
       .rm-cbtn.active{background:rgba(255,45,70,.18);border-color:rgba(255,45,70,.6);color:#FF8A96;}
       .rm-fs-toast{position:absolute;top:calc(14px + env(safe-area-inset-top, 0px));left:50%;z-index:20;display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:rgba(5,6,10,.8);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.45);color:#EEF1F6;font-size:12.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;max-width:calc(100% - 24px);opacity:0;pointer-events:none;transform:translate(-50%,-6px);transition:opacity .25s ease, transform .25s ease;}
       .rm-fs-toast.show{opacity:1;transform:translate(-50%,0);}
@@ -263,7 +281,8 @@
       @media (max-width:430px){
         .rm-fs-toast{font-size:11px;padding:8px 14px;gap:2px;flex-direction:column;white-space:normal;text-align:center;line-height:1.35;}
         .rm-fs-toast .d:before{content:none;margin:0;}
-        #rm-fs-btn{padding:7px 8px;font-size:10.5px;}
+        #rm-fs-btn{padding:8px 10px;font-size:11.5px;}
+        #yt-quality-hint{font-size:11.5px;padding:6px 6px 6px 11px;gap:6px;}
       }
 
       #control-box{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(16,19,26,.98);padding:24px;border-radius:16px;width:86%;max-width:330px;text-align:center;border:1px solid #2E3647;display:none;z-index:10002;box-shadow:0 30px 70px rgba(0,0,0,.7);}
@@ -346,12 +365,13 @@
         .vbot{padding:10px 12px 9px;}
         .rm-cover-title{font-size:14.5px;}
         .rm-cover-btn{padding:11px 22px;font-size:13.5px;}
-        .rm-controls{padding:8px 10px 6px;gap:6px;}
-        .rm-btn-row{gap:5px;}
-        .rm-cbtn{flex:1 1 auto;padding:7px 8px;font-size:11px;}
+        .rm-controls{padding:6px 10px 6px;gap:6px;}
+        .rm-seek-row{gap:8px;}
+        .rm-btn-row{gap:6px;}
+        .rm-cbtn{flex:1 1 auto;min-height:46px;padding:10px 10px;font-size:12.5px;border-radius:11px;}
         .rm-spacer{display:none;}
         .tools{padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));gap:6px;}
-        .tool{font-size:10.5px;padding:10px 4px;gap:4px;}
+        .tool{font-size:10.5px;padding:10px 4px;gap:4px;min-height:44px;}
         .hint{display:none;}
         .qr-wrap{padding:14px;}
         .qr-head{margin-bottom:16px;}
@@ -845,6 +865,7 @@
           <div id="player-container">
             <div id="yt-player"></div>
             <div id="yt-shield" onclick="onShieldClick()" oncontextmenu="return false;"></div>
+            <div id="yt-quality-hint" role="status" aria-live="polite"><span>영상의 <b>⚙ 톱니 → 화질</b>을 누르세요</span><button type="button" class="qh-close" onclick="exitQualityMode()">완료</button></div>
             <div id="yt-pause-cover" onclick="togglePlayPause()" oncontextmenu="return false;">
               <div class="rm-cover-badge">RUN MATH VOD</div>
               <div class="rm-cover-title" id="rm-cover-title"></div>
@@ -869,6 +890,7 @@
             <div class="rm-spacer"></div>
             <button type="button" id="rm-speed-btn" class="rm-cbtn" onclick="cycleSpeed()">1.0x</button>
             <button type="button" id="rm-mute-btn" class="rm-cbtn" onclick="toggleMute()">🔊</button>
+            <button type="button" id="rm-quality-btn" class="rm-cbtn" onclick="toggleQualityMode()" aria-pressed="false" title="유튜브 설정에서 화질 고르기">⚙ 화질</button>
             <button type="button" id="rm-fs-btn" class="rm-cbtn" onclick="togglePlayerFullscreen()" aria-pressed="false" title="전체화면 모드">⛶ 전체화면</button>
           </div>
         </div>
@@ -968,6 +990,9 @@
         /* 이어서 보기 기준 — 학습기록에서 온 '최근에 본 강의'와, 이번 로그인에서 직접 연 강의 */
         let recentWatchedId = ""; let recentTitle = ""; let recentReady = false; let recentFromServer = false; let lastOpenedVideoId = "";
         let isSeeking = false; let currentSpeedIndex = 0; const PLAYBACK_SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
+        var lastSeekCommitTs = 0; var lastSeekCommitVal = -1;
+        /* 화질 설정 모드(유튜브 자체 설정 → 화질) 상태 */
+        var qaMode = false; var qaTimer = null; var QA_TIMEOUT_MS = 20000; var QA_HARD_CAP_MS = 45000; var qaOpenedAt = 0; var rcBusy = false;
         let reviewItems = []; let categoryNames = [];
 
         /* 로그인 유지 저장 키 */
@@ -1112,7 +1137,7 @@
         function onYouTubeIframeAPIReady() {
           player = new YT.Player('yt-player', {
             height: '100%', width: '100%', videoId: '',
-            playerVars: { 'autoplay': 1, 'controls': 0, 'cc_load_policy': 0, 'iv_load_policy': 3, 'disablekb': 1, 'fs': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
+            playerVars: { 'autoplay': 1, 'controls': 1, 'cc_load_policy': 0, 'iv_load_policy': 3, 'disablekb': 1, 'fs': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
             events: {
               'onReady': function() {
                 try { player.unloadModule('captions'); } catch (e) {}
@@ -1127,6 +1152,7 @@
           var cbtn = document.getElementById('rm-cover-btn');
           if (cover) cover.style.display = visible ? 'flex' : 'none';
           if (cbtn && btnText) cbtn.innerText = btnText;
+          if (visible) exitQualityMode();
         }
         function onPlayerStateChange(event) {
           var playBtn = document.getElementById('rm-play-btn');
@@ -1174,22 +1200,42 @@
         }
         function onSeekInput(val) {
           isSeeking = true;
-          if (!player || !player.getDuration) return;
-          var dur = player.getDuration() || 0;
-          if (dur > 0) {
-            var rmCur = document.getElementById('rm-time-cur');
-            if (rmCur) rmCur.innerText = formatTime((Number(val) / 1000) * dur);
-          }
+          var rmSeek = document.getElementById('rm-seek');
+          if (rmSeek) rmSeek.classList.add('seeking');
+          paintSeek(val);
+          var dur = (player && player.getDuration) ? (player.getDuration() || 0) : 0;
+          var t = seekRatio(val) * dur;
+          var rmCur = document.getElementById('rm-time-cur'); if (rmCur) rmCur.innerText = formatTime(t);
+          var curEl = document.getElementById('vtime-cur'); if (curEl) curEl.innerText = formatTime(t);
         }
         function onSeekCommit(val) {
+          var now = Date.now(); var v = Number(val) || 0;
+          if (!isSeeking && v === lastSeekCommitVal && (now - lastSeekCommitTs) < 500) return;   /* change·pointerup 중복 호출 방지 */
+          lastSeekCommitTs = now; lastSeekCommitVal = v;
+          var rmSeek = document.getElementById('rm-seek');
+          if (rmSeek) rmSeek.classList.remove('seeking');
           isSeeking = false;
           if (!player || !player.getDuration || !player.seekTo) return;
           var dur = player.getDuration() || 0;
           if (dur > 0) {
-            var target = (Number(val) / 1000) * dur;
+            var target = seekRatio(val) * dur;
             player.seekTo(target, true);
             updateProgressUI(target, dur);
+            var rmCur = document.getElementById('rm-time-cur'); if (rmCur) rmCur.innerText = formatTime(target);
           }
+        }
+        function seekRatio(val) {
+          var v = Number(val) || 0;
+          if (v < 0) v = 0;
+          if (v > 1000) v = 1000;
+          return v / 1000;
+        }
+        function paintSeek(val) {
+          var rmSeek = document.getElementById('rm-seek');
+          var pct = (seekRatio(val) * 100).toFixed(2) + '%';
+          if (rmSeek) rmSeek.style.setProperty('--pct', pct);
+          var fill = document.getElementById('vbar-fill');
+          if (fill) fill.style.width = pct;
         }
         function cycleSpeed() {
           currentSpeedIndex = (currentSpeedIndex + 1) % PLAYBACK_SPEEDS.length;
@@ -1250,11 +1296,12 @@
           o.classList.remove('rm-ctrl-hidden');
           if (ctrlHideTimer) { clearTimeout(ctrlHideTimer); ctrlHideTimer = null; }
           if (!o.classList.contains('rm-expanded')) return;
+          if (qaMode || rcBusy) return;   /* 화질 설정 중이거나 손가락이 컨트롤에 닿아 있으면 숨기지 않음 */
           ctrlHideTimer = setTimeout(function () {
             ctrlHideTimer = null;
-            if (!isFullscreenMode() || !isPlayerPlaying()) return;   /* 일시정지·종료·CUED 에서는 계속 표시 */
+            if (!isFullscreenMode() || !isPlayerPlaying() || qaMode || rcBusy) return;   /* 일시정지·종료·CUED 에서는 계속 표시 */
             o.classList.add('rm-ctrl-hidden');
-          }, 3000);
+          }, 4000);
         }
         function setFullscreenMode(on) {
           var o = fsOverlay();
@@ -1276,13 +1323,50 @@
             o.classList.remove('rm-expanded');
             clearCtrlTimer();
             hideFsToast();
+            exitQualityMode();
             updateFsBtn();
             fsNativeEntered = false;
             if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
             else if (document.webkitFullscreenElement) { try { document.webkitExitFullscreen(); } catch (e) {} }
           }
         }
-        function togglePlayerFullscreen() { setFullscreenMode(!isFullscreenMode()); }
+        function togglePlayerFullscreen() { exitQualityMode(); setFullscreenMode(!isFullscreenMode()); }
+        /* ---------- 화질 설정 모드: 유튜브 자체 톱니바퀴(설정 → 화질)만 잠시 누를 수 있게 ---------- */
+        function isQualityMode() { return qaMode; }
+        function armQualityTimer() {
+          if (qaTimer) clearTimeout(qaTimer);
+          var left = Math.min(QA_TIMEOUT_MS, Math.max(0, qaOpenedAt + QA_HARD_CAP_MS - Date.now()));
+          qaTimer = setTimeout(function () { qaTimer = null; exitQualityMode(); }, left);
+        }
+        function enterQualityMode() {
+          var o = fsOverlay(); if (!o) return;
+          var cover = document.getElementById('yt-pause-cover');
+          if (cover && getComputedStyle(cover).display !== 'none') return;   /* 재생 전·종료 커버가 덮여 있으면 열지 않음 */
+          qaMode = true;
+          qaOpenedAt = Date.now();
+          o.classList.add('qa-open');
+          var btn = document.getElementById('rm-quality-btn');
+          if (btn) { btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true'); }
+          clearCtrlTimer();
+          armQualityTimer();
+        }
+        function exitQualityMode() {
+          if (qaTimer) { clearTimeout(qaTimer); qaTimer = null; }
+          if (!qaMode) return;
+          qaMode = false;
+          var o = fsOverlay(); if (o) o.classList.remove('qa-open');
+          var btn = document.getElementById('rm-quality-btn');
+          if (btn) { btn.classList.remove('active'); btn.setAttribute('aria-pressed', 'false'); }
+          showControlsTemporarily();
+        }
+        function toggleQualityMode() { if (qaMode) exitQualityMode(); else enterQualityMode(); }
+        /* 플레이어 바깥(자체 컨트롤·도구 등)을 누르면 화질 설정 모드를 바로 종료 */
+        document.addEventListener('pointerdown', function (e) {
+          if (!qaMode) return;
+          var t = e.target;
+          if (t && t.closest && (t.closest('#player-container') || t.closest('#rm-quality-btn'))) return;
+          exitQualityMode();
+        }, true);
         function onShieldClick() {
           if (!isFullscreenMode()) { togglePlayPause(); return; }
           var o = fsOverlay();
@@ -1306,7 +1390,15 @@
             ['pointerdown', 'touchstart', 'mousemove', 'input', 'change'].forEach(function (ev) {
               rc.addEventListener(ev, function () { if (isFullscreenMode()) showControlsTemporarily(); }, { passive: true });
             });
+            /* 손가락이 컨트롤에 닿아 있는 동안에는 3초 자동 숨김을 멈춤 */
+            rc.addEventListener('pointerdown', function () { rcBusy = true; clearCtrlTimer(); }, { passive: true });
+            rc.addEventListener('pointerenter', function () { if (isFullscreenMode()) showControlsTemporarily(); }, { passive: true });
           }
+          window.addEventListener('pointerup', function () { if (rcBusy) { rcBusy = false; showControlsTemporarily(); } }, { passive: true });
+          window.addEventListener('pointercancel', function () { if (rcBusy) { rcBusy = false; showControlsTemporarily(); } }, { passive: true });
+          /* 화질 설정 모드에서 유튜브 톱니·메뉴를 만지는 동안에는 자동 닫힘을 미룸 */
+          var pc = document.getElementById('player-container');
+          if (pc) pc.addEventListener('pointerdown', function () { if (qaMode) armQualityTimer(); }, { passive: true });
           var lastTouchTs = 0;
           o.addEventListener('touchstart', function () { lastTouchTs = Date.now(); }, { passive: true });
           o.addEventListener('mousemove', function (e) {
@@ -1336,12 +1428,17 @@
           var rmSeek = document.getElementById('rm-seek');
           var rmCur = document.getElementById('rm-time-cur');
           var rmDur = document.getElementById('rm-time-dur');
-          if (fill && duration > 0) fill.style.width = Math.min(100, Math.round((current / duration) * 100)) + '%';
-          if (curEl) curEl.innerText = formatTime(current);
           if (durEl && duration > 0) durEl.innerText = formatTime(duration);
-          if (rmSeek && !isSeeking && duration > 0) rmSeek.value = Math.min(1000, Math.max(0, Math.round((current / duration) * 1000)));
-          if (rmCur) rmCur.innerText = formatTime(current);
           if (rmDur && duration > 0) rmDur.innerText = formatTime(duration);
+          if (isSeeking) return;   /* 드래그 중에는 손가락 위치·시간 표시를 재생 업데이트가 덮지 않게 */
+          var pct = duration > 0 ? Math.min(100, Math.round((current / duration) * 100)) : 0;
+          if (fill && duration > 0) fill.style.width = pct + '%';
+          if (curEl) curEl.innerText = formatTime(current);
+          if (rmSeek && duration > 0) {
+            rmSeek.value = Math.min(1000, Math.max(0, Math.round((current / duration) * 1000)));
+            rmSeek.style.setProperty('--pct', pct + '%');
+          }
+          if (rmCur) rmCur.innerText = formatTime(current);
         }
         function formatTime(sec) {
           sec = Math.max(0, Math.floor(Number(sec) || 0));
@@ -1807,10 +1904,11 @@
           document.getElementById('vtime-dur').innerText = '00:00';
           isSeeking = false;
           currentSpeedIndex = 0;
+          exitQualityMode();
           var rmCoverTitle = document.getElementById('rm-cover-title');
           if (rmCoverTitle) rmCoverTitle.innerText = v.title;
           var rmSeek = document.getElementById('rm-seek');
-          if (rmSeek) rmSeek.value = 0;
+          if (rmSeek) { rmSeek.value = 0; rmSeek.classList.remove('seeking'); rmSeek.style.setProperty('--pct', '0%'); }
           var rmCur = document.getElementById('rm-time-cur');
           if (rmCur) rmCur.innerText = '00:00';
           var rmDur = document.getElementById('rm-time-dur');
@@ -1858,6 +1956,7 @@
           if (player && player.stopVideo) player.stopVideo();
           stopProgressCheck();
           isSeeking = false;
+          exitQualityMode();
           setCoverState(false);
           clearCtrlTimer();
           hideFsToast();
@@ -1875,6 +1974,16 @@
           var target = document.getElementById(id);
           if (target) { target.style.display = (id === 'login-section') ? 'flex' : 'block'; target.classList.add('active'); }
         }
+
+        /* 시크바 손을 떼는 순간: change 이벤트가 늦거나 끊겨도 확실히 그 위치로 이동 */
+        (function bindSeekRelease() {
+          var el = document.getElementById('rm-seek');
+          if (!el) return;
+          var finish = function () { setTimeout(function () { if (isSeeking) onSeekCommit(el.value); }, 0); };
+          el.addEventListener('pointerup', finish, { passive: true });
+          el.addEventListener('pointercancel', finish, { passive: true });
+          el.addEventListener('touchend', finish, { passive: true });
+        })();
 
         tryAutoLogin();
       </script>
