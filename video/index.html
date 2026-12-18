@@ -245,6 +245,11 @@
       .rm-cbtn:active{transform:scale(.95);filter:brightness(1.25);}
       .rm-cbtn:not(.primary):active{background:#1C2333;}
       .rm-cbtn.primary{background:linear-gradient(180deg,#FF3B52,#D90A18);border:none;color:#fff;}
+      .rm-cbtn.tool-red{background:linear-gradient(180deg,#FF3B52,#D90A18);border:none;color:#fff;}
+      .rm-cbtn.tool-blue{background:linear-gradient(180deg,#3E6FD9,#2C55B4);border:none;color:#fff;}
+      .rm-cbtn.tool-red:active{background:linear-gradient(180deg,#FF3B52,#D90A18);}
+      .rm-cbtn.tool-blue:active{background:linear-gradient(180deg,#3E6FD9,#2C55B4);}
+      .rm-cbtn.xclose{flex:0 0 auto;color:#AEB6C4;}
       .rm-spacer{flex:1;}
       .vtop{display:none !important;}
       .vtitle{font-size:13px;font-weight:800;letter-spacing:-.2px;text-shadow:0 2px 8px rgba(0,0,0,.8);}
@@ -268,7 +273,8 @@
       #fullscreen-overlay.rm-expanded .tools{display:none !important;}
       #fullscreen-overlay.rm-expanded .hint{display:none !important;}
       #fullscreen-overlay.rm-expanded .vstage{flex:1;height:100%;}
-      #fullscreen-overlay.rm-expanded .rm-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;border-top:none;background:linear-gradient(180deg, rgba(5,6,10,0) 0%, rgba(5,6,10,0.78) 28%, rgba(5,6,10,0.92) 100%);padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));transition:opacity 0.25s ease, transform 0.25s ease;}
+      /* 전체화면 컨트롤바: 컨트롤바가 떠 있는 동안은 유튜브 자체 하단 바(빨간 시크바·로고·워터마크)가 조금도 비치지 않게 거의 완전 불투명한 검정으로 깐다 */
+      #fullscreen-overlay.rm-expanded .rm-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;border-top:none;background:linear-gradient(180deg, rgba(5,6,10,0) 0%, rgba(5,6,10,0.98) 12%, #05060A 22%, #05060A 100%);padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));transition:opacity 0.25s ease, transform 0.25s ease;}
       #fullscreen-overlay.rm-expanded.rm-ctrl-hidden .rm-controls{opacity:0;pointer-events:none;transform:translateY(8px);}
       /* 화질 설정 중에는 아래 자체 컨트롤바가 유튜브 톱니바퀴를 가리지 않게 잠시 숨김 */
       #fullscreen-overlay.rm-expanded.qa-open .rm-controls{opacity:0;pointer-events:none;transform:translateY(8px);}
@@ -281,7 +287,6 @@
       @media (max-width:430px){
         .rm-fs-toast{font-size:11px;padding:8px 14px;gap:2px;flex-direction:column;white-space:normal;text-align:center;line-height:1.35;}
         .rm-fs-toast .d:before{content:none;margin:0;}
-        #rm-fs-btn{padding:8px 10px;font-size:11.5px;}
         #yt-quality-hint{font-size:11.5px;padding:6px 6px 6px 11px;gap:6px;}
       }
 
@@ -365,10 +370,11 @@
         .vbot{padding:10px 12px 9px;}
         .rm-cover-title{font-size:14.5px;}
         .rm-cover-btn{padding:11px 22px;font-size:13.5px;}
-        .rm-controls{padding:6px 10px 6px;gap:6px;}
+        .rm-controls{padding:6px 8px 6px;gap:6px;}
         .rm-seek-row{gap:8px;}
         .rm-btn-row{gap:6px;}
-        .rm-cbtn{flex:1 1 auto;min-height:46px;padding:10px 10px;font-size:12.5px;border-radius:11px;}
+        .rm-cbtn{flex:1 1 auto;min-height:46px;padding:10px 8px;font-size:12px;border-radius:11px;}
+        .rm-cbtn.xclose{flex:0 0 auto;}
         .rm-spacer{display:none;}
         .tools{padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px));gap:6px;}
         .tool{font-size:10.5px;padding:10px 4px;gap:4px;min-height:44px;}
@@ -379,6 +385,7 @@
       }
       @media (max-width:380px){
         .tool{font-size:9.5px;}
+        .rm-cbtn{font-size:11px;padding:9px 6px;}
         .tb-logo{font-size:17px;}
         .tb-mark{height:33px;}
       }
@@ -891,23 +898,12 @@
             <button type="button" id="rm-speed-btn" class="rm-cbtn" onclick="cycleSpeed()">1.0x</button>
             <button type="button" id="rm-mute-btn" class="rm-cbtn" onclick="toggleMute()">🔊</button>
             <button type="button" id="rm-quality-btn" class="rm-cbtn" onclick="toggleQualityMode()" aria-pressed="false" title="유튜브 설정에서 화질 고르기">⚙ 화질</button>
-            <button type="button" id="rm-fs-btn" class="rm-cbtn" onclick="togglePlayerFullscreen()" aria-pressed="false" title="전체화면 모드">⛶ 전체화면</button>
+            <button type="button" id="btn-print-bar" class="rm-cbtn tool-red" onclick="showPrintConfirm()">🖨️ 문제지 인쇄</button>
+            <button type="button" id="btn-qna-bar" class="rm-cbtn tool-blue" onclick="sendQuestion()">🙋 쌤, 질문있어요!</button>
+            <button type="button" id="rm-close-btn" class="rm-cbtn xclose" onclick="exitVideo()">✕ 닫기</button>
           </div>
         </div>
-        <div class="tools">
-          <button id="btn-print-bar" class="tool red" onclick="showPrintConfirm()">🖨️ 문제지 인쇄</button>
-          <button id="btn-qna-bar" class="tool blue" onclick="sendQuestion()">🙋 쌤, 질문있어요!</button>
-          <button id="plus-btn" class="tool" onclick="toggleControlBox()">＋ 학습 도구</button>
-          <button class="tool xclose" onclick="exitVideo()">✕ 닫기</button>
-        </div>
         <div class="hint">질문을 보내면 선생님 화면에 디스코드 알림이 가고, 인쇄는 AutoPrint 폴더로 전송됩니다.</div>
-
-        <div id="control-box">
-          <div class="modal-title" style="font-size:17px;font-weight:900;margin-bottom:14px;letter-spacing:-.3px;">학습 도구</div>
-          <button id="btn-print-menu" class="m-btn m-print" onclick="showPrintConfirm()">🖨️ 문제지 인쇄</button>
-          <button id="btn-qna" class="m-btn m-qna" onclick="sendQuestion()">🙋‍♂️ 쌤, 질문있어요!</button>
-          <button class="m-btn m-close" onclick="toggleControlBox()">닫기</button>
-        </div>
 
         <div id="print-modal-inner" class="custom-modal">
           <div class="modal-title" style="font-size:17px;font-weight:900;margin-bottom:14px;">🖨️ 학습 자료 인쇄</div>
@@ -1391,7 +1387,7 @@
         function onNativeFullscreenChange() {
           if (!document.fullscreenElement && !document.webkitFullscreenElement && fsNativeEntered) {
             fsNativeEntered = false;
-            if (isFullscreenMode()) setFullscreenMode(false);
+            /* 강의 화면의 기본이 전체화면 오버레이(rm-expanded)라서, 브라우저 전체화면만 풀려도(ESC 등) 화면은 그대로 둔다 */
           }
         }
         document.addEventListener('fullscreenchange', onNativeFullscreenChange);
@@ -1936,36 +1932,44 @@
           setCoverState(true, '▶ 재생하기');
 
           var overlay = document.getElementById('fullscreen-overlay');
-          overlay.classList.remove('rm-expanded');
+          overlay.classList.add('rm-expanded');   /* 강의를 누르면 곧바로 전체화면 모드(rm-expanded)로 연다 */
           overlay.classList.remove('rm-ctrl-hidden');
           clearCtrlTimer(); hideFsToast(); updateFsBtn();
           overlay.style.display = 'flex';
-          if (overlay.requestFullscreen) { try { overlay.requestFullscreen(); } catch (e) {} }
+          /* 기존처럼 브라우저 전체화면도 함께 시도하되, 지원하지 않거나 거부돼도 rm-expanded 오버레이가 화면을 채운다 */
+          if (document.fullscreenElement || document.webkitFullscreenElement) { fsNativeEntered = true; }
+          else {
+            var reqFs = overlay.requestFullscreen || overlay.webkitRequestFullscreen;
+            if (reqFs) {
+              fsNativeEntered = true;
+              try {
+                var fsPromise = reqFs.call(overlay);
+                if (fsPromise && fsPromise.catch) fsPromise.catch(function () { fsNativeEntered = false; });
+              } catch (e) { fsNativeEntered = false; }
+            }
+          }
           if (player && player.setPlaybackRate) player.setPlaybackRate(1);
           if (player && player.cueVideoById) player.cueVideoById(v.videoId);
-          document.getElementById('control-box').style.display = 'none';
           closePrintPopup();
           closeQnaPopup();
+          showControlsTemporarily();
 
           var hasPdf = (v.pdfUrl && String(v.pdfUrl).length > 5);
           document.getElementById('print-modal-inner').style.display = hasPdf ? 'block' : 'none';
-          document.getElementById('btn-print-menu').style.display = hasPdf ? 'block' : 'none';
           var barPrint = document.getElementById('btn-print-bar');
-          if (barPrint) barPrint.style.display = hasPdf ? 'flex' : 'none';
+          if (barPrint) barPrint.style.display = hasPdf ? 'inline-flex' : 'none';
         }
 
-        function toggleControlBox() { var box = document.getElementById('control-box'); box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none'; }
         function sendQuestion() {
           var time = "00:00";
           if (player && player.getCurrentTime) { var sec = Math.floor(player.getCurrentTime()); time = Math.floor(sec / 60) + "분" + (sec % 60) + "초"; }
           document.getElementById('qna-modal-inner').style.display = 'block';
-          document.getElementById('control-box').style.display = 'none';
           google.script.run.requestQuestionToPC(currentUser, currentVideoTitle, time);
         }
-        function closeQnaPopup() { document.getElementById('qna-modal-inner').style.display = 'none'; }
-        function showPrintConfirm() { document.getElementById('control-box').style.display = 'none'; document.getElementById('print-modal-inner').style.display = 'block'; }
-        function closePrintPopup() { document.getElementById('print-modal-inner').style.display = 'none'; }
-        function doFolderPrint() { closePrintPopup(); document.getElementById('control-box').style.display = 'none'; google.script.run.requestPrintToFolder(currentUser, currentPdf, currentStudentId, currentVideoTitle, currentVideoId); }
+        function closeQnaPopup() { document.getElementById('qna-modal-inner').style.display = 'none'; if (isFullscreenMode()) showControlsTemporarily(); }
+        function showPrintConfirm() { document.getElementById('print-modal-inner').style.display = 'block'; }
+        function closePrintPopup() { document.getElementById('print-modal-inner').style.display = 'none'; if (isFullscreenMode()) showControlsTemporarily(); }
+        function doFolderPrint() { closePrintPopup(); google.script.run.requestPrintToFolder(currentUser, currentPdf, currentStudentId, currentVideoTitle, currentVideoId); }
         function exitVideo() {
           if (player && player.stopVideo) player.stopVideo();
           stopProgressCheck();
@@ -1979,9 +1983,9 @@
           updateFsBtn();
           fsNativeEntered = false;
           document.getElementById('fullscreen-overlay').style.display = 'none';
-          document.getElementById('control-box').style.display = 'none';
           closePrintPopup(); closeQnaPopup();
-          if (document.fullscreenElement) document.exitFullscreen();
+          if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
+          else if (document.webkitFullscreenElement) { try { document.webkitExitFullscreen(); } catch (e) {} }
         }
         function showSection(id) {
           document.querySelectorAll('.section').forEach(function(e) { e.style.display = 'none'; e.classList.remove('active'); });
