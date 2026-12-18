@@ -992,7 +992,7 @@
         let isSeeking = false; let currentSpeedIndex = 0; const PLAYBACK_SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
         var lastSeekCommitTs = 0; var lastSeekCommitVal = -1;
         /* 화질 설정 모드(유튜브 자체 설정 → 화질) 상태 */
-        var qaMode = false; var qaTimer = null; var QA_TIMEOUT_MS = 20000; var QA_HARD_CAP_MS = 45000; var qaOpenedAt = 0; var rcBusy = false;
+        var qaMode = false; var qaTimer = null; var QA_TIMEOUT_MS = 20000; var QA_HARD_CAP_MS = 40000; var qaOpenedAt = 0; var rcBusy = false;
         let reviewItems = []; let categoryNames = [];
 
         /* 로그인 유지 저장 키 */
@@ -1336,7 +1336,19 @@
         function armQualityTimer() {
           if (qaTimer) clearTimeout(qaTimer);
           var left = Math.min(QA_TIMEOUT_MS, Math.max(0, qaOpenedAt + QA_HARD_CAP_MS - Date.now()));
-          qaTimer = setTimeout(function () { qaTimer = null; exitQualityMode(); }, left);
+          qaTimer = setTimeout(onQualityTimer, left);
+        }
+        function onQualityTimer() {
+          qaTimer = null;
+          var now = Date.now();
+          var span = qaOpenedAt + QA_HARD_CAP_MS - now;
+          var ae = document.activeElement;
+          /* 유튜브 플레이어 안을 조작 중이면(초점이 iframe 안) 잠시만 더 기다리고, 최대 시간이 지나면 닫음 */
+          if (ae && ae.tagName === 'IFRAME' && span > 0) {
+            qaTimer = setTimeout(onQualityTimer, Math.min(8000, span));
+            return;
+          }
+          exitQualityMode();
         }
         function enterQualityMode() {
           var o = fsOverlay(); if (!o) return;
@@ -1367,6 +1379,8 @@
           if (t && t.closest && (t.closest('#player-container') || t.closest('#rm-quality-btn'))) return;
           exitQualityMode();
         }, true);
+        /* 유튜브 iframe 안을 누르면 이 창이 blur 됨 — 그때마다 자동 닫힘 시각을 미룸 (iframe 안 이벤트는 부모로 안 오므로) */
+        window.addEventListener('blur', function () { if (qaMode) armQualityTimer(); });
         function onShieldClick() {
           if (!isFullscreenMode()) { togglePlayPause(); return; }
           var o = fsOverlay();
