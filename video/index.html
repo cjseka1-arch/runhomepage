@@ -1218,7 +1218,7 @@
             setCoverState(false);
             if (playBtn) playBtn.innerText = '▶ 재생';
             stopProgressCheck();
-            clearCtrlTimer();   /* 하단 컨트롤 바는 보이게 유지 — ▶ 재생을 바로 누를 수 있게 */
+            showControlsTemporarily();   /* 재생 중과 똑같이 4초 뒤 컨트롤바·가운데 ▶ 버튼 자동숨김(싱글탭으로 즉시 숨김/표시) */
           } else if (event.data == YT.PlayerState.ENDED) {
             setCoverState(true, '↻ 다시 보기');
             if (playBtn) playBtn.innerText = '↻ 다시보기';
@@ -1318,6 +1318,13 @@
             return player.getPlayerState() === playingState;
           } catch (e) { return false; }
         }
+        function isPlayerPaused() {
+          try {
+            if (!player || !player.getPlayerState) return false;
+            var pausedState = (window.YT && YT.PlayerState) ? YT.PlayerState.PAUSED : 2;
+            return player.getPlayerState() === pausedState;
+          } catch (e) { return false; }
+        }
         function updateFsBtn() {
           var btn = document.getElementById('rm-fs-btn');
           if (!btn) return;
@@ -1344,6 +1351,11 @@
           var o = fsOverlay();
           if (o) o.classList.remove('rm-ctrl-hidden');
         }
+        function canHideControls() {
+          /* 재생 중·일시정지 중에만 자동숨김 — 종료(ENDED)·재생 전(CUED) 커버·화질 모드·조작(드래그·버튼) 중에는 표시 유지 */
+          if (!isFullscreenMode() || qaMode || rcBusy || isSeeking) return false;
+          return isPlayerPlaying() || isPlayerPaused();
+        }
         function showControlsTemporarily() {
           var o = fsOverlay();
           if (!o) return;
@@ -1353,7 +1365,7 @@
           if (qaMode || rcBusy) return;   /* 화질 설정 중이거나 손가락이 컨트롤에 닿아 있으면 숨기지 않음 */
           ctrlHideTimer = setTimeout(function () {
             ctrlHideTimer = null;
-            if (!isFullscreenMode() || !isPlayerPlaying() || qaMode || rcBusy) return;   /* 일시정지·종료·CUED 에서는 계속 표시 */
+            if (!canHideControls()) return;   /* 일시정지 중에도 4초 뒤 숨김 — 종료·CUED·화질 모드·조작 중에는 계속 표시 */
             o.classList.add('rm-ctrl-hidden');
           }, 4000);
         }
@@ -1439,7 +1451,7 @@
         /* ---------- 유튜브식 터치 제스처 (#yt-shield) ----------
            구역(방패 너비 기준): 왼쪽 30% ratio<0.30 · 가운데 40% 0.30~0.70 · 오른쪽 30% ratio>0.70
            싱글탭: 영상은 절대 멈추지 않고 하단 컨트롤바(+가운데 ⏸ 버튼)만 토글
-                   (숨김→표시 4초 자동숨김, 표시→숨김 / 일시정지·종료·재생 전에는 표시 유지)
+                   (숨김→표시 4초 자동숨김, 표시→숨김 / 재생 중·일시정지 중 모두 토글, 종료·재생 전 커버에서는 표시 유지)
            더블탭(같은 구역 300ms 이내): 왼쪽 -10초 · 오른쪽 +10초 (연속 탭은 -20·-30… 누적)
                    가운데 더블탭은 영상을 멈추지 않고 컨트롤바·가운데 버튼만 표시(이미 보이면 유지)
            재생/일시정지 토글은 버튼(가운데 ⏸ 버튼 · 하단 ▶/⏸ 버튼 · #yt-pause-cover)으로만 */
@@ -1485,7 +1497,7 @@
           /* 가운데 구역 더블탭: 재생/일시정지를 바꾸지 않고 컨트롤바·가운데 버튼만 표시(이미 보이면 그대로 유지) */
           var o = fsOverlay(); if (!o) return;
           if (!isFullscreenMode()) { showControlsTemporarily(); return; }
-          if (!isPlayerPlaying()) { clearCtrlTimer(); return; }
+          if (!isPlayerPlaying() && !isPlayerPaused()) { clearCtrlTimer(); return; }
           showControlsTemporarily();
         }
         function singleTapAction() {
@@ -1493,8 +1505,8 @@
           if (qaMode) return;
           var o = fsOverlay(); if (!o) return;
           if (!isFullscreenMode()) { showControlsTemporarily(); return; }
-          /* 일시정지·종료·재생 전(로딩 중)에는 컨트롤바를 숨기지 않는다 */
-          if (!isPlayerPlaying()) { clearCtrlTimer(); return; }
+          /* 종료·재생 전(커버)·버퍼링 등에서는 컨트롤바를 숨기지 않는다 — 재생 중·일시정지 중만 토글 */
+          if (!isPlayerPlaying() && !isPlayerPaused()) { clearCtrlTimer(); return; }
           if (o.classList.contains('rm-ctrl-hidden')) {
             showControlsTemporarily();                       /* 숨김 → 표시(4초 뒤 자동 숨김) */
           } else {
