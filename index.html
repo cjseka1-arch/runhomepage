@@ -841,8 +841,8 @@
                                 <span class="text-[11px] text-slate-300 shrink-0">클릭해서 재생 ▶</span>
                             </div>
                             <div class="relative aspect-video rounded-xl overflow-hidden bg-navy-dark border border-white/15 group">
-                                <video class="w-full h-full object-cover" controls preload="metadata" playsinline poster="video/promo_poster.jpg" onplay="var o=this.parentNode.querySelector('[data-play-overlay]');if(o)o.style.display='none';">
-                                    <source src="video/promo.mp4" type="video/mp4">
+                                <video class="w-full h-full object-cover" controls preload="metadata" playsinline poster="video/promo_poster.jpg?v=final17" onplay="var o=this.parentNode.querySelector('[data-play-overlay]');if(o)o.style.display='none';">
+                                    <source src="video/promo.mp4?v=final17" type="video/mp4">
                                 </video>
                                 <div data-play-overlay class="absolute inset-0 bg-navy-dark/30 flex items-center justify-center transition group-hover:bg-navy-dark/15 cursor-pointer" onclick="var w=this.parentNode.querySelector('video');var pr=w.play();if(pr&&pr.catch)pr.catch(function(){});">
                                     <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gold text-white shadow-lg flex items-center justify-center ring-4 ring-white/25">
