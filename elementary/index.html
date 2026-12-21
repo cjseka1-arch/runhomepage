@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://runmath.kr/elementary/" />
+    <title>수완지구 초등 수학학원 | 런수학학원 · 습관과 12일 복습 1:1 관리</title>
+    <meta name="description" content="광주 광산구 수완지구 초등 수학학원 런수학학원(등록번호 제6772호). 연산 속도보다 매일 공부 습관, 2학기 오답 정리, 유사문제 재풀이와 12일 뒤 원문항 재확인, 최대 6명 1:1 밀착 관리, 1시간 단위 레고블록 시간표, 월 1회 원장 직접 리포트까지 운영합니다.">
+    <meta name="keywords" content="수완지구 초등 수학학원, 수완지구 초등수학, 수완초 수학, 은빛초 수학, 장덕초 수학, 성덕초 수학, 고실초 수학, 신가초 수학, 런수학학원, 초등 오답 정리, 12일 복습, 유사문제 재풀이, 레고블록 시간표, 수완지구 1:1 수학학원">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://runmath.kr/elementary/">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="런수학학원 (RUN MATH ACADEMY)">
+    <meta property="og:title" content="수완지구 초등 수학학원 | 런수학학원 · 습관과 12일 복습 1:1 관리">
+    <meta property="og:description" content="연산 속도보다 매일 공부 습관. 2학기 오답 정리, 유사문제 재풀이, 12일 뒤 원문항 재확인, 최대 6명 1:1 밀착 관리와 1시간 단위 레고블록 시간표, 월 1회 원장 직접 리포트.">
+    <meta property="og:image" content="https://runmath.kr/og_image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="런수학학원 수완지구 수업 현장">
+    <meta name="thumbnail" content="https://runmath.kr/og_square.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://runmath.kr/og_image.jpg">
+
+    <!-- Favicon (학원 공식 로고) -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Web Fonts: Pretendard & Noto Serif KR -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F1E36',
+                            slate: '#162A4A',
+                            dark: '#091324',
+                        },
+                        ivory: '#F8F9FB',
+                        slatebody: '#475569',
+                        charcoal: '#1E293B',
+                        borderline: '#E2E8F0',
+                        gold: {
+                            DEFAULT: '#B08D57',
+                            hover: '#997846',
+                            light: '#D4B98C',
+                            soft: '#F6F1E7',
+                        }
+                    },
+                    letterSpacing: {
+                        tighter: '-0.03em',
+                        tight: '-0.02em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            letter-spacing: -0.02em;
+            line-height: 1.7;
+            color: #475569;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+            font-variant-numeric: tabular-nums;
+        }
+        .hero-grid-bg {
+            background-color: #0F1E36;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 52px 52px;
+        }
+        .hero-glow {
+            background:
+                radial-gradient(circle at 82% 18%, rgba(176, 141, 87, 0.18) 0%, rgba(15, 30, 54, 0) 48%),
+                radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.06) 0%, rgba(15, 30, 54, 0) 45%);
+        }
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+
+    <!-- JSON-LD 1: BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://runmath.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "초등 수학 안내",
+          "item": "https://runmath.kr/elementary/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- JSON-LD 2: FAQPage (Exact match with visible FAQ) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "초등 수학에서 연산 속도보다 무엇이 중요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연산은 꾸준히 다듬어야 하지만, 초등 시기에는 정해진 시간에 앉아 스스로 시작하는 습관과 틀린 문제를 그냥 넘기지 않는 태도가 더 오래 갑니다. 런수학학원은 등원 직후 숙제·오답 점검으로 하루를 시작하고, 틀린 문제는 유사문제로 다시 풀게 하며, 12일 뒤 원문항으로 한 번 더 확인합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "초등학생도 1:1 밀착 관리를 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 1:1 과외식 밀착반은 한 반 최대 정원 6명으로 운영하며, 전문 강사진이 학생 바로 옆에서 개인별 진도와 취약점을 세밀하게 지도합니다. 초등부도 입학 진단 후 학생의 성향과 학습 목표에 맞는 반과 시간표를 설계합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "레고블록 시간표는 초등학생에게 어떻게 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "런수학학원의 레고블록 커스텀 시간표는 1시간 단위 모듈형입니다. 초등학생은 집중력에 맞춰 1시간씩 짧고 굵게 매일 몰입하거나, 다른 학원 스케줄과 겹치지 않도록 요일과 시간을 자유롭게 조합할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유사문제 재풀이와 12일 복습은 어떻게 진행되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "틀린 문제는 같은 개념과 난이도의 유사문제로 다시 풀어 개념을 확인합니다. 이후 12일이 지난 시점에 새 오답지가 인쇄될 때 이전 오답의 원문항을 함께 다시 풀어, 시간이 지나도 기억에 남았는지 확인합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수완지구 어떤 초등학교가 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수완지구와 인근에는 수완초, 은빛초, 장덕초, 성덕초, 고실초, 신가초, 큰별초, 풍영초, 진만초, 선창초, 마지초, 목련초, 금구초, 운남초, 수문초, 신창초, 새별초, 광주용봉초, 광주송원초, 진원초 등이 있습니다. 런수학학원은 학교 일정과 다른 학원 스케줄에 맞춰 시간표를 조정합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "초등부 교습비는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "광주광역시 서부교육지원청 신고 기준 월 초등수학 A(주 390분) 200,000원, 초등수학 B(주 300분) 150,000원이며 기타경비는 없습니다. 상담 문의는 070-7798-1239로 연락해 주세요."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="antialiased selection:bg-navy selection:text-white break-keep">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="런수학학원 홈">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0">
+                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150 mix-blend-multiply" />
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[10px] font-bold tracking-[0.22em] text-gold uppercase leading-none">RUN MATH</span>
+                    <span class="text-base sm:text-xl font-extrabold text-navy tracking-tighter leading-tight mt-0.5">런수학학원</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="/" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-borderline text-navy text-xs sm:text-sm font-bold hover:bg-ivory transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
+                    <span>홈으로</span>
+                </a>
+                <a href="tel:070-7798-1239" class="inline-flex items-center gap-1.5 bg-navy hover:bg-navy-slate text-white text-xs sm:text-sm font-bold px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-sm transition-colors">
+                    <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                    <span>070-7798-1239</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO ==================== -->
+        <section class="relative hero-grid-bg pt-14 pb-16 sm:pt-20 sm:pb-20 overflow-hidden">
+            <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+            <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+                <nav class="text-xs sm:text-sm text-slate-400 mb-6" aria-label="현재 위치">
+                    <a href="/" class="hover:text-white transition-colors">홈</a>
+                    <span class="mx-2 text-slate-500" aria-hidden="true">›</span>
+                    <span class="text-slate-200">초등 수학 안내</span>
+                </nav>
+
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+                    <span class="text-xs sm:text-[13px] font-semibold tracking-wider text-slate-200">ELEMENTARY · 수완지구 초등 수학</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.25] tracking-tighter mb-5">
+                    초등 수학은 연산 속도보다<br class="hidden sm:block" />
+                    <span class="font-serif text-gold-light">매일의 습관과 12일 복습</span>입니다
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mb-8">
+                    런수학학원은 수완지구 초등학생의 공부 습관을 먼저 세웁니다. 틀린 문제는 유사문제로 다시 풀고, 12일 뒤 원문항으로 한 번 더 확인하며, 최대 6명 1:1 밀착 관리와 1시간 단위 레고블록 시간표로 아이의 속도에 맞춥니다.
+                </p>
+
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 mb-12">
+                    <a href="tel:070-7798-1239" class="inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-hover text-white font-semibold text-base px-7 py-3.5 rounded-xl shadow-lg shadow-black/25 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                        <span>전화 상담 070-7798-1239</span>
+                    </a>
+                    <a href="/" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-ivory text-navy font-bold text-base px-7 py-3.5 rounded-xl shadow-md transition-all">
+                        <span>홈으로</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-8 border-t border-white/15">
+                    <div class="bg-white/[0.06] border border-gold/30 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">20개교</div>
+                        <div class="text-xs sm:text-sm text-slate-100 font-medium">수완지구 초등학교 안내</div>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">최대 6명</div>
+                        <div class="text-xs sm:text-sm text-slate-200 font-medium">1:1 과외식 밀착 관리</div>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">12일 복습</div>
+                        <div class="text-xs sm:text-sm text-slate-200 font-medium">유사문제 → 원문항 재확인</div>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">월 1회</div>
+                        <div class="text-xs sm:text-sm text-slate-200 font-medium">원장 직접 학습 리포트</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WHY HABITS ==================== -->
+        <section class="py-16 sm:py-24 bg-white border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-3xl mb-10 sm:mb-12">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">ELEMENTARY CARE</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight leading-tight mb-4">
+                        초등 시기, 점수보다 먼저 잡아야 할 것
+                    </h2>
+                    <p class="text-slatebody text-base sm:text-lg leading-relaxed">
+                        초등학교 수학은 고등학교 수학의 출발점입니다. 계산이 조금 느린 아이보다, 매일 정해진 시간에 앉아 스스로 시작하고 틀린 문제를 그냥 지나치지 않는 아이가 오래 갑니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                    <article class="bg-ivory rounded-3xl p-7 sm:p-9 border border-borderline">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-200/80 text-slate-700 text-xs font-bold mb-5">
+                            <span>이런 점이 고민이라면</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal mb-5">초등 수학에서 자주 반복되는 세 가지</h3>
+                        <div class="space-y-4">
+                            <div class="bg-white rounded-2xl p-4 border border-borderline/80">
+                                <h4 class="font-bold text-charcoal text-base mb-1">1. 연산은 되는데 문장제에서 멈춰요</h4>
+                                <p class="text-sm text-slatebody leading-relaxed">식은 세울 수 있지만 문제의 조건을 끝까지 읽지 않아 풀 수 있는 문제도 놓치기 시작합니다.</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 border border-borderline/80">
+                                <h4 class="font-bold text-charcoal text-base mb-1">2. 틀린 문제를 그냥 넘겨요</h4>
+                                <p class="text-sm text-slatebody leading-relaxed">한 번 틀린 문제는 다시 풀지 않으면 같은 유형에서 또 틀립니다. 초등 때 오답을 정리하는 습관이 필요합니다.</p>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 border border-borderline/80">
+                                <h4 class="font-bold text-charcoal text-base mb-1">3. 매일 앉아 시작하는 힘이 약해요</h4>
+                                <p class="text-sm text-slatebody leading-relaxed">숙제를 미루고 몰아서 하면 학습량보다 하루를 비우는 습관이 먼저 자리 잡습니다.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-navy text-white rounded-3xl p-7 sm:p-9 border border-navy-slate shadow-xl relative overflow-hidden">
+                        <div class="absolute -top-24 -right-24 w-64 h-64 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="relative">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold mb-5">
+                                <span>RUN MATH ELEMENTARY</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-5">런수학은 이렇게 관리합니다</h3>
+                            <div class="space-y-4">
+                                <div class="bg-white/[0.06] rounded-2xl p-4 border border-white/10">
+                                    <h4 class="font-bold text-gold-light text-base mb-1">매일 공부 습관</h4>
+                                    <p class="text-sm text-slate-200 leading-relaxed">등원 첫 순서로 그날의 숙제와 오답을 점검해, 하루 공부를 작은 성공으로 시작합니다.</p>
+                                </div>
+                                <div class="bg-white/[0.06] rounded-2xl p-4 border border-white/10">
+                                    <h4 class="font-bold text-gold-light text-base mb-1">2학기 오답 정리</h4>
+                                    <p class="text-sm text-slate-200 leading-relaxed">학기 중 틀린 문제를 방치하지 않고 단원별로 정리해 다음 학기로 넘기지 않습니다.</p>
+                                </div>
+                                <div class="bg-white/[0.06] rounded-2xl p-4 border border-white/10">
+                                    <h4 class="font-bold text-gold-light text-base mb-1">유사문제 재풀이 → 12일 뒤 원문항 재확인</h4>
+                                    <p class="text-sm text-slate-200 leading-relaxed">틀린 문제는 같은 개념의 유사문제로 다시 풀고, 12일 뒤 원문항으로 한 번 더 확인합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6 CARE POINTS ==================== -->
+        <section class="py-16 sm:py-24 bg-ivory border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">RUN MATH ELEMENTARY CARE</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight leading-tight mb-3">
+                        런수학 초등부의 관리 원칙
+                    </h2>
+                    <p class="text-slatebody text-base sm:text-lg">아이의 속도에 맞추되, 매일의 흐름은 놓치지 않습니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <article class="bg-white rounded-2xl p-6 border border-borderline hover:border-gold/50 hover:shadow-md transition-all">
+                        <span class="inline-flex w-8 h-8 rounded-lg bg-navy text-gold-light font-extrabold text-xs items-center justify-center mb-4">01</span>
+                        <h3 class="text-lg font-extrabold text-navy mb-2">매일 공부 습관</h3>
+                        <p class="text-sm text-slatebody leading-relaxed">등원 직후 1차 숙제·오답 점검으로 하루를 시작합니다. 숙제를 미루지 않고 매일 같은 리듬으로 앉는 힘을 기릅니다.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 border border-borderline hover:border-gold/50 hover:shadow-md transition-all">
+                        <span class="inline-flex w-8 h-8 rounded-lg bg-navy text-gold-light font-extrabold text-xs items-center justify-center mb-4">02</span>
+                        <h3 class="text-lg font-extrabold text-navy mb-2">2학기 오답 정리</h3>
+                        <p class="text-sm text-slatebody leading-relaxed">학기 중 틀린 문제를 단원별로 정리합니다. 학기 말에 몰아서 보는 대신 배운 날 바로 다시 봅니다.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 border border-borderline hover:border-gold/50 hover:shadow-md transition-all">
+                        <span class="inline-flex w-8 h-8 rounded-lg bg-navy text-gold-light font-extrabold text-xs items-center justify-center mb-4">03</span>
+                        <h3 class="text-lg font-extrabold text-navy mb-2">유사문제 재풀이</h3>
+                        <p class="text-sm text-slatebody leading-relaxed">틀린 문제는 같은 개념과 난이도의 유사문제로 다시 풀어, 해설 없이 스스로 답을 내도록 연습합니다.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 border border-borderline hover:border-gold/50 hover:shadow-md transition-all">
+                        <span class="inline-flex w-8 h-8 rounded-lg bg-navy text-gold-light font-extrabold text-xs items-center justify-center mb-4">04</span>
+                        <h3 class="text-lg font-extrabold text-navy mb-2">12일 뒤 원문항 재확인</h3>
+                        <p class="text-sm text-slatebody leading-relaxed">유사문제로 익힌 내용이 시간이 지나도 남았는지, 12일 뒤 원문항으로 한 번 더 확인합니다.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 border border-borderline hover:border-gold/50 hover:shadow-md transition-all">
+                        <span class="inline-flex w-8 h-8 rounded-lg bg-navy text-gold-light font-extrabold text-xs items-center justify-center mb-4">05</span>
+                        <h3 class="text-lg font-extrabold text-navy mb-2">최대 6명 1:1 밀착 관리</h3>
+                        <p class="text-sm text-slatebody leading-relaxed">1:1 과외식 밀착반은 한 반 최대 정원 6명입니다. 전문 강사가 학생 바로 옆에서 개인별 진도와 취약점을 지도합니다.</p>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 border border-borderline hover:border-gold/50 hover:shadow-md transition-all">
+                        <span class="inline-flex w-8 h-8 rounded-lg bg-gold text-white font-extrabold text-xs items-center justify-center mb-4">06</span>
+                        <h3 class="text-lg font-extrabold text-navy mb-2">레고블록 1시간 단위 시간표 · 월 1회 원장 리포트</h3>
+                        <p class="text-sm text-slatebody leading-relaxed">1시간 단위 모듈형 시간표로 아이 집중력과 다른 학원 스케줄에 맞춥니다. 매월 1회 정기 테스트 후 원장이 직접 학습 리포트를 작성합니다.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4 STEP SYSTEM ==================== -->
+        <section class="py-16 sm:py-24 bg-white border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">4-STEP WRONG ANSWER SYSTEM</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight leading-tight mb-3">
+                        초등부도 같은 4단계 오답 완전 정복
+                    </h2>
+                    <p class="text-slatebody text-base sm:text-lg">연령이 어려도 오답을 끝까지 확인하는 순서는 같습니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <article class="bg-ivory rounded-2xl p-6 border border-borderline flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg bg-navy text-gold-light text-xs font-extrabold tracking-wider">STEP 01</span>
+                                <span class="text-xs font-bold text-gold">구멍 포착</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy leading-snug mb-2">등원 직후 1차 숙제·오답 점검</h3>
+                            <p class="text-sm text-slatebody leading-relaxed">등원하자마자 첫 순서로 숙제와 오답 상태를 확인합니다. 막힌 문제를 그날 안에 포착합니다.</p>
+                        </div>
+                    </article>
+                    <article class="bg-ivory rounded-2xl p-6 border border-borderline flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg bg-navy text-gold-light text-xs font-extrabold tracking-wider">STEP 02</span>
+                                <span class="text-xs font-bold text-gold">사고 교정</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy leading-snug mb-2">오답 원인 진단 · 1:1 밀착 교정</h3>
+                            <p class="text-sm text-slatebody leading-relaxed">개념 누락, 조건 오독, 계산 실수 중 무엇 때문인지 나누어 보고, 학생 옆에서 바로 교정합니다.</p>
+                        </div>
+                    </article>
+                    <article class="bg-ivory rounded-2xl p-6 border border-borderline flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg bg-navy text-gold-light text-xs font-extrabold tracking-wider">STEP 03</span>
+                                <span class="text-xs font-bold text-gold">완전 내재화</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy leading-snug mb-2">백지 재풀이 · 유사문제 · 12일 복습</h3>
+                            <p class="text-sm text-slatebody leading-relaxed">해설 없이 다시 풀고, 유사문제로 한 번 더 연습한 뒤, 12일 뒤 원문항으로 한 번 더 확인합니다.</p>
+                        </div>
+                    </article>
+                    <article class="bg-navy text-white rounded-2xl p-6 border border-navy-slate shadow-lg flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg bg-gold text-white text-xs font-extrabold tracking-wider">STEP 04</span>
+                                <span class="text-xs font-bold text-gold-light">성적 정착</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white leading-snug mb-2">월간 테스트 &amp; 원장 직접 리포트</h3>
+                            <p class="text-sm text-slate-200 leading-relaxed">월 1회 정기 테스트로 성취도를 점검하고, 원장이 직접 학습 리포트를 작성해 학부모님께 발송합니다.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCHOOLS ==================== -->
+        <section class="py-16 sm:py-24 bg-ivory border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-3xl mb-8">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">ELEMENTARY SCHOOLS</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight leading-tight mb-3">
+                        수완지구 초등 20개교
+                    </h2>
+                    <p class="text-slatebody text-base sm:text-lg">학교 일정과 다른 학원 스케줄에 맞춰 레고블록 시간표를 조정합니다.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">수완초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">은빛초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">장덕초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">성덕초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">고실초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">신가초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">큰별초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">풍영초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">진만초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">선창초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">마지초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">목련초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">금구초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">운남초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">수문초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">신창초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">새별초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">광주용봉초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">광주송원초</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white border border-borderline text-sm font-semibold text-navy">진원초</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TUITION ==================== -->
+        <section class="py-16 sm:py-24 bg-white border-b border-borderline">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">ELEMENTARY TUITION</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mb-2">초등부 교습비 (월 기준)</h2>
+                    <p class="text-slatebody">광주광역시 서부교육지원청 신고 기준 · 등록번호 제6772호 · 기타경비 없음</p>
+                </div>
+                <div class="bg-navy text-white rounded-3xl p-6 sm:p-8 border border-white/10 shadow-xl divide-y divide-white/10">
+                    <div class="py-4 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base sm:text-lg font-bold text-white">초등수학 (A)</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-xs font-medium text-slate-300">주 390분</span>
+                        </div>
+                        <div class="text-lg sm:text-xl font-extrabold text-white tabular-nums">200,000<span class="text-xs sm:text-sm font-normal text-slate-400 ml-0.5">원</span></div>
+                    </div>
+                    <div class="py-4 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base sm:text-lg font-bold text-white">초등수학 (B)</span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/10 text-xs font-medium text-slate-300">주 300분</span>
+                        </div>
+                        <div class="text-lg sm:text-xl font-extrabold text-white tabular-nums">150,000<span class="text-xs sm:text-sm font-normal text-slate-400 ml-0.5">원</span></div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slatebody text-center mt-4">상담 문의 <a href="tel:070-7798-1239" class="font-bold text-navy underline underline-offset-4">070-7798-1239</a></p>
+            </div>
+        </section>
+
+        <!-- ==================== FAQ ==================== -->
+        <section class="py-16 sm:py-24 bg-ivory border-b border-borderline">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">FREQUENTLY ASKED QUESTIONS</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight mb-2">초등부 자주 묻는 질문</h2>
+                </div>
+
+                <div class="space-y-3" id="faq-accordion">
+                    <div class="accordion-item open bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="true">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>초등 수학에서 연산 속도보다 무엇이 중요한가요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">연산은 꾸준히 다듬어야 하지만, 초등 시기에는 정해진 시간에 앉아 스스로 시작하는 습관과 틀린 문제를 그냥 넘기지 않는 태도가 더 오래 갑니다. 런수학학원은 등원 직후 숙제·오답 점검으로 하루를 시작하고, 틀린 문제는 유사문제로 다시 풀게 하며, 12일 뒤 원문항으로 한 번 더 확인합니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>초등학생도 1:1 밀착 관리를 받을 수 있나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">네. 1:1 과외식 밀착반은 한 반 최대 정원 6명으로 운영하며, 전문 강사진이 학생 바로 옆에서 개인별 진도와 취약점을 세밀하게 지도합니다. 초등부도 입학 진단 후 학생의 성향과 학습 목표에 맞는 반과 시간표를 설계합니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>레고블록 시간표는 초등학생에게 어떻게 적용되나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">런수학학원의 레고블록 커스텀 시간표는 1시간 단위 모듈형입니다. 초등학생은 집중력에 맞춰 1시간씩 짧고 굵게 매일 몰입하거나, 다른 학원 스케줄과 겹치지 않도록 요일과 시간을 자유롭게 조합할 수 있습니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>유사문제 재풀이와 12일 복습은 어떻게 진행되나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">틀린 문제는 같은 개념과 난이도의 유사문제로 다시 풀어 개념을 확인합니다. 이후 12일이 지난 시점에 새 오답지가 인쇄될 때 이전 오답의 원문항을 함께 다시 풀어, 시간이 지나도 기억에 남았는지 확인합니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>수완지구 어떤 초등학교가 있나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">수완지구와 인근에는 수완초, 은빛초, 장덕초, 성덕초, 고실초, 신가초, 큰별초, 풍영초, 진만초, 선창초, 마지초, 목련초, 금구초, 운남초, 수문초, 신창초, 새별초, 광주용봉초, 광주송원초, 진원초 등이 있습니다. 런수학학원은 학교 일정과 다른 학원 스케줄에 맞춰 시간표를 조정합니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>초등부 교습비는 어떻게 되나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">광주광역시 서부교육지원청 신고 기준 월 초등수학 A(주 390분) 200,000원, 초등수학 B(주 300분) 150,000원이며 기타경비는 없습니다. 상담 문의는 <a href="tel:070-7798-1239" class="font-bold text-navy underline underline-offset-4">070-7798-1239</a>로 연락해 주세요.</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== OTHER PAGES ==================== -->
+        <section class="py-12 sm:py-16 bg-white border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-bold tracking-[0.18em] text-gold uppercase block mb-2">RUN MATH GUIDE</span>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-navy tracking-tight">다른 안내 페이지</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <a href="/middle/" class="flex items-center justify-between gap-3 bg-ivory hover:bg-gold-soft border border-borderline hover:border-gold/50 rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold mb-0.5">MIDDLE</div>
+                            <div class="font-extrabold text-navy">중등 수학 안내</div>
+                        </div>
+                        <span class="text-gold text-lg" aria-hidden="true">→</span>
+                    </a>
+                    <a href="/high/" class="flex items-center justify-between gap-3 bg-ivory hover:bg-gold-soft border border-borderline hover:border-gold/50 rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold mb-0.5">HIGH</div>
+                            <div class="font-extrabold text-navy">고등 수학 안내</div>
+                        </div>
+                        <span class="text-gold text-lg" aria-hidden="true">→</span>
+                    </a>
+                    <a href="/system/" class="flex items-center justify-between gap-3 bg-navy hover:bg-navy-slate border border-navy rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold-light mb-0.5">SYSTEM</div>
+                            <div class="font-extrabold text-white">오답·12일 복습 시스템</div>
+                        </div>
+                        <span class="text-gold-light text-lg" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FINAL CTA ==================== -->
+        <section class="bg-navy py-16 sm:py-20 relative overflow-hidden">
+            <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+            <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
+                <span class="text-xs font-bold tracking-[0.2em] text-gold-light uppercase block mb-3">CONSULTATION</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug mb-4">
+                    우리 아이의 초등 공부 습관,<br />어디서부터 잡을지 상담해 보세요.
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-xl mx-auto">입학 전 개별 진단으로 오답 유형과 학습 습관을 살펴보고, 가장 알맞은 시간표를 함께 설계합니다.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="tel:070-7798-1239" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-hover text-white font-semibold text-base px-8 py-4 rounded-xl shadow-lg transition-all">
+                        <span>전화 상담 070-7798-1239</span>
+                    </a>
+                    <a href="/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-base px-8 py-4 rounded-xl backdrop-blur-sm transition-all">
+                        <span>홈으로 가기</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-dark text-slate-400 py-10 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0 p-0.5">
+                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150" />
+                </div>
+                <div>
+                    <div class="text-white font-extrabold text-lg tracking-tight mb-1">
+                        런수학학원 <span class="text-xs font-semibold text-gold-light tracking-widest ml-1.5">RUN MATH ACADEMY</span>
+                    </div>
+                    <p class="text-sm text-slate-400">
+                        등록번호 제6772호 &nbsp;|&nbsp; 광주광역시 광산구 장신로147번길 6-2 301호 (수완지구) &nbsp;|&nbsp; 상담 문의: <a href="tel:070-7798-1239" class="text-slate-200 hover:text-white font-semibold">070-7798-1239</a>
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold transition-colors">홈으로</a>
+                <a href="https://naver.me/GNB5K5aI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/30 text-gold-light text-xs font-semibold transition-colors">네이버 지도 길찾기 ↗</a>
+                <div class="text-xs text-slate-500">© 2026 런수학학원. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var items = document.querySelectorAll('.accordion-item');
+            items.forEach(function (item) {
+                var trigger = item.querySelector('.accordion-trigger');
+                if (!trigger) return;
+                trigger.addEventListener('click', function () {
+                    var isOpen = item.classList.contains('open');
+                    items.forEach(function (other) {
+                        other.classList.remove('open');
+                        var t = other.querySelector('.accordion-trigger');
+                        if (t) t.setAttribute('aria-expanded', 'false');
+                    });
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

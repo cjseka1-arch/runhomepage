@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://runmath.kr/system/" />
+    <title>런수학 오답·12일 복습 시스템 | 수완지구 1:1 맞춤 수학학원</title>
+    <meta name="description" content="수완지구 1:1 맞춤 수학학원 런수학학원의 오답·12일 복습 시스템. 오답 사진 촬영 → 유사문제 자동 매칭 인쇄 → 12일 뒤 원문항 재확인 → 재도전 추적, 그리고 레고블록 1시간 단위 시간표와 월 1회 원장 직접 리포트까지 안내합니다.">
+    <meta name="keywords" content="런수학 오답 시스템, 12일 복습, 유사문제 자동 매칭, 오답 사진 촬영, 오답 완전 정복, 수완지구 수학학원, 수완지구 1:1 맞춤 수학학원, 런수학학원, 레고블록 시간표, 원장 직접 리포트, 재도전 추적">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://runmath.kr/system/">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="런수학학원 (RUN MATH ACADEMY)">
+    <meta property="og:title" content="런수학 오답·12일 복습 시스템 | 수완지구 1:1 맞춤 수학학원">
+    <meta property="og:description" content="오답 사진 촬영 → 유사문제 자동 매칭 인쇄 → 12일 뒤 원문항 재확인. 4단계 오답 완전 정복과 재도전 추적, 레고블록 1시간 단위 시간표, 월 1회 원장 직접 리포트.">
+    <meta property="og:image" content="https://runmath.kr/og_image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="런수학학원 수완지구 수업 현장">
+    <meta name="thumbnail" content="https://runmath.kr/og_square.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://runmath.kr/og_image.jpg">
+
+    <!-- Favicon (학원 공식 로고) -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Web Fonts: Pretendard & Noto Serif KR -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F1E36',
+                            slate: '#162A4A',
+                            dark: '#091324',
+                        },
+                        ivory: '#F8F9FB',
+                        slatebody: '#475569',
+                        charcoal: '#1E293B',
+                        borderline: '#E2E8F0',
+                        gold: {
+                            DEFAULT: '#B08D57',
+                            hover: '#997846',
+                            light: '#D4B98C',
+                            soft: '#F6F1E7',
+                        }
+                    },
+                    letterSpacing: {
+                        tighter: '-0.03em',
+                        tight: '-0.02em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            letter-spacing: -0.02em;
+            line-height: 1.7;
+            color: #475569;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+            font-variant-numeric: tabular-nums;
+        }
+        .hero-grid-bg {
+            background-color: #0F1E36;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 52px 52px;
+        }
+        .hero-glow {
+            background:
+                radial-gradient(circle at 82% 18%, rgba(176, 141, 87, 0.18) 0%, rgba(15, 30, 54, 0) 48%),
+                radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.06) 0%, rgba(15, 30, 54, 0) 45%);
+        }
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+
+    <!-- JSON-LD 1: BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://runmath.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "오답·12일 복습 시스템",
+          "item": "https://runmath.kr/system/"
+        }
+      ]
+    }
+    </script>
+
+    <!-- JSON-LD 2: FAQPage (Exact match with visible FAQ) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "런수학 오답 관리 시스템은 일반 오답노트와 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반 오답노트는 문제와 해설을 옮겨 적는 데 시간이 많이 들고 시험 전에 다시 보지 않게 되기 쉽습니다. 런수학 오답 관리 시스템은 ① 틀린 원인을 분리해 진단하고, ② 해설 없이 스스로 다시 푸는 백지 재풀이를 훈련하며, ③ 틀린 문제를 유사문제로 다시 풀고 12일 뒤 원문항으로 한 번 더 확인하고, ④ 데일리·월간 테스트로 시간이 지난 뒤에도 맞히는지 끝까지 검증합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "오답 사진 촬영과 유사문제 자동 인쇄는 어떻게 진행되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "학생이 틀린 문제를 촬영하면 문제와 정답이 오답 기록에 저장되고, 같은 개념과 난이도의 유사문제가 자동으로 매칭되어 오답지로 인쇄됩니다. 학생은 등원 시 인쇄된 오답지로 유사문제를 다시 풀게 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "12일 복습은 어떤 방식으로 확인하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "새 오답이 나와 오답지가 인쇄될 때 그 뒤편에 12일 전 오답의 원문항을 함께 붙여 다시 풀게 합니다. 유사문제로 익힌 개념이 시간이 지난 뒤에도 원문항 앞에서 유지되는지 확인하는 단계입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "같은 유사문항이 반복 출제되지는 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "재도전 추적으로 같은 학생에게 같은 유사문항이 중복 출제되지 않도록 관리합니다. 이미 풀어 본 유사문항은 피하고, 남은 취약 유형을 다시 점검하는 데 초점을 맞춥니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "레고블록 시간표와 원장 리포트도 포함되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 런수학학원은 1시간 단위 레고블록 커스텀 시간표로 학생의 일정과 집중력에 맞춰 수업을 조립하며, 전 수강생에게 월 1회 정기 테스트와 원장 직접 작성 학습 리포트를 제공합니다."
+          }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="antialiased selection:bg-navy selection:text-white break-keep">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="런수학학원 홈">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0">
+                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150 mix-blend-multiply" />
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[10px] font-bold tracking-[0.22em] text-gold uppercase leading-none">RUN MATH</span>
+                    <span class="text-base sm:text-xl font-extrabold text-navy tracking-tighter leading-tight mt-0.5">런수학학원</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="/" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-borderline text-navy text-xs sm:text-sm font-bold hover:bg-ivory transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
+                    <span>홈으로</span>
+                </a>
+                <a href="tel:070-7798-1239" class="inline-flex items-center gap-1.5 bg-navy hover:bg-navy-slate text-white text-xs sm:text-sm font-bold px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-sm transition-colors">
+                    <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                    <span>070-7798-1239</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO ==================== -->
+        <section class="relative hero-grid-bg pt-14 pb-16 sm:pt-20 sm:pb-20 overflow-hidden">
+            <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+            <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+                <nav class="text-xs sm:text-sm text-slate-400 mb-6" aria-label="현재 위치">
+                    <a href="/" class="hover:text-white transition-colors">홈</a>
+                    <span class="mx-2 text-slate-500" aria-hidden="true">›</span>
+                    <span class="text-slate-200">오답·12일 복습 시스템</span>
+                </nav>
+
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+                    <span class="text-xs sm:text-[13px] font-semibold tracking-wider text-slate-200">SYSTEM · 오답 완전 정복 · 12일 복습</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.25] tracking-tighter mb-5">
+                    틀린 문제를 다시 틀리지 않게,<br class="hidden sm:block" />
+                    <span class="font-serif text-gold-light">오답·12일 복습 시스템</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mb-8">
+                    오답 사진 촬영 → 유사문제 자동 매칭 인쇄 → 12일 뒤 원문항 재확인. 4단계 오답 완전 정복으로 같은 실수가 반복되지 않게 끝까지 추적합니다.
+                </p>
+
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 mb-12">
+                    <a href="tel:070-7798-1239" class="inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-hover text-white font-semibold text-base px-7 py-3.5 rounded-xl shadow-lg shadow-black/25 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                        <span>전화 상담 070-7798-1239</span>
+                    </a>
+                    <a href="/" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-ivory text-navy font-bold text-base px-7 py-3.5 rounded-xl shadow-md transition-all">
+                        <span>홈으로</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-8 border-t border-white/15">
+                    <div class="bg-white/[0.06] border border-gold/30 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">4단계</div>
+                        <div class="text-xs sm:text-sm text-slate-100 font-medium">오답 완전 정복 프로세스</div>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">자동 매칭</div>
+                        <div class="text-xs sm:text-sm text-slate-200 font-medium">오답 사진 → 유사문제 인쇄</div>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">12일</div>
+                        <div class="text-xs sm:text-sm text-slate-200 font-medium">뒤 원문항 재확인</div>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">재도전 추적</div>
+                        <div class="text-xs sm:text-sm text-slate-200 font-medium">같은 유사문항 중복 방지</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== LIMITS VS SOLUTION ==================== -->
+        <section class="py-16 sm:py-24 bg-white border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">WHY RUN MATH SYSTEM</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight leading-tight mb-3">
+                        기존 오답노트의 한계 <span class="text-gold font-serif mx-1">vs</span> 런수학 오답 관리 시스템
+                    </h2>
+                    <p class="text-slatebody text-base sm:text-lg">수학 성적이 오르지 않는 진짜 이유는 '문제를 덜 풀어서'가 아니라 틀렸던 문제를 또 틀리기 때문입니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                    <article class="bg-ivory rounded-3xl p-7 sm:p-9 border border-borderline">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-200/80 text-slate-700 text-xs font-bold mb-5">
+                            <span>기존 방식의 한계</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal mb-5">기존 오답노트가 성적으로 이어지지 않는 3가지 이유</h3>
+                        <div class="space-y-4">
+                            <div class="bg-white rounded-2xl p-4 border border-borderline/80">
+                                <div class="flex items-start gap-3.5">
+                                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-500 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+                                    <div>
+                                        <h4 class="font-bold text-charcoal text-base mb-1">필기 노동의 함정</h4>
+                                        <p class="text-sm text-slatebody leading-relaxed">문제와 도형을 베껴 쓰는 데 에너지를 다 써버려 정작 고민하는 시간이 줄어듭니다.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 border border-borderline/80">
+                                <div class="flex items-start gap-3.5">
+                                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-500 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+                                    <div>
+                                        <h4 class="font-bold text-charcoal text-base mb-1">해설지 베끼기 착각</h4>
+                                        <p class="text-sm text-slatebody leading-relaxed">해설을 옮겨 적으며 이해했다고 착각하지만, 시험장에서 첫 줄을 스스로 시작하지 못합니다.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-2xl p-4 border border-borderline/80">
+                                <div class="flex items-start gap-3.5">
+                                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-500 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+                                    <div>
+                                        <h4 class="font-bold text-charcoal text-base mb-1">전시용 노트의 한계</h4>
+                                        <p class="text-sm text-slatebody leading-relaxed">정성 들여 만들어만 놓고 시험 직전에는 펼쳐보지 않아 같은 유형을 또 틀립니다.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bg-navy text-white rounded-3xl p-7 sm:p-9 border border-navy-slate shadow-xl relative overflow-hidden">
+                        <div class="absolute -top-24 -right-24 w-64 h-64 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="relative">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold mb-5">
+                                <span>RUN MATH SOLUTION</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-5">런수학 오답 관리 시스템의 4가지 원칙</h3>
+                            <div class="space-y-4">
+                                <div class="bg-white/[0.06] rounded-2xl p-4 border border-white/10">
+                                    <div class="flex items-start gap-3.5">
+                                        <span class="w-7 h-7 rounded-lg bg-gold text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">01</span>
+                                        <div>
+                                            <h4 class="font-bold text-gold-light text-base mb-1">오답 원인 우선 진단</h4>
+                                            <p class="text-sm text-slate-200 leading-relaxed">개념 누락, 조건 오독, 계산 실수 중 틀린 진짜 원인을 먼저 분리합니다.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white/[0.06] rounded-2xl p-4 border border-white/10">
+                                    <div class="flex items-start gap-3.5">
+                                        <span class="w-7 h-7 rounded-lg bg-gold text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">02</span>
+                                        <div>
+                                            <h4 class="font-bold text-gold-light text-base mb-1">백지 자력 재풀이</h4>
+                                            <p class="text-sm text-slate-200 leading-relaxed">해설지에 의존하지 않고 처음부터 끝까지 스스로 식을 세워 답을 냅니다.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white/[0.06] rounded-2xl p-4 border border-white/10">
+                                    <div class="flex items-start gap-3.5">
+                                        <span class="w-7 h-7 rounded-lg bg-gold text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">03</span>
+                                        <div>
+                                            <h4 class="font-bold text-gold-light text-base mb-1">유사문제 재풀이 · 12일 복습</h4>
+                                            <p class="text-sm text-slate-200 leading-relaxed">틀린 문제는 유사문제로 다시 풀고, 12일 뒤 원문항으로 한 번 더 확인합니다.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-white/[0.06] rounded-2xl p-4 border border-white/10">
+                                    <div class="flex items-start gap-3.5">
+                                        <span class="w-7 h-7 rounded-lg bg-gold text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">04</span>
+                                        <div>
+                                            <h4 class="font-bold text-gold-light text-base mb-1">시간차 테스트 재검증</h4>
+                                            <p class="text-sm text-slate-200 leading-relaxed">데일리·월간 테스트로 시간이 지난 뒤에도 완벽히 맞히는지 끝까지 검증합니다.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4 STEP PROCESS ==================== -->
+        <section class="py-16 sm:py-24 bg-ivory border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">4-STEP ARCHITECTURE</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight leading-tight mb-3">런수학 4단계 오답 완전 정복 프로세스</h2>
+                    <p class="text-slatebody text-base sm:text-lg">구멍 포착부터 성적 정착까지, 순서대로 끝까지 갑니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <article class="bg-white rounded-2xl p-6 border border-borderline hover:border-gold/50 hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg bg-navy text-gold-light text-xs font-extrabold tracking-wider">STEP 01</span>
+                                <span class="text-xs font-bold text-gold">구멍 포착</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy leading-snug mb-2">등원 직후 1차 숙제·오답 즉각 점검</h3>
+                            <p class="text-sm text-slatebody leading-relaxed">학생이 등원하자마자 가장 첫 번째 순서로 숙제와 오답 상태를 확인해 막힌 문제를 방치하지 않고 즉시 포착합니다.</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-borderline text-xs font-semibold text-navy/80">→ 등원 첫 순서 100% 점검</div>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 border border-borderline hover:border-gold/50 hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg bg-navy text-gold-light text-xs font-extrabold tracking-wider">STEP 02</span>
+                                <span class="text-xs font-bold text-gold">사고 교정</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy leading-snug mb-2">오답 원인 정밀 진단 &amp; 트랙별 밀착 교정</h3>
+                            <p class="text-sm text-slatebody leading-relaxed">원장 직강반은 원장의 핵심 개념 직강에 이어 1:5 매칭 강사가 세부 오답 체크와 채점을 케어하고, 1:1 과외식 밀착반(최대 6명)은 전문 강사가 바로 옆에서 코칭합니다.</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-borderline text-xs font-semibold text-navy/80">→ 1:5 매칭 &amp; 최대 6명 1:1 교정</div>
+                    </article>
+                    <article class="bg-white rounded-2xl p-6 border border-borderline hover:border-gold/50 hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg bg-navy text-gold-light text-xs font-extrabold tracking-wider">STEP 03</span>
+                                <span class="text-xs font-bold text-gold">완전 내재화</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-navy leading-snug mb-2">백지 재풀이 · 유사문제 · 12일 뒤 원문항</h3>
+                            <p class="text-sm text-slatebody leading-relaxed">해설 없이 스스로 다시 풀고, 오답 사진을 찍어 자동 매칭된 유사문제로 한 번 더 연습합니다. 12일 뒤에는 원문항으로 다시 확인합니다.</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-borderline text-xs font-semibold text-navy/80">→ 유사문제 + 12일 복습</div>
+                    </article>
+                    <article class="bg-navy text-white rounded-2xl p-6 border border-navy-slate shadow-lg flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-lg bg-gold text-white text-xs font-extrabold tracking-wider">STEP 04</span>
+                                <span class="text-xs font-bold text-gold-light">성적 정착</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white leading-snug mb-2">데일리·월간 테스트 재검증 &amp; 원장 직접 리포트</h3>
+                            <p class="text-sm text-slate-200 leading-relaxed">고등부 원장반 매일 데일리 테스트와 전 수강생 월 1회 정기 테스트로 과거 오답 유형이 진짜 실력이 되었는지 검증하고, 원장이 직접 학습 리포트를 작성해 학부모님께 발송합니다.</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/15 text-xs font-semibold text-gold-light">→ 실전 재검증 + 학부모 리포트</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FLOW DETAIL ==================== -->
+        <section class="py-16 sm:py-24 bg-white border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">ONE PHOTO, FOUR STEPS</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight leading-tight mb-3">오답 사진 한 장으로 이어지는 흐름</h2>
+                    <p class="text-slatebody text-base sm:text-lg">학생이 찍은 오답 사진은 문제·정답 저장부터 유사문제 인쇄, 12일 뒤 재확인까지 이어집니다.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <article class="bg-ivory rounded-2xl p-6 sm:p-7 border border-borderline">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-navy text-gold-light font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
+                            <h3 class="text-lg font-extrabold text-navy">오답 사진 촬영</h3>
+                        </div>
+                        <p class="text-sm sm:text-[15px] text-slatebody leading-relaxed">학생이 틀린 문제를 오답 촬영 앱으로 찍으면 문제와 정답이 오답 기록에 저장됩니다. 문제집이나 시험지에 붙잡혀 오답을 미루지 않게 됩니다.</p>
+                    </article>
+                    <article class="bg-ivory rounded-2xl p-6 sm:p-7 border border-borderline">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-navy text-gold-light font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
+                            <h3 class="text-lg font-extrabold text-navy">유사문제 자동 매칭·인쇄</h3>
+                        </div>
+                        <p class="text-sm sm:text-[15px] text-slatebody leading-relaxed">같은 개념과 난이도의 유사문제가 자동으로 매칭되어 오답지로 인쇄됩니다. 학생은 등원 시 인쇄된 오답지로 유사문제를 다시 풀게 됩니다.</p>
+                    </article>
+                    <article class="bg-ivory rounded-2xl p-6 sm:p-7 border border-borderline">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-gold text-white font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
+                            <h3 class="text-lg font-extrabold text-navy">12일 뒤 원문항 재확인</h3>
+                        </div>
+                        <p class="text-sm sm:text-[15px] text-slatebody leading-relaxed">새 오답이 나와 오답지가 인쇄될 때 그 뒤편에 12일 전 오답의 원문항을 함께 붙여 다시 풀게 합니다. 유사문제로 익힌 개념이 시간이 지난 뒤에도 원문항 앞에서 유지되는지 확인합니다.</p>
+                    </article>
+                    <article class="bg-ivory rounded-2xl p-6 sm:p-7 border border-borderline">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 rounded-lg bg-navy text-gold-light font-extrabold text-xs flex items-center justify-center shrink-0">04</span>
+                            <h3 class="text-lg font-extrabold text-navy">재도전 추적</h3>
+                        </div>
+                        <p class="text-sm sm:text-[15px] text-slatebody leading-relaxed">같은 학생에게 같은 유사문항이 중복 출제되지 않도록 재도전 이력을 추적합니다. 이미 풀어 본 유사문항은 피하고, 남은 취약 유형을 다시 점검하는 데 초점을 맞춥니다.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TIMETABLE & REPORT ==================== -->
+        <section class="py-16 sm:py-24 bg-ivory border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <article class="bg-white rounded-3xl p-7 sm:p-9 border border-borderline shadow-sm">
+                        <span class="inline-block text-xs font-bold text-gold tracking-wider uppercase mb-2">CUSTOM TIMETABLE</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy mb-3">레고블록 1시간 단위 시간표</h2>
+                        <p class="text-slatebody text-[15px] sm:text-base leading-relaxed">
+                            획일화된 고정 시간표가 아니라 1시간 단위 모듈형으로 설계된 레고블록 커스텀 시간표를 운영합니다. 학생의 집중력과 다른 학원 스케줄에 맞춰 요일과 시간을 자유롭게 조합할 수 있으며, 1시간만 짧고 굵게 몰입해야 하는 학생의 스케줄도 소화합니다.
+                        </p>
+                    </article>
+                    <article class="bg-navy text-white rounded-3xl p-7 sm:p-9 border border-navy-slate shadow-xl relative overflow-hidden">
+                        <div class="absolute -top-24 -right-24 w-64 h-64 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="relative">
+                            <span class="inline-block text-xs font-bold text-gold-light tracking-wider uppercase mb-2">MONTHLY DIRECTOR REPORT</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">월 1회 원장 직접 학습 리포트</h2>
+                            <p class="text-slate-200 text-[15px] sm:text-base leading-relaxed">
+                                반에 상관없이 한 달에 한 번 원장이 직접 모든 학생의 정기 테스트 결과를 분석해 학습 리포트를 작성하고 학부모님께 발송합니다. 현재 성취도, 반복되는 오답 유형, 다음 달 보완 전략까지 한눈에 확인하실 수 있습니다.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FAQ ==================== -->
+        <section class="py-16 sm:py-24 bg-white border-b border-borderline">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">FREQUENTLY ASKED QUESTIONS</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight mb-2">시스템에 대해 자주 묻는 질문</h2>
+                </div>
+
+                <div class="space-y-3" id="faq-accordion">
+                    <div class="accordion-item open bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="true">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>런수학 오답 관리 시스템은 일반 오답노트와 무엇이 다른가요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">일반 오답노트는 문제와 해설을 옮겨 적는 데 시간이 많이 들고 시험 전에 다시 보지 않게 되기 쉽습니다. 런수학 오답 관리 시스템은 ① 틀린 원인을 분리해 진단하고, ② 해설 없이 스스로 다시 푸는 백지 재풀이를 훈련하며, ③ 틀린 문제를 유사문제로 다시 풀고 12일 뒤 원문항으로 한 번 더 확인하고, ④ 데일리·월간 테스트로 시간이 지난 뒤에도 맞히는지 끝까지 검증합니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>오답 사진 촬영과 유사문제 자동 인쇄는 어떻게 진행되나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">학생이 틀린 문제를 촬영하면 문제와 정답이 오답 기록에 저장되고, 같은 개념과 난이도의 유사문제가 자동으로 매칭되어 오답지로 인쇄됩니다. 학생은 등원 시 인쇄된 오답지로 유사문제를 다시 풀게 됩니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>12일 복습은 어떤 방식으로 확인하나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">새 오답이 나와 오답지가 인쇄될 때 그 뒤편에 12일 전 오답의 원문항을 함께 붙여 다시 풀게 합니다. 유사문제로 익힌 개념이 시간이 지난 뒤에도 원문항 앞에서 유지되는지 확인하는 단계입니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>같은 유사문항이 반복 출제되지는 않나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">재도전 추적으로 같은 학생에게 같은 유사문항이 중복 출제되지 않도록 관리합니다. 이미 풀어 본 유사문항은 피하고, 남은 취약 유형을 다시 점검하는 데 초점을 맞춥니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-ivory rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>레고블록 시간표와 원장 리포트도 포함되나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">네. 런수학학원은 1시간 단위 레고블록 커스텀 시간표로 학생의 일정과 집중력에 맞춰 수업을 조립하며, 전 수강생에게 월 1회 정기 테스트와 원장 직접 작성 학습 리포트를 제공합니다.</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== OTHER PAGES ==================== -->
+        <section class="py-12 sm:py-16 bg-white border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-bold tracking-[0.18em] text-gold uppercase block mb-2">RUN MATH GUIDE</span>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-navy tracking-tight">다른 안내 페이지</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <a href="/elementary/" class="flex items-center justify-between gap-3 bg-ivory hover:bg-gold-soft border border-borderline hover:border-gold/50 rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold mb-0.5">ELEMENTARY</div>
+                            <div class="font-extrabold text-navy">초등 수학 안내</div>
+                        </div>
+                        <span class="text-gold text-lg" aria-hidden="true">→</span>
+                    </a>
+                    <a href="/middle/" class="flex items-center justify-between gap-3 bg-ivory hover:bg-gold-soft border border-borderline hover:border-gold/50 rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold mb-0.5">MIDDLE</div>
+                            <div class="font-extrabold text-navy">중등 수학 안내</div>
+                        </div>
+                        <span class="text-gold text-lg" aria-hidden="true">→</span>
+                    </a>
+                    <a href="/high/" class="flex items-center justify-between gap-3 bg-ivory hover:bg-gold-soft border border-borderline hover:border-gold/50 rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold mb-0.5">HIGH</div>
+                            <div class="font-extrabold text-navy">고등 수학 안내</div>
+                        </div>
+                        <span class="text-gold text-lg" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FINAL CTA ==================== -->
+        <section class="bg-navy py-16 sm:py-20 relative overflow-hidden">
+            <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+            <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
+                <span class="text-xs font-bold tracking-[0.2em] text-gold-light uppercase block mb-3">DIAGNOSIS &amp; CONSULTATION</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug mb-4">
+                    우리 아이가 왜 같은 문제를 또 틀리는지,<br />런수학에서 정확하게 진단해 드립니다.
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-xl mx-auto">입학 전 개별 진단으로 오답 원인 분석부터 알맞은 Track과 레고블록 시간표까지 맞춤 설계해 드립니다.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="tel:070-7798-1239" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-hover text-white font-semibold text-base px-8 py-4 rounded-xl shadow-lg transition-all">
+                        <span>전화 상담 070-7798-1239</span>
+                    </a>
+                    <a href="/#factsheet" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-base px-8 py-4 rounded-xl backdrop-blur-sm transition-all">
+                        <span>교습비·학원정보 보기</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-dark text-slate-400 py-10 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0 p-0.5">
+                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150" />
+                </div>
+                <div>
+                    <div class="text-white font-extrabold text-lg tracking-tight mb-1">
+                        런수학학원 <span class="text-xs font-semibold text-gold-light tracking-widest ml-1.5">RUN MATH ACADEMY</span>
+                    </div>
+                    <p class="text-sm text-slate-400">
+                        등록번호 제6772호 &nbsp;|&nbsp; 광주광역시 광산구 장신로147번길 6-2 301호 (수완지구) &nbsp;|&nbsp; 상담 문의: <a href="tel:070-7798-1239" class="text-slate-200 hover:text-white font-semibold">070-7798-1239</a>
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold transition-colors">홈으로</a>
+                <a href="https://naver.me/GNB5K5aI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/30 text-gold-light text-xs font-semibold transition-colors">네이버 지도 길찾기 ↗</a>
+                <div class="text-xs text-slate-500">© 2026 런수학학원. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var items = document.querySelectorAll('.accordion-item');
+            items.forEach(function (item) {
+                var trigger = item.querySelector('.accordion-trigger');
+                if (!trigger) return;
+                trigger.addEventListener('click', function () {
+                    var isOpen = item.classList.contains('open');
+                    items.forEach(function (other) {
+                        other.classList.remove('open');
+                        var t = other.querySelector('.accordion-trigger');
+                        if (t) t.setAttribute('aria-expanded', 'false');
+                    });
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
