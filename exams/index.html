@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://runmath.kr/exams/" />
+    <title>학교별 기출 분석 | 수완지구 런수학학원 · 2026-2 기말 고등·중등</title>
+    <meta name="description" content="2026학년도 2학기 기말고사 광주진흥고(고1 공통수학2·고2 미적분Ⅰ), 비아고·운남고(고1 공통수학2), 운남중·신가중(중3 수학)의 문항 수·배점·출제 영역·서술형 감점·대비 방향을 원장이 정리했습니다. 원본 시험지와 학생 정보는 싣지 않았습니다.">
+    <meta name="keywords" content="수완지구 기출 분석, 광주진흥고 공통수학2, 광주진흥고 미적분, 비아고 공통수학2, 운남고 공통수학2, 운남중 수학, 신가중 수학, 2026 2학기 기말, 수완지구 수학학원, 런수학학원">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://runmath.kr/exams/">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="런수학학원 (RUN MATH ACADEMY)">
+    <meta property="og:title" content="학교별 기출 분석 | 수완지구 런수학학원 2026-2 기말">
+    <meta property="og:description" content="광주진흥고·비아고·운남고 고1 공통수학2, 광주진흥고 고2 미적분Ⅰ, 운남중·신가중 중3 수학. 배점과 출제 영역, 서술형 감점 포인트를 원장이 정리했습니다.">
+    <meta property="og:image" content="https://runmath.kr/og_image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="런수학학원 수완지구 수업 현장">
+    <meta name="thumbnail" content="https://runmath.kr/og_square.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://runmath.kr/og_image.jpg">
+
+    <!-- Favicon (학원 공식 로고) -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Web Fonts: Pretendard & Noto Serif KR -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F1E36',
+                            slate: '#162A4A',
+                            dark: '#091324',
+                        },
+                        ivory: '#F8F9FB',
+                        slatebody: '#475569',
+                        charcoal: '#1E293B',
+                        borderline: '#E2E8F0',
+                        gold: {
+                            DEFAULT: '#B08D57',
+                            hover: '#997846',
+                            light: '#D4B98C',
+                            soft: '#F6F1E7',
+                        }
+                    },
+                    letterSpacing: {
+                        tighter: '-0.03em',
+                        tight: '-0.02em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            letter-spacing: -0.02em;
+            line-height: 1.7;
+            color: #475569;
+            background-color: #FFFFFF;
+            overflow-x: hidden;
+            font-variant-numeric: tabular-nums;
+        }
+        .hero-grid-bg {
+            background-color: #0F1E36;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 52px 52px;
+        }
+        .hero-glow {
+            background:
+                radial-gradient(circle at 82% 18%, rgba(176, 141, 87, 0.18) 0%, rgba(15, 30, 54, 0) 48%),
+                radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.06) 0%, rgba(15, 30, 54, 0) 45%);
+        }
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .filter-tab {
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+    </style>
+
+    <!-- JSON-LD 1: BreadcrumbList -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "홈",
+      "item": "https://runmath.kr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "학교별 기출 분석",
+      "item": "https://runmath.kr/exams/"
+    }
+  ]
+}
+    </script>
+
+    <!-- JSON-LD 2: FAQPage (Exact match with visible FAQ) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "기출 분석에는 어떤 내용이 들어 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "각 시험의 문항 수와 문항 유형별 배점, 영역별 출제 비중, 서술형에서 감점되는 부분, 시험 전에 무엇을 해야 하는지입니다. 원본 시험지와 문제 원문, 학생 이름, 개별 성적은 넣지 않았습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 학교 시험을 정리했나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026학년도 2학기 기말고사 기준으로 고등은 광주진흥고 고1 공통수학2·고2 미적분Ⅰ, 비아고 고1 공통수학2, 운남고 고1 공통수학2이고, 중등은 운남중·신가중 중3 수학입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "다른 학교 기출 분석도 올라오나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네. 수완고·장덕고·성덕고·명진고·빛고을고·숭덕고 등 인근 학교 시험 분석도 순차 업데이트됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기출 분석은 어떻게 활용하면 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "배점이 큰 단원과 어려운 문항부터 우선순위를 잡고, 틀린 문항은 유사문제로 한 번 더 푼 뒤 12일 뒤 원문항으로 다시 확인하는 데 쓰시면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "원본 시험지나 문제는 볼 수 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "저작권 때문에 원본 시험지와 문제 원문, 정답은 올리지 않습니다. 상담하실 때 학생에게 필요한 학습 방향은 따로 안내해 드립니다."
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body class="antialiased selection:bg-navy selection:text-white break-keep">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderline">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="런수학학원 홈">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0">
+                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150 mix-blend-multiply" />
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-[10px] font-bold tracking-[0.22em] text-gold uppercase leading-none">RUN MATH</span>
+                    <span class="text-base sm:text-xl font-extrabold text-navy tracking-tighter leading-tight mt-0.5">런수학학원</span>
+                </div>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="/" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-borderline text-navy text-xs sm:text-sm font-bold hover:bg-ivory transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
+                    <span>홈으로</span>
+                </a>
+                <a href="tel:070-7798-1239" class="inline-flex items-center gap-1.5 bg-navy hover:bg-navy-slate text-white text-xs sm:text-sm font-bold px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl shadow-sm transition-colors">
+                    <svg class="w-4 h-4 text-gold-light shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                    <span>070-7798-1239</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO ==================== -->
+        <section class="relative hero-grid-bg pt-14 pb-14 sm:pt-20 sm:pb-16 overflow-hidden">
+            <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+            <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+                <nav class="text-xs sm:text-sm text-slate-400 mb-6" aria-label="현재 위치">
+                    <a href="/" class="hover:text-white transition-colors">홈</a>
+                    <span class="mx-2 text-slate-500" aria-hidden="true">›</span>
+                    <span class="text-slate-200">학교별 기출 분석</span>
+                </nav>
+
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+                    <span class="text-xs sm:text-[13px] font-semibold tracking-wider text-slate-200">2026학년도 2학기 기말 · 기출 분석</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-[1.25] tracking-tighter mb-5">
+                    학교별 기말고사,<br class="hidden sm:block" />
+                    <span class="font-serif text-gold-light">배점이 어디에 몰렸는지</span>부터 봅니다
+                </h1>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mb-8">
+                    광주진흥고·비아고·운남고 고1 공통수학2, 광주진흥고 고2 미적분Ⅰ, 운남중·신가중 중3 수학까지 여섯 시험입니다. 시험지를 펼쳐 놓고 문항 수와 배점, 서술형에서 깎이는 곳을 원장이 직접 정리했습니다. 원본 문제와 학생 이름, 개별 성적은 싣지 않았습니다.
+                </p>
+
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 mb-12">
+                    <a href="tel:070-7798-1239" class="inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-hover text-white font-semibold text-base px-7 py-3.5 rounded-xl shadow-lg shadow-black/25 transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                        <span>전화 상담 070-7798-1239</span>
+                    </a>
+                    <a href="#cards" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-ivory text-navy font-bold text-base px-7 py-3.5 rounded-xl shadow-md transition-all">
+                        <span>시험별 분석 보기</span>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-8 border-t border-white/15">
+                    <div class="bg-white/[0.06] border border-gold/30 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">6개 시험</div>
+                        <div class="text-xs sm:text-sm text-slate-100 font-medium">고등 4 · 중등 2</div>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">5개 학교</div>
+                        <div class="text-xs sm:text-sm text-slate-200 font-medium">고등 3개교 · 중등 2개교</div>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">12.1 ~ 12.8</div>
+                        <div class="text-xs sm:text-sm text-slate-200 font-medium">2026-2 기말 시행</div>
+                    </div>
+                    <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+                        <div class="text-xl sm:text-2xl font-extrabold text-gold-light tracking-tight mb-1">원문 미게재</div>
+                        <div class="text-xs sm:text-sm text-slate-200 font-medium">출제 영역·배점·대비만</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== COMPARE 1: 고1 공통수학2 ==================== -->
+        <section id="compare-high1" class="py-14 sm:py-20 bg-white border-b border-borderline">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-2">COMPARE 01 · 고1 공통수학2</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mb-3">고1 공통수학2, 세 학교 비교</h2>
+                <p class="text-slatebody text-base sm:text-lg leading-relaxed mb-7">
+                    같은 공통수학2 기말이라도 시험지 생김새가 다릅니다. 문항 수와 서술형 배점부터 비교해 보시면 어디에 시간을 써야 하는지 보입니다.
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-borderline">
+                    <table class="w-full min-w-[760px] text-left border-collapse">
+                        <thead>
+                            <tr class="bg-navy text-white text-xs sm:text-sm">
+                                <th scope="col" class="px-4 sm:px-5 py-3.5 font-bold whitespace-nowrap">학교 · 시행일</th>
+                                <th scope="col" class="px-4 sm:px-5 py-3.5 font-bold whitespace-nowrap">문항 수</th>
+                                <th scope="col" class="px-4 sm:px-5 py-3.5 font-bold whitespace-nowrap">문항 구성</th>
+                                <th scope="col" class="px-4 sm:px-5 py-3.5 font-bold">메모</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-borderline bg-white">
+                    <tr class="align-top">
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap">
+                            <div class="font-extrabold text-navy text-[15px] sm:text-base">광주진흥고</div>
+                            <div class="text-xs text-slatebody mt-0.5">2026.12.3 시행</div>
+                        </td>
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap font-extrabold text-navy tabular-nums">18문항</td>
+                        <td class="px-4 sm:px-5 py-4 text-sm text-charcoal leading-relaxed"><span class="font-semibold text-navy">객관식</span> 13문항 · 66점<br><span class="font-semibold text-navy">단답형</span> 3문항 · 17점<br><span class="font-semibold text-navy">서술형</span> 2문항 · 17점</td>
+                        <td class="px-4 sm:px-5 py-4 text-sm text-charcoal leading-relaxed">문항 수가 적은 대신 어려운 문항 3~4개에 배점이 몰려 있습니다. 그래프·합성·절댓값 해석에서만 67.2점입니다.</td>
+                    </tr>
+                    <tr class="align-top">
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap">
+                            <div class="font-extrabold text-navy text-[15px] sm:text-base">비아고</div>
+                            <div class="text-xs text-slatebody mt-0.5">2026.12.8 시행</div>
+                        </td>
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap font-extrabold text-navy tabular-nums">23문항</td>
+                        <td class="px-4 sm:px-5 py-4 text-sm text-charcoal leading-relaxed"><span class="font-semibold text-navy">선택형</span> 17문항 · 73점<br><span class="font-semibold text-navy">단답형</span> 5문항 · 23점<br><span class="font-semibold text-navy">서술형</span> 1문항 · 4점</td>
+                        <td class="px-4 sm:px-5 py-4 text-sm text-charcoal leading-relaxed">유리·무리함수에서만 44.8점입니다. 이 단원을 얼마나 잡았는지에 따라 점수가 갈리고, 그래프를 빨리 그려 넘어가는 연습이 먼저입니다.</td>
+                    </tr>
+                    <tr class="align-top">
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap">
+                            <div class="font-extrabold text-navy text-[15px] sm:text-base">운남고</div>
+                            <div class="text-xs text-slatebody mt-0.5">2026.12.8 시행</div>
+                        </td>
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap font-extrabold text-navy tabular-nums">27문항</td>
+                        <td class="px-4 sm:px-5 py-4 text-sm text-charcoal leading-relaxed"><span class="font-semibold text-navy">선택형</span> 23문항 · 80점<br><span class="font-semibold text-navy">서술형</span> 4문항 · 20점</td>
+                        <td class="px-4 sm:px-5 py-4 text-sm text-charcoal leading-relaxed">1~6번은 각 2.5점짜리 기본 문항입니다. 빨리 넘기고 21~23번 절댓값 실근 문항과 서술형 20점에 시간을 남겨야 합니다.</td>
+                    </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-slatebody mt-2 sm:hidden">표는 좌우로 밀어서 보실 수 있습니다.</p>
+            </div>
+        </section>
+
+        <!-- ==================== COMPARE 2: 중3 수학 ==================== -->
+        <section id="compare-middle3" class="py-14 sm:py-20 bg-ivory border-b border-borderline">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-2">COMPARE 02 · 중3 수학</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mb-3">중3 수학, 운남중과 신가중 (12월 1일 같은 날)</h2>
+                <p class="text-slatebody text-base sm:text-lg leading-relaxed mb-7">
+                    같은 날 시험을 봤지만 배점이 실린 단원이 다릅니다. 운남중은 원의 성질에, 신가중은 통계에 조금 더 실었습니다. 두 학교 모두 서술형 없이 25문항 전부 객관식입니다.
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-borderline bg-white">
+                    <table class="w-full min-w-[760px] text-left border-collapse">
+                        <thead>
+                            <tr class="bg-navy text-white text-xs sm:text-sm">
+                                <th scope="col" class="px-4 sm:px-5 py-3.5 font-bold whitespace-nowrap">학교 · 시행일</th>
+                                <th scope="col" class="px-4 sm:px-5 py-3.5 font-bold whitespace-nowrap">문항 수 · 유형</th>
+                                <th scope="col" class="px-4 sm:px-5 py-3.5 font-bold">영역 비중</th>
+                                <th scope="col" class="px-4 sm:px-5 py-3.5 font-bold whitespace-nowrap">5점 고난도</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-borderline">
+                    <tr class="align-top">
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap">
+                            <div class="font-extrabold text-navy text-[15px] sm:text-base">운남중</div>
+                            <div class="text-xs text-slatebody mt-0.5">2026.12.1 시행</div>
+                        </td>
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap">
+                            <div class="font-extrabold text-navy tabular-nums">25문항</div>
+                            <div class="text-xs text-slatebody mt-0.5">전량 객관식 · 서술형 없음</div>
+                        </td>
+                        <td class="px-4 sm:px-5 py-4 min-w-[200px]">
+                                <div class="flex items-center justify-between gap-2 text-xs sm:text-sm mb-0.5">
+                                    <span class="font-semibold text-navy">원의 성질 <span class="font-normal text-slatebody">15문항</span></span>
+                                    <span class="text-slatebody tabular-nums whitespace-nowrap">62점</span>
+                                </div>
+                                <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden mb-2">
+                                    <div class="h-full rounded-full bg-navy" style="width:62%"></div>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 text-xs sm:text-sm mb-0.5">
+                                    <span class="font-semibold text-navy">통계 <span class="font-normal text-slatebody">10문항</span></span>
+                                    <span class="text-slatebody tabular-nums whitespace-nowrap">38점</span>
+                                </div>
+                                <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden mb-2">
+                                    <div class="h-full rounded-full bg-navy" style="width:38%"></div>
+                                </div>
+                        </td>
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap text-sm font-semibold text-navy">7·22·23·24·25번</td>
+                    </tr>
+                    <tr class="align-top">
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap">
+                            <div class="font-extrabold text-navy text-[15px] sm:text-base">신가중</div>
+                            <div class="text-xs text-slatebody mt-0.5">2026.12.1 시행</div>
+                        </td>
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap">
+                            <div class="font-extrabold text-navy tabular-nums">25문항</div>
+                            <div class="text-xs text-slatebody mt-0.5">전량 객관식 · 서술형 없음</div>
+                        </td>
+                        <td class="px-4 sm:px-5 py-4 min-w-[200px]">
+                                <div class="flex items-center justify-between gap-2 text-xs sm:text-sm mb-0.5">
+                                    <span class="font-semibold text-navy">통계 <span class="font-normal text-slatebody">13문항</span></span>
+                                    <span class="text-slatebody tabular-nums whitespace-nowrap">51점</span>
+                                </div>
+                                <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden mb-2">
+                                    <div class="h-full rounded-full bg-navy" style="width:51%"></div>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 text-xs sm:text-sm mb-0.5">
+                                    <span class="font-semibold text-navy">원의 성질 <span class="font-normal text-slatebody">12문항</span></span>
+                                    <span class="text-slatebody tabular-nums whitespace-nowrap">49점</span>
+                                </div>
+                                <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden mb-2">
+                                    <div class="h-full rounded-full bg-navy" style="width:49%"></div>
+                                </div>
+                        </td>
+                        <td class="px-4 sm:px-5 py-4 whitespace-nowrap text-sm font-semibold text-navy">21·22·23·24·25번</td>
+                    </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6 space-y-4">
+                    <div class="bg-white border border-borderline rounded-2xl p-5 sm:p-6" style="border-left:3px solid #B08D57">
+                        <div class="text-xs font-bold text-gold mb-1">운남중 메모</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">운남중은 서술형 없이 25문항 전부 객관식입니다. 5점짜리 고난도가 다섯 개(7·22·23·24·25번)라 뒤쪽 번호에서 시간이 모자라지 않게 해야 합니다. 6번은 정답이 2개라 하나만 고르고 넘어간 학생이 꽤 있었을 유형이고, 21번은 tan 삼각비와 접선각이 섞인 문항입니다.</p>
+                    </div>
+                    <div class="bg-white border border-borderline rounded-2xl p-5 sm:p-6" style="border-left:3px solid #B08D57">
+                        <div class="text-xs font-bold text-gold mb-1">신가중 메모</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">신가중은 같은 날 본 운남중보다 통계 비중이 큽니다. 5점짜리 고난도는 21·22·23·24·25번 다섯 개이고, 22번은 중앙값 변화의 합을 묻는 학교 학습지 연계 문항입니다. 19번과 24번은 원과 닮음이 섞인 복합형이라 학교 학습지에서 나온 문항도 눈에 띄어서 프린트를 꼭 다시 보셔야 합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== DETAIL CARDS ==================== -->
+        <section id="cards" class="py-14 sm:py-20 bg-white border-b border-borderline">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-2">EXAM NOTES · 시험별 분석</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight mb-3">여섯 시험, 시험지별로 남긴 메모</h2>
+                <p class="text-slatebody text-base sm:text-lg leading-relaxed mb-6">
+                    문항 구성, 영역별 배점, 서술형에서 어디가 깎이는지, 그리고 시험 전에 무엇을 시켜야 하는지 적어 두었습니다.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-7" role="tablist" aria-label="학교 구분 필터">
+                    <button type="button" class="filter-tab px-4 py-2 rounded-xl text-sm font-bold border bg-navy border-navy text-white" data-filter="all" aria-pressed="true">전체 6</button>
+                    <button type="button" class="filter-tab px-4 py-2 rounded-xl text-sm font-bold border bg-white border-borderline text-navy hover:bg-ivory" data-filter="high" aria-pressed="false">고등 4</button>
+                    <button type="button" class="filter-tab px-4 py-2 rounded-xl text-sm font-bold border bg-white border-borderline text-navy hover:bg-ivory" data-filter="middle" aria-pressed="false">중등 2</button>
+                </div>
+
+                <div id="exam-list" class="space-y-5">
+            <article class="exam-card bg-white rounded-2xl border border-borderline p-6 sm:p-8" data-level="high">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-4 border-b border-borderline">
+                    <div>
+                        <div class="text-xs font-bold text-gold tracking-wide mb-1">고등 · 2026.12.4 시행</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">광주진흥고 고2 미적분Ⅰ 기말</h3>
+                    </div>
+                    <div class="text-sm text-slatebody">
+                        <span class="text-lg font-extrabold text-navy tabular-nums">18문항</span> / 100점
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-charcoal">
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">객관식</span> 13문항 · 65.0점</span>
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">단답형</span> 3문항 · 20.0점</span>
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">서술형</span> 2문항 · 15.0점</span>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    <div class="lg:col-span-2">
+                        <h4 class="text-xs font-bold tracking-[0.14em] text-slatebody mb-3">영역별 배점</h4>
+                        <div class="space-y-3">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">적분·정적분의 활용</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">8문항 · 44.0점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:44.0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">도함수의 활용·추론</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">6문항 · 36.0점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:36.0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">속도·가속도 응용</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">2문항 · 10.2점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:10.2%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">미분계수·곱의 미분</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">2문항 · 9.8점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:9.8%"></div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-3 space-y-4">
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">어려운 문항</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">단답형 2·3번은 각 7점입니다. 최댓값 함수의 미분가능성, 절댓값이 들어간 극값과 실근 개수를 묻는 문항이라 계산보다 경우 나누기가 승부처입니다.</p>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">서술형에서 깎이는 곳</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">서술형 1번(7점)은 증감표나 그래프를 반드시 그려야 합니다. 서술형 2번(8점)은 절댓값 정적분이라 구간을 나눈 과정이 없으면 점수가 빠집니다.</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 bg-ivory rounded-xl px-5 py-4 border border-borderline">
+                    <div class="text-xs font-bold text-navy mb-1">시험 전에 시킬 것</div>
+                    <p class="text-[15px] text-charcoal leading-relaxed">객관식 기본 적분 계산은 실수 없이 다 맞히고 들어가야 합니다. 절댓값·역함수·속도와 가속도가 섞인 유형은 백지에 다시 풀게 하고, 12일 뒤 원문항으로 한 번 더 확인하면 시험장에서 덜 흔들립니다.</p>
+                </div>
+            </article>
+            <article class="exam-card bg-white rounded-2xl border border-borderline p-6 sm:p-8" data-level="high">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-4 border-b border-borderline">
+                    <div>
+                        <div class="text-xs font-bold text-gold tracking-wide mb-1">고등 · 2026.12.3 시행</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">광주진흥고 고1 공통수학2 기말</h3>
+                    </div>
+                    <div class="text-sm text-slatebody">
+                        <span class="text-lg font-extrabold text-navy tabular-nums">18문항</span> / 100점
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-charcoal">
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">객관식</span> 13문항 · 66.0점</span>
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">단답형</span> 3문항 · 17.0점</span>
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">서술형</span> 2문항 · 17.0점</span>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    <div class="lg:col-span-2">
+                        <h4 class="text-xs font-bold tracking-[0.14em] text-slatebody mb-3">영역별 배점</h4>
+                        <div class="space-y-3">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">유리·무리함수·역함수</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">7문항 · 37.4점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:37.4%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">함수·합성함수·함수방정식</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">5문항 · 29.8점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:29.8%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">명제·진리집합·충분조건</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">4문항 · 22.6점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:22.6%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">절대부등식</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">2문항 · 10.2점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:10.2%"></div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-3 space-y-4">
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">어려운 문항</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">12번은 함수방정식으로 주기를 추론하는 문항(5.3점), 13번은 유리함수에 절댓값이 붙은 문항(5.4점)입니다. 단답형 2번(6점)은 역함수와 삼각형 넓이의 최솟값, 단답형 3번(6점)은 반원 위 점의 기울기 최댓값·최솟값을 묻습니다.</p>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">서술형에서 깎이는 곳</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">서술형 2번(9점)은 식만 맞으면 안 되고, 합성함수 그래프와 정의역 제한까지 다 적어야 감점이 없습니다. 식 세우기, 그래프, 정의역 제한 세 단계를 빠뜨리지 않게 봐 주세요.</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 bg-ivory rounded-xl px-5 py-4 border border-borderline">
+                    <div class="text-xs font-bold text-navy mb-1">시험 전에 시킬 것</div>
+                    <p class="text-[15px] text-charcoal leading-relaxed">명제와 산술·기하 기본 문항은 시간을 아껴 풀 수 있어야 합니다. 절댓값이 들어간 합성함수 그래프와 직선의 위치 관계는 백지에 다시 그려 보게 하세요.</p>
+                </div>
+            </article>
+            <article class="exam-card bg-white rounded-2xl border border-borderline p-6 sm:p-8" data-level="high">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-4 border-b border-borderline">
+                    <div>
+                        <div class="text-xs font-bold text-gold tracking-wide mb-1">고등 · 2026.12.8 시행</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">비아고 고1 공통수학2 기말</h3>
+                    </div>
+                    <div class="text-sm text-slatebody">
+                        <span class="text-lg font-extrabold text-navy tabular-nums">23문항</span> / 100점
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-charcoal">
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">선택형</span> 17문항 · 73.0점</span>
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">단답형</span> 5문항 · 23.0점</span>
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">서술형</span> 1문항 · 4.0점</span>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    <div class="lg:col-span-2">
+                        <h4 class="text-xs font-bold tracking-[0.14em] text-slatebody mb-3">영역별 배점</h4>
+                        <div class="space-y-3">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">유리·무리함수·역함수</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">10문항 · 44.8점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:44.8%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">함수·합성함수·개수</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">7문항 · 30.7점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:30.7%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">명제·진리집합·증명</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">4문항 · 16.5점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:16.5%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">절대부등식</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">2문항 · 8.0점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:8.0%"></div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-3 space-y-4">
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">어려운 문항</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">17번은 유리함수를 20번 합성해 주기를 찾는 문항(4.7점)입니다. 단답형 3번(5점)은 무리함수와 이차함수의 두 교점, 단답형 4번(5점)은 구간별 합성방정식, 단답형 5번(5점)은 정의역을 제한한 유리·무리함수의 교점을 묻습니다.</p>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">서술형에서 깎이는 곳</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">서술형은 6번 한 문항(4점)뿐이지만, 풀이 과정을 적지 않으면 0점입니다.</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 bg-ivory rounded-xl px-5 py-4 border border-borderline">
+                    <div class="text-xs font-bold text-navy mb-1">시험 전에 시킬 것</div>
+                    <p class="text-[15px] text-charcoal leading-relaxed">유리·무리함수 비중이 크니 y=x 대칭, 역함수 교점, 합성 주기성을 시간을 재면서 푸는 연습이 먼저입니다. 그래프를 손으로 빨리 그리는 연습도 같이 시키세요.</p>
+                </div>
+            </article>
+            <article class="exam-card bg-white rounded-2xl border border-borderline p-6 sm:p-8" data-level="high">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-4 border-b border-borderline">
+                    <div>
+                        <div class="text-xs font-bold text-gold tracking-wide mb-1">고등 · 2026.12.8 시행</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">운남고 고1 공통수학2 기말</h3>
+                    </div>
+                    <div class="text-sm text-slatebody">
+                        <span class="text-lg font-extrabold text-navy tabular-nums">27문항</span> / 100점
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-charcoal">
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">선택형</span> 23문항 · 80.0점</span>
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">서술형</span> 4문항 · 20.0점</span>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    <div class="lg:col-span-2">
+                        <h4 class="text-xs font-bold tracking-[0.14em] text-slatebody mb-3">영역별 배점</h4>
+                        <div class="space-y-3">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">유리·무리함수·역함수</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">12문항 · 46.6점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:46.6%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">함수·합성·개수 추론</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">8문항 · 29.5점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:29.5%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">명제·진리집합·증명</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">6문항 · 20.4점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:20.4%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">절대부등식</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">1문항 · 3.5점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:3.5%"></div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-3 space-y-4">
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">어려운 문항</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">21번은 함수 개수 추론(4.4점), 22·23번은 구간함수와 |f(x)|의 실근 개수(각 4.4점)입니다. 서술형 3번(6점)은 유리함수의 원점 대칭 사각형 넓이, 서술형 4번(6점)은 일대일대응과 역함수 추론입니다.</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 bg-ivory rounded-xl px-5 py-4 border border-borderline">
+                    <div class="text-xs font-bold text-navy mb-1">시험 전에 시킬 것</div>
+                    <p class="text-[15px] text-charcoal leading-relaxed">1~6번은 각 2.5점이라 빨리 넘기고, 21~23번과 서술형 20점에 시간을 남겨야 하는 시험입니다. 문항 수가 많으니 실제로 시간을 재서 풀어 보게 하세요.</p>
+                </div>
+            </article>
+            <article class="exam-card bg-white rounded-2xl border border-borderline p-6 sm:p-8" data-level="middle">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-4 border-b border-borderline">
+                    <div>
+                        <div class="text-xs font-bold text-gold tracking-wide mb-1">중등 · 2026.12.1 시행</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">운남중 중3 수학 기말</h3>
+                    </div>
+                    <div class="text-sm text-slatebody">
+                        <span class="text-lg font-extrabold text-navy tabular-nums">25문항</span> / 100점
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-charcoal">
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">전량 객관식</span> 25문항 · 100점</span>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    <div class="lg:col-span-2">
+                        <h4 class="text-xs font-bold tracking-[0.14em] text-slatebody mb-3">영역별 배점</h4>
+                        <div class="space-y-3">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">원의 성질 (원주각·접선·내접다각형)</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">15문항 · 62점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:62%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">통계 (대푯값·산포도·산점도)</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">10문항 · 38점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:38%"></div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-3 space-y-4">
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">5점 고난도</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">7·22·23·24·25번 다섯 개입니다. 7번은 오류 자료를 고친 뒤 표준편차, 22번은 호의 중점과 현의 교점이 만드는 각, 23번은 접선과 각의 이등분선, 24번은 두 원의 공통접선, 25번은 원주각과 활꼴 넓이입니다.</p>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">눈여겨볼 문항</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">6번은 정답이 2개라 하나만 고르고 넘어간 학생이 꽤 있었을 유형이고, 21번은 tan 삼각비와 접선각을 섞은 문항입니다.</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 bg-ivory rounded-xl px-5 py-4 border border-borderline">
+                    <div class="text-xs font-bold text-navy mb-1">시험 전에 시킬 것</div>
+                    <p class="text-[15px] text-charcoal leading-relaxed">통계 기본 식은 빠르고 정확하게 챙기고, 원주각·내접사각형·접선각이 겹친 그림은 반복해서 그려 보게 하세요.</p>
+                </div>
+            </article>
+            <article class="exam-card bg-white rounded-2xl border border-borderline p-6 sm:p-8" data-level="middle">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-4 border-b border-borderline">
+                    <div>
+                        <div class="text-xs font-bold text-gold tracking-wide mb-1">중등 · 2026.12.1 시행</div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-navy tracking-tight">신가중 중3 수학 기말</h3>
+                    </div>
+                    <div class="text-sm text-slatebody">
+                        <span class="text-lg font-extrabold text-navy tabular-nums">25문항</span> / 100점
+                    </div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-charcoal">
+                <span class="whitespace-nowrap"><span class="font-bold text-navy">전량 객관식</span> 25문항 · 100점</span>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 lg:grid-cols-5 gap-6">
+                    <div class="lg:col-span-2">
+                        <h4 class="text-xs font-bold tracking-[0.14em] text-slatebody mb-3">영역별 배점</h4>
+                        <div class="space-y-3">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">통계 (대푯값·산포도·산점도)</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">13문항 · 51점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:51%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-3 text-sm mb-1">
+                                <span class="font-semibold text-navy">원의 성질 (원주각·접선·닮음)</span>
+                                <span class="text-slatebody tabular-nums whitespace-nowrap">12문항 · 49점</span>
+                            </div>
+                            <div class="h-1.5 w-full rounded-full bg-ivory border border-borderline overflow-hidden">
+                                <div class="h-full rounded-full bg-navy" style="width:49%"></div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-3 space-y-4">
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">5점 고난도</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">21·22·23·24·25번 다섯 개입니다. 21번 표준편차 방정식, 22번 중앙값 변화의 합(학교 학습지 연계), 23번 두 접선과 호의 비, 24번 접선·평행선·닮음, 25번 반원 각도 추론입니다.</p>
+                    </div>
+                    <div class="border-l-2 border-gold pl-4">
+                        <div class="text-xs font-bold text-gold mb-1">눈여겨볼 문항</div>
+                        <p class="text-[15px] text-charcoal leading-relaxed">19번과 24번은 원과 닮음이 섞인 복합형이고, 학교 학습지에서 나온 문항이 눈에 띕니다. 프린트를 다시 보게 하세요.</p>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="mt-5 bg-ivory rounded-xl px-5 py-4 border border-borderline">
+                    <div class="text-xs font-bold text-navy mb-1">시험 전에 시킬 것</div>
+                    <p class="text-[15px] text-charcoal leading-relaxed">자료가 바뀔 때 중앙값과 분산이 어떻게 달라지는지 해석하는 연습을 시키고, 접선각과 닮음 비례식은 세트로 묶어 풀게 하세요.</p>
+                </div>
+            </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== UPDATE NOTICE ==================== -->
+        <section class="py-12 sm:py-16 bg-ivory border-b border-borderline">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <div class="bg-white border border-borderline rounded-2xl p-6 sm:p-8">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-navy mb-2">다음 분석은 이어서 올립니다</h2>
+                    <p class="text-charcoal text-[15px] sm:text-base leading-relaxed">수완고·장덕고·성덕고·명진고·빛고을고·숭덕고 등 인근 학교 시험 분석도 순차 업데이트됩니다.</p>
+                    <p class="text-sm text-slatebody mt-3 leading-relaxed">이 분석지는 출제 영역과 배점, 문항 유형, 대비 방향만 정리한 것입니다. 원본 시험지와 문제 원문, 정답, 학생 이름, 개별 성적은 게재하지 않습니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FAQ ==================== -->
+        <section class="py-14 sm:py-20 bg-white border-b border-borderline">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold tracking-[0.2em] text-gold uppercase block mb-3">FREQUENTLY ASKED QUESTIONS</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy tracking-tight mb-2">기출 분석에 대해 자주 묻는 질문</h2>
+                </div>
+
+                <div class="space-y-3" id="faq-accordion">
+                    <div class="accordion-item open bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="true">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>기출 분석에는 어떤 내용이 들어 있나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">각 시험의 문항 수와 문항 유형별 배점, 영역별 출제 비중, 서술형에서 감점되는 부분, 시험 전에 무엇을 해야 하는지입니다. 원본 시험지와 문제 원문, 학생 이름, 개별 성적은 넣지 않았습니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>어떤 학교 시험을 정리했나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">2026학년도 2학기 기말고사 기준으로 고등은 광주진흥고 고1 공통수학2·고2 미적분Ⅰ, 비아고 고1 공통수학2, 운남고 고1 공통수학2이고, 중등은 운남중·신가중 중3 수학입니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>다른 학교 기출 분석도 올라오나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">네. 수완고·장덕고·성덕고·명진고·빛고을고·숭덕고 등 인근 학교 시험 분석도 순차 업데이트됩니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>기출 분석은 어떻게 활용하면 되나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">배점이 큰 단원과 어려운 문항부터 우선순위를 잡고, 틀린 문항은 유사문제로 한 번 더 푼 뒤 12일 뒤 원문항으로 다시 확인하는 데 쓰시면 됩니다.</div></div></div>
+                    </div>
+
+                    <div class="accordion-item bg-white rounded-2xl border border-borderline overflow-hidden">
+                        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left font-bold text-navy text-base sm:text-lg" aria-expanded="false">
+                            <span class="flex items-start gap-3"><span class="text-gold font-extrabold">Q.</span><span>원본 시험지나 문제는 볼 수 없나요?</span></span>
+                            <svg class="accordion-icon w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                        </button>
+                        <div class="accordion-content"><div class="accordion-inner"><div class="px-5 sm:px-6 pb-6 pt-3 text-slatebody leading-relaxed text-[15px] sm:text-base border-t border-borderline/60">저작권 때문에 원본 시험지와 문제 원문, 정답은 올리지 않습니다. 상담하실 때 학생에게 필요한 학습 방향은 따로 안내해 드립니다.</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== OTHER PAGES ==================== -->
+        <section class="py-12 sm:py-16 bg-white border-b border-borderline">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="text-center mb-6">
+                    <span class="text-xs font-bold tracking-[0.18em] text-gold uppercase block mb-2">RUN MATH GUIDE</span>
+                    <h2 class="text-lg sm:text-2xl font-extrabold text-navy tracking-tight">다른 안내 페이지</h2>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <a href="/elementary/" class="flex items-center justify-between gap-3 bg-ivory hover:bg-gold-soft border border-borderline hover:border-gold/50 rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold mb-0.5">ELEMENTARY</div>
+                            <div class="font-extrabold text-navy">초등 수학 안내</div>
+                        </div>
+                        <span class="text-gold text-lg" aria-hidden="true">→</span>
+                    </a>
+                    <a href="/middle/" class="flex items-center justify-between gap-3 bg-ivory hover:bg-gold-soft border border-borderline hover:border-gold/50 rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold mb-0.5">MIDDLE</div>
+                            <div class="font-extrabold text-navy">중등 수학 안내</div>
+                        </div>
+                        <span class="text-gold text-lg" aria-hidden="true">→</span>
+                    </a>
+                    <a href="/high/" class="flex items-center justify-between gap-3 bg-ivory hover:bg-gold-soft border border-borderline hover:border-gold/50 rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold mb-0.5">HIGH</div>
+                            <div class="font-extrabold text-navy">고등 수학 안내</div>
+                        </div>
+                        <span class="text-gold text-lg" aria-hidden="true">→</span>
+                    </a>
+                    <a href="/system/" class="flex items-center justify-between gap-3 bg-navy hover:bg-navy-slate border border-navy rounded-2xl px-5 py-4 transition-colors">
+                        <div>
+                            <div class="text-xs font-bold text-gold-light mb-0.5">SYSTEM</div>
+                            <div class="font-extrabold text-white">오답·12일 복습 시스템</div>
+                        </div>
+                        <span class="text-gold-light text-lg" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FINAL CTA ==================== -->
+        <section class="bg-navy py-16 sm:py-20 relative overflow-hidden">
+            <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+            <div class="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
+                <span class="text-xs font-bold tracking-[0.2em] text-gold-light uppercase block mb-3">CONSULTATION</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-snug mb-4">
+                    학교 시험,<br />우리 아이 시험지 기준으로 상담해 보세요.
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-xl mx-auto">입학 전 개별 진단으로 단원별 취약점과 오답 유형을 살펴보고, 알맞은 Track과 시간표를 함께 설계합니다.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="tel:070-7798-1239" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-hover text-white font-semibold text-base px-8 py-4 rounded-xl shadow-lg transition-all">
+                        <span>전화 상담 070-7798-1239</span>
+                    </a>
+                    <a href="/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-semibold text-base px-8 py-4 rounded-xl backdrop-blur-sm transition-all">
+                        <span>홈으로 가기</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-dark text-slate-400 py-10 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl overflow-hidden bg-white flex items-center justify-center shrink-0 p-0.5">
+                    <img src="/logo.png" alt="런수학학원 로고" class="w-full h-full object-contain scale-150" />
+                </div>
+                <div>
+                    <div class="text-white font-extrabold text-lg tracking-tight mb-1">
+                        런수학학원 <span class="text-xs font-semibold text-gold-light tracking-widest ml-1.5">RUN MATH ACADEMY</span>
+                    </div>
+                    <p class="text-sm text-slate-400">
+                        등록번호 제6772호 &nbsp;|&nbsp; 광주광역시 광산구 장신로147번길 6-2 301호 (수완지구) &nbsp;|&nbsp; 상담 문의: <a href="tel:070-7798-1239" class="text-slate-200 hover:text-white font-semibold">070-7798-1239</a>
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-semibold transition-colors">홈으로</a>
+                <a href="https://naver.me/GNB5K5aI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-gold/30 text-gold-light text-xs font-semibold transition-colors">네이버 지도 길찾기 ↗</a>
+                <div class="text-xs text-slate-500">© 2026 런수학학원. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var items = document.querySelectorAll('.accordion-item');
+            items.forEach(function (item) {
+                var trigger = item.querySelector('.accordion-trigger');
+                if (!trigger) return;
+                trigger.addEventListener('click', function () {
+                    var isOpen = item.classList.contains('open');
+                    items.forEach(function (other) {
+                        other.classList.remove('open');
+                        var t = other.querySelector('.accordion-trigger');
+                        if (t) t.setAttribute('aria-expanded', 'false');
+                    });
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        trigger.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+        })();
+
+        (function () {
+            var tabs = document.querySelectorAll('.filter-tab');
+            var cards = document.querySelectorAll('.exam-card');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var filter = tab.getAttribute('data-filter');
+                    tabs.forEach(function (t) {
+                        var active = (t === tab);
+                        t.classList.toggle('bg-navy', active);
+                        t.classList.toggle('border-navy', active);
+                        t.classList.toggle('text-white', active);
+                        t.classList.toggle('bg-white', !active);
+                        t.classList.toggle('border-borderline', !active);
+                        t.classList.toggle('text-navy', !active);
+                        t.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    });
+                    cards.forEach(function (card) {
+                        var level = card.getAttribute('data-level');
+                        var show = (filter === 'all' || filter === level);
+                        card.classList.toggle('hidden', !show);
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
