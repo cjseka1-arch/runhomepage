@@ -1727,6 +1727,15 @@
                     </div>
 
                     <div>
+                        <label for="consult-code" class="block text-sm font-bold text-navy mb-1.5">인증번호 <span class="text-gold">*</span></label>
+                        <div class="flex items-stretch gap-2">
+                            <input id="consult-code" name="code" type="text" inputmode="numeric" required maxlength="6" autocomplete="one-time-code" placeholder="6자리 숫자" aria-describedby="consult-code-msg" class="min-w-0 flex-1 rounded-xl border border-borderline bg-ivory px-3.5 py-3 text-sm text-navy font-medium placeholder:text-slate-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20">
+                            <button type="button" id="consult-code-btn" class="shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 rounded-xl border border-navy text-navy bg-white hover:bg-ivory disabled:opacity-50 disabled:cursor-not-allowed px-3.5 py-3 text-sm font-bold transition-colors">인증번호 받기</button>
+                        </div>
+                        <p id="consult-code-msg" role="status" aria-live="polite" class="text-xs text-slate-400 mt-1">연락처 입력 후 인증번호를 받아 5분 안에 입력해 주세요.</p>
+                    </div>
+
+                    <div>
                         <label for="consult-time" class="block text-sm font-bold text-navy mb-1.5">통화 편한 시간 <span class="text-gold">*</span></label>
                         <select id="consult-time" name="preferredTime" required class="w-full rounded-xl border border-borderline bg-ivory px-3.5 py-3 text-sm text-navy font-medium focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20">
                             <option value="">통화 편한 시간을 선택해 주세요</option>
@@ -2389,10 +2398,49 @@
             const consultTime = document.getElementById('consult-time');
             const consultTimeCustom = document.getElementById('consult-time-custom');
             const consultPhone = document.getElementById('consult-phone');
+            const consultCode = document.getElementById('consult-code');
+            const consultCodeBtn = document.getElementById('consult-code-btn');
+            const consultCodeMsg = document.getElementById('consult-code-msg');
+            let consultCodeTimer = null;
+            let consultCodeRemain = 0;
             let consultLastFocus = null;
 
             const hideConsultError = () => { if (consultError) consultError.classList.add('hidden'); };
             const showConsultError = (msg) => { if (!consultError) return; consultError.textContent = msg; consultError.classList.remove('hidden'); };
+            const setConsultCodeMsg = (msg, kind) => {
+                if (!consultCodeMsg) return;
+                consultCodeMsg.textContent = msg || '';
+                consultCodeMsg.className = 'text-xs mt-1 ' + (kind === 'ok' ? 'text-emerald-600 font-semibold' : kind === 'err' ? 'text-red-600 font-semibold' : 'text-slate-400');
+            };
+            const stopConsultCodeTimer = () => {
+                if (consultCodeTimer) { clearInterval(consultCodeTimer); consultCodeTimer = null; }
+                consultCodeRemain = 0;
+            };
+            const resetConsultCodeUi = () => {
+                stopConsultCodeTimer();
+                if (consultCodeBtn) { consultCodeBtn.disabled = false; consultCodeBtn.textContent = '인증번호 받기'; }
+                if (consultCode) consultCode.value = '';
+                setConsultCodeMsg('연락처 입력 후 인증번호를 받아 5분 안에 입력해 주세요.', '');
+            };
+            const startConsultCodeCountdown = (ttl) => {
+                stopConsultCodeTimer();
+                consultCodeRemain = Math.max(1, Math.floor(Number(ttl) || 300));
+                const render = () => {
+                    if (!consultCodeBtn) return;
+                    if (consultCodeRemain <= 0) {
+                        stopConsultCodeTimer();
+                        consultCodeBtn.disabled = false;
+                        consultCodeBtn.textContent = '인증번호 받기';
+                        return;
+                    }
+                    const mm = String(Math.floor(consultCodeRemain / 60)).padStart(2, '0');
+                    const ss = String(consultCodeRemain % 60).padStart(2, '0');
+                    consultCodeBtn.disabled = true;
+                    consultCodeBtn.textContent = '다시 받기 (' + mm + ':' + ss + ')';
+                };
+                render();
+                consultCodeTimer = setInterval(() => { consultCodeRemain -= 1; render(); }, 1000);
+            };
             const closeConsult = () => {
                 if (!consultModal) return;
                 consultModal.classList.add('hidden');
@@ -2435,6 +2483,51 @@
                 hideConsultError();
             });
             const validConsultPhone = (d) => /^(01[016789]\d{7,8}|0\d{8,10})$/.test(d);
+            if (consultCode) consultCode.addEventListener('input', () => {
+                consultCode.value = consultCode.value.replace(/[^0-9]/g, '').slice(0, 6);
+                hideConsultError();
+            });
+            if (consultCodeBtn) consultCodeBtn.addEventListener('click', async () => {
+                if (consultCodeBtn.disabled) return;
+                hideConsultError();
+                const digits0 = consultPhone ? consultPhone.value.replace(/[^0-9]/g, '') : '';
+                const websiteEl0 = document.getElementById('consult-website');
+                const website0 = websiteEl0 ? websiteEl0.value : '';
+                if (!validConsultPhone(digits0)) {
+                    showConsultError('연락처를 정확히 입력해 주세요. (010 포함 10~11자리 숫자)');
+                    if (consultPhone) consultPhone.focus();
+                    return;
+                }
+                const prevLabel = consultCodeBtn.textContent;
+                consultCodeBtn.disabled = true;
+                consultCodeBtn.textContent = '발송 중...';
+                setConsultCodeMsg('', '');
+                try {
+                    const res0 = await fetch(consultApi, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'consultSendCode', phone: digits0, website: website0 }),
+                        redirect: 'follow'
+                    });
+                    const text0 = await res0.text();
+                    let data0 = null;
+                    try { data0 = JSON.parse(text0); } catch (parseErr0) { data0 = null; }
+                    if (!res0.ok || !data0) throw new Error('bad response');
+                    if (!data0.ok) {
+                        consultCodeBtn.disabled = false;
+                        consultCodeBtn.textContent = prevLabel || '인증번호 받기';
+                        setConsultCodeMsg(data0.message || '인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err');
+                        return;
+                    }
+                    setConsultCodeMsg('인증번호를 보냈어요. 5분 안에 입력해 주세요.', 'ok');
+                    startConsultCodeCountdown(data0.ttl || 300);
+                    if (consultCode) consultCode.focus();
+                } catch (err0) {
+                    consultCodeBtn.disabled = false;
+                    consultCodeBtn.textContent = prevLabel || '인증번호 받기';
+                    setConsultCodeMsg('인증번호를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.', 'err');
+                }
+            });
             if (consultForm) consultForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 hideConsultError();
@@ -2445,6 +2538,8 @@
                 const grade = gradeEl ? gradeEl.value.trim() : '';
                 const school = schoolEl ? schoolEl.value.trim() : '';
                 const digits = consultPhone ? consultPhone.value.replace(/[^0-9]/g, '') : '';
+                const codeEl = document.getElementById('consult-code');
+                const codeDigits = codeEl ? codeEl.value.replace(/[^0-9]/g, '') : '';
                 const timeChoice = consultTime ? consultTime.value : '';
                 const timeCustom = consultTimeCustom ? consultTimeCustom.value.trim() : '';
                 const preferredTime = timeChoice === '__custom' ? timeCustom : timeChoice;
@@ -2453,6 +2548,7 @@
 
                 if (!grade) return showConsultError('학년을 선택해 주세요.');
                 if (!validConsultPhone(digits)) return showConsultError('연락처를 정확히 입력해 주세요. (010 포함 10~11자리 숫자)');
+                if (codeDigits.length !== 6) return showConsultError('인증번호 6자리를 입력해 주세요.');
                 if (!preferredTime) return showConsultError(timeChoice === '__custom' ? '통화 편한 시간을 직접 입력해 주세요.' : '통화 편한 시간을 선택해 주세요.');
                 if (!consent) return showConsultError('개인정보 수집·이용에 동의해 주세요.');
 
@@ -2467,6 +2563,7 @@
                             grade: grade,
                             school: school,
                             phone: digits,
+                            code: codeDigits,
                             preferredTime: preferredTime,
                             consent: true,
                             website: website
@@ -2482,6 +2579,7 @@
                         return;
                     }
                     consultForm.reset();
+                    resetConsultCodeUi();
                     if (consultTimeCustom) consultTimeCustom.classList.add('hidden');
                     consultForm.classList.add('hidden');
                     if (consultSuccess) consultSuccess.classList.remove('hidden');
