@@ -341,13 +341,40 @@ async function getReviewTargets(studentId) {
   return targets;
 }
 
+// [최근 일반 인쇄] 인쇄기록 시트에서 그 학생(이름+등원번호)의 '일반' 인쇄만 최신순
+//  (Apps Script 경로가 없을 때의 읽기 전용 대체. 운영은 doPost의 getRecentNormalPrints를 씁니다.)
+async function getRecentNormalPrints(userName, studentId) {
+  let data;
+  try { data = await getSheet('인쇄기록'); } catch (e) { return { latest: null, items: [] }; }
+  if (!data || data.length < 2) return { latest: null, items: [] };
+  const wantName = stripWs(userName);
+  const wantId = stripWs(studentId).replace(/^0+(?=\d)/, '');
+  if (!wantName && !wantId) return { latest: null, items: [] };
+  const out = [];
+  for (let i = 1; i < data.length; i++) {
+    const r = data[i];
+    if (String(cell(r, 5)).trim() !== '일반') continue;
+    if (wantName && stripWs(cell(r, 1)) !== wantName) continue;
+    const sid = stripWs(cell(r, 2)).replace(/^0+(?=\d)/, '');
+    if (wantId && sid !== wantId) continue;
+    const rawDate = String(cell(r, 0)).trim();
+    let ts = 0;
+    const m = rawDate.match(/^(\d{4})[.\-\/]\s*(\d{1,2})[.\-\/]\s*(\d{1,2})(?:[ T]+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+    if (m) ts = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] || 0), Number(m[5] || 0), Number(m[6] || 0));
+    out.push({ ts, row: i + 1, date: rawDate, title: cell(r, 3), videoId: cell(r, 4) });
+  }
+  out.sort((a, b) => (b.ts - a.ts) || (b.row - a.row));
+  const items = out.slice(0, 10).map((x) => ({ date: x.date, title: x.title, videoId: x.videoId }));
+  return { latest: items.length ? items[0] : null, items };
+}
+
 // =====================================================================
 // 함수 표
 // =====================================================================
-const READ_FNS = ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets', 'getRecentWatched'];
+const READ_FNS = ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets', 'getRecentWatched', 'getRecentNormalPrints'];
 const WRITE_FNS = ['markAsWatched', 'requestPrintToFolder', 'requestQuestionToPC', 'setReviewCompletelySolved'];
 
-const LEGACY_READ = { tryLogin, getGroupedVideoList, getStatsData, getReviewTargets, getRecentWatched };
+const LEGACY_READ = { tryLogin, getGroupedVideoList, getStatsData, getReviewTargets, getRecentWatched, getRecentNormalPrints };
 
 // 같은 인자로 짧은 시간 안에 다시 부르면 Apps Script 를 다시 부르지 않습니다.
 const resultCache = new Map();

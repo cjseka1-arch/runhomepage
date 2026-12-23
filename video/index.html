@@ -570,6 +570,26 @@
       .btn-blue{background:transparent;border:1px solid rgba(255,45,70,.55);color:#ff8a96;border-radius:5px;padding:9px 18px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;}
       .btn-blue:hover{background:rgba(255,45,70,.1);}
 
+      /* 최근 일반 인쇄 (작은 한 줄 카드) — 5일차·12일차 복습 인쇄는 표시하지 않음 */
+      .rprint{background:var(--v3-card);border:1px solid #2B241C;border-radius:6px;overflow:hidden;}
+      .rprint-main{display:flex;align-items:center;gap:10px;width:100%;padding:12px 18px;background:transparent;border:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer;}
+      .rprint-main:hover{background:#191510;}
+      .rprint-main.flat{cursor:default;}
+      .rprint-main.flat:hover{background:transparent;}
+      .rprint-ico{font-size:14px;line-height:1;flex:none;}
+      .rprint-label{font-size:12.5px;font-weight:700;color:var(--v3-gold);letter-spacing:-.2px;white-space:nowrap;flex:none;}
+      .rprint-latest{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:#EFEAE2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+      .rprint-latest.empty{color:var(--v3-dim);font-weight:500;}
+      .rprint-date{font-size:12px;color:var(--v3-muted);white-space:nowrap;flex:none;font-variant-numeric:tabular-nums;}
+      .rprint-caret{font-size:11px;color:var(--v3-dim);flex:none;transition:transform .15s ease;display:inline-block;}
+      .rprint.open .rprint-caret{transform:rotate(180deg);}
+      .rprint-list{border-top:1px solid var(--v3-line2);display:none;}
+      .rprint.open .rprint-list{display:block;}
+      .rprint-item{display:flex;align-items:baseline;gap:12px;padding:10px 18px;border-bottom:1px solid var(--v3-line2);}
+      .rprint-item:last-child{border-bottom:0;}
+      .rprint-item .d{font-size:11.5px;color:var(--v3-muted);white-space:nowrap;flex:none;font-variant-numeric:tabular-nums;}
+      .rprint-item .t{font-size:13px;color:#E7E1D8;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
       .stats{padding:20px 22px;display:flex;flex-direction:column;gap:14px;}
       .stats-h{font-size:15px;font-weight:700;color:#dfe6f4;}
       .stats .ring{width:168px;height:168px;background:conic-gradient(var(--v3-blue) 0 0%, #1b2436 0 100%);align-self:center;margin:4px 0 2px;box-shadow:none;}
@@ -822,6 +842,17 @@
               <div id="review-list" class="rlist"></div>
             </div>
 
+            <div id="recent-print" class="rprint" aria-live="polite">
+              <button type="button" class="rprint-main flat" id="rprint-toggle" onclick="togglePrintLog()" aria-expanded="false" aria-controls="rprint-list">
+                <span class="rprint-ico" aria-hidden="true">🖨️</span>
+                <span class="rprint-label">최근 일반 인쇄</span>
+                <span class="rprint-latest empty" id="rprint-latest">확인 중...</span>
+                <span class="rprint-date" id="rprint-date"></span>
+                <span class="rprint-caret" id="rprint-caret" aria-hidden="true" style="visibility:hidden">▾</span>
+              </button>
+              <div class="rprint-list" id="rprint-list"></div>
+            </div>
+
             <div class="dash-mid" id="dash-mid">
               <div class="card cont" id="continue-card">
                 <div class="cont-h" id="continue-h">이어서 듣기</div>
@@ -973,7 +1004,7 @@
         withSuccessHandler: function (h) { succ = h; return run; },
         withFailureHandler: function (h) { fail = h; return run; }
       };
-      ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets', 'getRecentWatched',
+      ['tryLogin', 'getGroupedVideoList', 'getStatsData', 'getReviewTargets', 'getRecentWatched', 'getRecentNormalPrints',
        'markAsWatched', 'requestPrintToFolder', 'requestQuestionToPC', 'setReviewCompletelySolved'
       ].forEach(function (fn) {
         run[fn] = function () { invoke(fn, Array.prototype.slice.call(arguments)); };
@@ -1013,6 +1044,7 @@
         /* 인쇄 확인 창에서 아니요/네, 인쇄를 누르면 바로 재생 — 플레이어 준비 전 클릭은 onReady 직후 재생 */
         var autoPlayAfterPrint = false; var isPlayerReady = false;
         let reviewItems = []; let categoryNames = [];
+        let recentPrints = null; let recentPrintsOpen = false;
 
         /* 로그인 유지 저장 키 */
         const LOGIN_KEY = 'runmath_video_login';
@@ -1107,7 +1139,7 @@
             } catch (e) {}
           }
 
-          loadData(); loadRecent(); checkReviews(); loadStats();
+          loadData(); loadRecent(); loadRecentPrints(); checkReviews(); loadStats();
           showSection('dashboard-section');
           hideSplash();
         }
@@ -1134,6 +1166,13 @@
           var dn = document.getElementById('user-display-name'); if (dn) dn.innerText = '';
           var rc = document.getElementById('ring-count'); if (rc) rc.innerText = '0';
           var st = document.getElementById('main-stats-text'); if (st) st.innerText = '';
+          recentPrints = null; recentPrintsOpen = false;
+          var rpbox = document.getElementById('recent-print'); if (rpbox) rpbox.classList.remove('open');
+          var rpbtn = document.getElementById('rprint-toggle'); if (rpbtn) { rpbtn.setAttribute('aria-expanded', 'false'); rpbtn.classList.add('flat'); }
+          var rpl = document.getElementById('rprint-latest'); if (rpl) { rpl.textContent = ''; rpl.classList.add('empty'); }
+          var rpd = document.getElementById('rprint-date'); if (rpd) rpd.textContent = '';
+          var rplist = document.getElementById('rprint-list'); if (rplist) rplist.innerHTML = '';
+          var rpcar = document.getElementById('rprint-caret'); if (rpcar) rpcar.style.visibility = 'hidden';
         }
 
         function doLogout() {
@@ -1663,6 +1702,76 @@
               buildContinueCard();
             })
             .getRecentWatched(currentStudentId);
+        }
+
+        /* 최근 일반 인쇄 — 인쇄기록 시트에서 이 학생의 '일반' 인쇄만(5일차·12일차 복습 제외) */
+        function loadRecentPrints() {
+          var seq = sessionSeq;
+          var rpl = document.getElementById('rprint-latest');
+          if (rpl) { rpl.textContent = '확인 중...'; rpl.classList.add('empty'); }
+          google.script.run
+            .withSuccessHandler(function(res) {
+              if (seq !== sessionSeq) return;
+              renderRecentPrints(res || {});
+            })
+            .withFailureHandler(function() {
+              if (seq !== sessionSeq) return;
+              renderRecentPrints({ latest: null, items: [] });
+            })
+            .getRecentNormalPrints(currentUser, currentStudentId);
+        }
+
+        function fmtPrintDate(s) {
+          var m = String(s || '').match(/^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})(?:[ T]+(\d{1,2}):(\d{1,2}))?/);
+          if (!m) return String(s || '');
+          function p(n) { return (String(n).length < 2 ? '0' + n : String(n)); }
+          return p(m[2]) + '/' + p(m[3]) + (m[4] !== undefined ? ' ' + p(m[4]) + ':' + p(m[5]) : '');
+        }
+
+        function renderRecentPrints(res) {
+          recentPrints = res || {};
+          var items = (recentPrints && recentPrints.items) ? recentPrints.items : [];
+          var latest = (recentPrints && recentPrints.latest) ? recentPrints.latest : (items.length ? items[0] : null);
+          recentPrintsOpen = false;
+          var box = document.getElementById('recent-print');
+          var btn = document.getElementById('rprint-toggle');
+          var elTitle = document.getElementById('rprint-latest');
+          var elDate = document.getElementById('rprint-date');
+          var list = document.getElementById('rprint-list');
+          var caret = document.getElementById('rprint-caret');
+          if (box) box.classList.remove('open');
+          if (btn) {
+            btn.setAttribute('aria-expanded', 'false');
+            if (items.length > 1) btn.classList.remove('flat'); else btn.classList.add('flat');
+          }
+          if (list) list.innerHTML = '';
+          if (caret) caret.style.visibility = items.length > 1 ? 'visible' : 'hidden';
+          if (!latest) {
+            if (elTitle) { elTitle.textContent = '아직 일반 인쇄 기록이 없어요'; elTitle.classList.add('empty'); }
+            if (elDate) elDate.textContent = '';
+            return;
+          }
+          if (elTitle) { elTitle.textContent = String(latest.title || '강의'); elTitle.classList.remove('empty'); }
+          if (elDate) elDate.textContent = fmtPrintDate(latest.date);
+          if (list) {
+            items.forEach(function(it) {
+              var row = document.createElement('div');
+              row.className = 'rprint-item';
+              var d = document.createElement('span'); d.className = 'd'; d.textContent = fmtPrintDate(it.date);
+              var t = document.createElement('span'); t.className = 't'; t.textContent = String(it.title || '강의');
+              row.appendChild(d); row.appendChild(t); list.appendChild(row);
+            });
+          }
+        }
+
+        function togglePrintLog() {
+          var box = document.getElementById('recent-print');
+          var btn = document.getElementById('rprint-toggle');
+          var items = (recentPrints && recentPrints.items) ? recentPrints.items : [];
+          if (!box || items.length <= 1) return;
+          recentPrintsOpen = !recentPrintsOpen;
+          box.classList.toggle('open', recentPrintsOpen);
+          if (btn) btn.setAttribute('aria-expanded', recentPrintsOpen ? 'true' : 'false');
         }
 
         function loadStats() {
