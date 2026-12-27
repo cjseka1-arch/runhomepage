@@ -273,8 +273,24 @@
       #fullscreen-overlay.rm-expanded .tools{display:none !important;}
       #fullscreen-overlay.rm-expanded .hint{display:none !important;}
       #fullscreen-overlay.rm-expanded .vstage{flex:1;height:100%;}
-      /* 전체화면 컨트롤바: 컨트롤바가 떠 있는 동안은 유튜브 자체 하단 바(빨간 시크바·로고·워터마크)가 조금도 비치지 않게 거의 완전 불투명한 검정으로 깐다 */
-      #fullscreen-overlay.rm-expanded .rm-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;border-top:none;background:linear-gradient(180deg, rgba(5,6,10,0) 0%, #05060A 10%, #05060A 100%);padding-top:20px;padding-bottom:calc(10px + env(safe-area-inset-bottom, 0px));transition:opacity 0.25s ease, transform 0.25s ease;}
+      /* ---------- 초슬림 넷플릭스형 미니멀 플레이어 바 (controls:0 기본 · 화질 시만 controls:1) ---------- */
+      #rm-close-btn.rm-top-close{position:absolute;top:calc(14px + env(safe-area-inset-top, 0px));right:calc(16px + env(safe-area-inset-right, 0px));z-index:16;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,22,.48);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .25s ease, background .15s ease;}
+      #rm-close-btn.rm-top-close:hover{background:rgba(10,14,22,.82);}
+      #fullscreen-overlay.rm-expanded.rm-ctrl-hidden #rm-close-btn.rm-top-close{opacity:0;pointer-events:none;}
+      #fullscreen-overlay.rm-expanded .rm-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;border-top:none;background:linear-gradient(180deg, rgba(8,10,16,0) 0%, rgba(8,10,16,.68) 60%, rgba(8,10,16,.84) 100%);padding:12px max(16px, calc((100vw - 1100px) / 2)) calc(8px + env(safe-area-inset-bottom, 0px));gap:4px;transition:opacity 0.25s ease, transform 0.25s ease;}
+      #fullscreen-overlay.rm-expanded #rm-seek{height:24px;}
+      #fullscreen-overlay.rm-expanded #rm-seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#fff 0 var(--pct),rgba(255,255,255,.32) var(--pct) 100%);}
+      #fullscreen-overlay.rm-expanded #rm-seek::-webkit-slider-thumb{width:11px;height:11px;margin-top:-4px;background:#fff;border:none;box-shadow:0 0 6px rgba(0,0,0,.45);}
+      #fullscreen-overlay.rm-expanded #rm-seek::-moz-range-track{height:3px;background:rgba(255,255,255,.32);}
+      #fullscreen-overlay.rm-expanded #rm-seek::-moz-range-progress{height:3px;background:#fff;}
+      #fullscreen-overlay.rm-expanded #rm-seek::-moz-range-thumb{width:11px;height:11px;background:#fff;border:none;}
+      #fullscreen-overlay.rm-expanded .rm-btn-row{gap:5px;}
+      #fullscreen-overlay.rm-expanded .rm-cbtn{min-height:28px;height:28px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid rgba(255,255,255,.22);background:rgba(15,20,30,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f1f5f9;}
+      #fullscreen-overlay.rm-expanded .rm-cbtn:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);filter:none;}
+      #fullscreen-overlay.rm-expanded .rm-cbtn.primary{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);color:#fff;}
+      #fullscreen-overlay.rm-expanded .rm-cbtn.tool-red,#fullscreen-overlay.rm-expanded .rm-cbtn.tool-blue{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;}
+      #fullscreen-overlay.rm-expanded .rm-time{font-size:11.5px;color:rgba(255,255,255,.88);}
+      @media (max-width:480px){#fullscreen-overlay.rm-expanded .rm-controls{padding:10px 10px calc(6px + env(safe-area-inset-bottom, 0px));}#fullscreen-overlay.rm-expanded .rm-cbtn{height:27px;min-height:27px;padding:0 8px;font-size:11px;}}
       #fullscreen-overlay.rm-expanded.rm-ctrl-hidden .rm-controls{opacity:0;pointer-events:none;transform:translateY(8px);}
       /* 화질 설정 중에는 아래 자체 컨트롤바가 유튜브 톱니바퀴를 가리지 않게 잠시 숨김 */
       #fullscreen-overlay.rm-expanded.qa-open .rm-controls{opacity:0;pointer-events:none;transform:translateY(8px);}
@@ -941,6 +957,7 @@
             <div class="vmeta"><span id="vtime-cur">00:00</span><span>90% 이상 시청하면 자동 완료</span><span id="vtime-dur">00:00</span></div>
           </div>
         </div>
+        <button type="button" id="rm-close-btn" class="rm-top-close" onclick="exitVideo()" aria-label="닫기" title="닫기">✕</button>
         <div id="rm-fs-toast" class="rm-fs-toast" role="status" aria-live="polite"><span class="k">⛶</span> 전체화면 모드<span class="d">화면을 누르면 메뉴가 나와요</span></div>
         <div class="rm-controls">
           <div class="rm-seek-row">
@@ -949,15 +966,14 @@
           </div>
           <div class="rm-btn-row">
             <button type="button" id="rm-play-btn" class="rm-cbtn primary" onclick="togglePlayPause()">▶ 재생</button>
-            <button type="button" class="rm-cbtn" onclick="seekBy(-10)">-10초</button>
-            <button type="button" class="rm-cbtn" onclick="seekBy(10)">+10초</button>
+            <button type="button" class="rm-cbtn" onclick="seekBy(-10)">↺10</button>
+            <button type="button" class="rm-cbtn" onclick="seekBy(10)">↻10</button>
+            <button type="button" id="rm-mute-btn" class="rm-cbtn" onclick="toggleMute()">🔊</button>
             <div class="rm-spacer"></div>
             <button type="button" id="rm-speed-btn" class="rm-cbtn" onclick="cycleSpeed()">1.0x</button>
-            <button type="button" id="rm-mute-btn" class="rm-cbtn" onclick="toggleMute()">🔊</button>
             <button type="button" id="rm-quality-btn" class="rm-cbtn" onclick="toggleQualityMode()" aria-pressed="false" title="유튜브 설정에서 화질 고르기">⚙ 화질</button>
-            <button type="button" id="btn-print-bar" class="rm-cbtn tool-red" onclick="showPrintConfirm()">🖨️ 문제지 인쇄</button>
-            <button type="button" id="btn-qna-bar" class="rm-cbtn tool-blue" onclick="sendQuestion()">🙋 쌤, 질문있어요!</button>
-            <button type="button" id="rm-close-btn" class="rm-cbtn xclose" onclick="exitVideo()">✕ 닫기</button>
+            <button type="button" id="btn-print-bar" class="rm-cbtn tool-red" onclick="showPrintConfirm()">🖨 인쇄</button>
+            <button type="button" id="btn-qna-bar" class="rm-cbtn tool-blue" onclick="sendQuestion()">🙋 질문</button>
           </div>
         </div>
         <div class="hint">질문을 보내면 선생님 화면에 디스코드 알림이 가고, 인쇄는 AutoPrint 폴더로 전송됩니다.</div>
@@ -1197,20 +1213,59 @@
           loginSec.classList.add('loaded');
         }
 
-        function onYouTubeIframeAPIReady() {
+        var playerControlsMode = 0;
+        var pendingResumeAfterRebuild = null;
+        function createYtPlayer(ctrlMode, vid, startSec) {
+          playerControlsMode = ctrlMode ? 1 : 0;
+          var pvars = { 'autoplay': vid ? 1 : 1, 'controls': playerControlsMode, 'cc_load_policy': 0, 'iv_load_policy': 3, 'disablekb': 1, 'fs': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 };
+          if (vid && startSec > 0) pvars.start = Math.floor(startSec);
           player = new YT.Player('yt-player', {
-            height: '100%', width: '100%', videoId: '',
-            playerVars: { 'autoplay': 1, 'controls': 1, 'cc_load_policy': 0, 'iv_load_policy': 3, 'disablekb': 1, 'fs': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
+            height: '100%', width: '100%', videoId: vid || '',
+            playerVars: pvars,
             events: {
               'onReady': onPlayerReady,
               'onStateChange': onPlayerStateChange
             }
           });
         }
+        function rebuildPlayerWithControls(ctrlMode) {
+          var target = ctrlMode ? 1 : 0;
+          if (playerControlsMode === target || !currentVideoId) return;
+          var curT = 0, rate = 1, muted = false, wasPlaying = true;
+          try { if (player && player.getCurrentTime) curT = player.getCurrentTime() || 0; } catch (e) {}
+          try { if (player && player.getPlaybackRate) rate = player.getPlaybackRate() || 1; } catch (e) {}
+          try { if (player && player.isMuted) muted = !!player.isMuted(); } catch (e) {}
+          try {
+            if (player && player.getPlayerState && window.YT && YT.PlayerState) {
+              var st = player.getPlayerState();
+              wasPlaying = (st === YT.PlayerState.PLAYING || st === YT.PlayerState.BUFFERING);
+            }
+          } catch (e) {}
+          pendingResumeAfterRebuild = { t: curT, rate: rate, muted: muted, play: wasPlaying };
+          isPlayerReady = false;
+          try { if (player && player.destroy) player.destroy(); } catch (e) {}
+          var pc = document.getElementById('player-container');
+          if (pc && !document.getElementById('yt-player')) {
+            var d = document.createElement('div'); d.id = 'yt-player';
+            pc.insertBefore(d, pc.firstChild);
+          }
+          createYtPlayer(target, currentVideoId, curT);
+        }
+        function onYouTubeIframeAPIReady() {
+          createYtPlayer(0, '', 0);
+        }
         function onPlayerReady() {
           isPlayerReady = true;
           try { player.unloadModule('captions'); } catch (e) {}
           try { player.unloadModule('cc'); } catch (e) {}
+          if (pendingResumeAfterRebuild) {
+            var r = pendingResumeAfterRebuild; pendingResumeAfterRebuild = null;
+            try { if (r.t > 0 && player.seekTo) player.seekTo(r.t, true); } catch (e) {}
+            try { if (r.rate && r.rate !== 1 && player.setPlaybackRate) player.setPlaybackRate(r.rate); } catch (e) {}
+            try { if (r.muted && player.mute) player.mute(); else if (!r.muted && player.unMute) player.unMute(); } catch (e) {}
+            try { if (r.play && player.playVideo) player.playVideo(); else if (!r.play && player.pauseVideo) player.pauseVideo(); } catch (e) {}
+            return;
+          }
           if (autoPlayAfterPrint) { autoPlayAfterPrint = false; setCoverState(false); try { player.playVideo(); } catch (e) {} }
         }
         function setCoverState(visible, btnText) {
@@ -1470,6 +1525,7 @@
           o.classList.add('qa-open');
           var btn = document.getElementById('rm-quality-btn');
           if (btn) { btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true'); }
+          rebuildPlayerWithControls(1);
           clearCtrlTimer();
           armQualityTimer();
         }
@@ -1480,6 +1536,7 @@
           var o = fsOverlay(); if (o) o.classList.remove('qa-open');
           var btn = document.getElementById('rm-quality-btn');
           if (btn) { btn.classList.remove('active'); btn.setAttribute('aria-pressed', 'false'); }
+          rebuildPlayerWithControls(0);
           showControlsTemporarily();
         }
         function toggleQualityMode() { if (qaMode) exitQualityMode(); else enterQualityMode(); }
