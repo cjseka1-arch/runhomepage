@@ -277,6 +277,8 @@
       #rm-close-btn.rm-top-close{position:absolute;top:calc(14px + env(safe-area-inset-top, 0px));right:calc(16px + env(safe-area-inset-right, 0px));z-index:16;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,22,.48);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .25s ease, background .15s ease;}
       #rm-close-btn.rm-top-close:hover{background:rgba(10,14,22,.82);}
       #fullscreen-overlay.rm-expanded.rm-ctrl-hidden #rm-close-btn.rm-top-close{opacity:0;pointer-events:none;}
+      #fullscreen-overlay.rm-expanded.qa-open #rm-close-btn.rm-top-close{opacity:0;pointer-events:none;}
+      #fullscreen-overlay.rm-expanded.rm-paused:not(.qa-open) .rm-controls{background:linear-gradient(180deg, rgba(5,6,10,0) 0%, #05060A 14%, #05060A 100%);padding-top:24px;opacity:1;pointer-events:auto;transform:none;}
       #fullscreen-overlay.rm-expanded .rm-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;border-top:none;background:linear-gradient(180deg, rgba(8,10,16,0) 0%, rgba(8,10,16,.68) 60%, rgba(8,10,16,.84) 100%);padding:12px max(16px, calc((100vw - 1100px) / 2)) calc(8px + env(safe-area-inset-bottom, 0px));gap:4px;transition:opacity 0.25s ease, transform 0.25s ease;}
       #fullscreen-overlay.rm-expanded #rm-seek{height:24px;}
       #fullscreen-overlay.rm-expanded #rm-seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#fff 0 var(--pct),rgba(255,255,255,.32) var(--pct) 100%);}
@@ -1301,6 +1303,8 @@
         }
         function onPlayerStateChange(event) {
           var playBtn = document.getElementById('rm-play-btn');
+          var _fo = fsOverlay();
+          if (_fo) _fo.classList.toggle('rm-paused', event && event.data == YT.PlayerState.PAUSED);
           updateCenterPlayBtn(event && event.data);
           if (event.data == YT.PlayerState.PLAYING) {
             try { player.unloadModule('captions'); } catch (e) {}
