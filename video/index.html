@@ -273,13 +273,8 @@
       #fullscreen-overlay.rm-expanded .tools{display:none !important;}
       #fullscreen-overlay.rm-expanded .hint{display:none !important;}
       #fullscreen-overlay.rm-expanded .vstage{flex:1;height:100%;}
-      /* ---------- 초슬림 넷플릭스형 미니멀 플레이어 바 (controls:0 기본 · 화질 시만 controls:1) ---------- */
-      #rm-close-btn.rm-top-close{position:absolute;top:calc(14px + env(safe-area-inset-top, 0px));right:calc(16px + env(safe-area-inset-right, 0px));z-index:16;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,22,.48);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .25s ease, background .15s ease;}
-      #rm-close-btn.rm-top-close:hover{background:rgba(10,14,22,.82);}
-      #fullscreen-overlay.rm-expanded.rm-ctrl-hidden #rm-close-btn.rm-top-close{opacity:0;pointer-events:none;}
-      #fullscreen-overlay.rm-expanded.qa-open #rm-close-btn.rm-top-close{opacity:0;pointer-events:none;}
-      #fullscreen-overlay.rm-expanded.rm-paused:not(.qa-open) .rm-controls{background:linear-gradient(180deg, rgba(5,6,10,0) 0%, #05060A 14%, #05060A 100%);padding-top:24px;opacity:1;pointer-events:auto;transform:none;}
-      #fullscreen-overlay.rm-expanded .rm-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;border-top:none;background:linear-gradient(180deg, rgba(8,10,16,0) 0%, rgba(8,10,16,.68) 60%, rgba(8,10,16,.84) 100%);padding:12px max(16px, calc((100vw - 1100px) / 2)) calc(8px + env(safe-area-inset-bottom, 0px));gap:4px;transition:opacity 0.25s ease, transform 0.25s ease;}
+      /* ---------- 초슬림 넷플릭스형 미니멀 플레이어 바 (유튜브 시간 가림 + 유리 버튼) ---------- */
+      #fullscreen-overlay.rm-expanded .rm-controls{position:absolute;left:0;right:0;bottom:0;z-index:15;border-top:none;background:linear-gradient(180deg, rgba(5,6,10,0) 0%, #05060A 14%, #05060A 100%);padding:22px max(16px, calc((100vw - 1100px) / 2)) calc(8px + env(safe-area-inset-bottom, 0px));gap:4px;transition:opacity 0.25s ease, transform 0.25s ease;}
       #fullscreen-overlay.rm-expanded #rm-seek{height:24px;}
       #fullscreen-overlay.rm-expanded #rm-seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#fff 0 var(--pct),rgba(255,255,255,.32) var(--pct) 100%);}
       #fullscreen-overlay.rm-expanded #rm-seek::-webkit-slider-thumb{width:11px;height:11px;margin-top:-4px;background:#fff;border:none;box-shadow:0 0 6px rgba(0,0,0,.45);}
@@ -292,7 +287,7 @@
       #fullscreen-overlay.rm-expanded .rm-cbtn.primary{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.34);color:#fff;}
       #fullscreen-overlay.rm-expanded .rm-cbtn.tool-red,#fullscreen-overlay.rm-expanded .rm-cbtn.tool-blue{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;}
       #fullscreen-overlay.rm-expanded .rm-time{font-size:11.5px;color:rgba(255,255,255,.88);}
-      @media (max-width:480px){#fullscreen-overlay.rm-expanded .rm-controls{padding:10px 10px calc(6px + env(safe-area-inset-bottom, 0px));}#fullscreen-overlay.rm-expanded .rm-cbtn{height:27px;min-height:27px;padding:0 8px;font-size:11px;}}
+      @media (max-width:480px){#fullscreen-overlay.rm-expanded .rm-controls{padding:18px 10px calc(6px + env(safe-area-inset-bottom, 0px));}#fullscreen-overlay.rm-expanded .rm-cbtn{height:27px;min-height:27px;padding:0 8px;font-size:11px;}}
       #fullscreen-overlay.rm-expanded.rm-ctrl-hidden .rm-controls{opacity:0;pointer-events:none;transform:translateY(8px);}
       /* 화질 설정 중에는 아래 자체 컨트롤바가 유튜브 톱니바퀴를 가리지 않게 잠시 숨김 */
       #fullscreen-overlay.rm-expanded.qa-open .rm-controls{opacity:0;pointer-events:none;transform:translateY(8px);}
@@ -307,10 +302,11 @@
         .rm-fs-toast .d:before{content:none;margin:0;}
         #yt-quality-hint{font-size:11.5px;padding:6px 6px 6px 11px;gap:6px;}
       }
-      /* ---------- 플레이어 왼쪽 위 공식 로고 워터마크 (터치 통과 · 컨트롤바 숨김/전체화면 유지) ---------- */
-#yt-watermark{position:absolute;top:calc(14px + env(safe-area-inset-top, 0px));left:calc(16px + env(safe-area-inset-left, 0px));z-index:6;pointer-events:none;-webkit-user-select:none;user-select:none;}
-#yt-watermark img{height:66px;width:auto;display:block;opacity:.85;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45));}
-@media (max-width:430px){#yt-watermark{top:calc(10px + env(safe-area-inset-top, 0px));left:calc(12px + env(safe-area-inset-left, 0px));}#yt-watermark img{height:44px;}}
+      /* ---------- 플레이어 오른쪽 위 공식 로고 워터마크 (60px / 모바일 40px · 터치 통과) ---------- */
+#yt-watermark{position:absolute;top:calc(14px + env(safe-area-inset-top, 0px));right:calc(16px + env(safe-area-inset-right, 0px));z-index:6;pointer-events:none;-webkit-user-select:none;user-select:none;transition:opacity .2s ease;}
+#yt-watermark img{height:60px;width:auto;display:block;opacity:.85;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45));}
+#fullscreen-overlay.qa-open #yt-watermark{opacity:0;}
+@media (max-width:430px){#yt-watermark{top:calc(10px + env(safe-area-inset-top, 0px));right:calc(12px + env(safe-area-inset-right, 0px));}#yt-watermark img{height:40px;}}
 /* ---------- 유튜브식 더블탭 피드백: 왼쪽 « -10초 · 오른쪽 +10초 » ---------- */
       .yt-tap-feedback{position:absolute;top:50%;left:50%;z-index:7;display:flex;align-items:center;justify-content:center;width:116px;height:116px;border-radius:50%;background:rgba(5,6,10,.58);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 12px 34px rgba(0,0,0,.42);color:#fff;font-size:19px;font-weight:900;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;-webkit-user-select:none;user-select:none;opacity:0;transform:translate(-50%,-50%) scale(.86);transition:opacity .16s ease, transform .16s ease;text-shadow:0 2px 10px rgba(0,0,0,.55);}
       .yt-tap-feedback.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
@@ -959,7 +955,6 @@
             <div class="vmeta"><span id="vtime-cur">00:00</span><span>90% 이상 시청하면 자동 완료</span><span id="vtime-dur">00:00</span></div>
           </div>
         </div>
-        <button type="button" id="rm-close-btn" class="rm-top-close" onclick="exitVideo()" aria-label="닫기" title="닫기">✕</button>
         <div id="rm-fs-toast" class="rm-fs-toast" role="status" aria-live="polite"><span class="k">⛶</span> 전체화면 모드<span class="d">화면을 누르면 메뉴가 나와요</span></div>
         <div class="rm-controls">
           <div class="rm-seek-row">
@@ -976,6 +971,7 @@
             <button type="button" id="rm-quality-btn" class="rm-cbtn" onclick="toggleQualityMode()" aria-pressed="false" title="유튜브 설정에서 화질 고르기">⚙ 화질</button>
             <button type="button" id="btn-print-bar" class="rm-cbtn tool-red" onclick="showPrintConfirm()">🖨 인쇄</button>
             <button type="button" id="btn-qna-bar" class="rm-cbtn tool-blue" onclick="sendQuestion()">🙋 질문</button>
+            <button type="button" id="rm-close-btn" class="rm-cbtn xclose" onclick="exitVideo()">✕ 닫기</button>
           </div>
         </div>
         <div class="hint">질문을 보내면 선생님 화면에 디스코드 알림이 가고, 인쇄는 AutoPrint 폴더로 전송됩니다.</div>
@@ -1215,59 +1211,20 @@
           loginSec.classList.add('loaded');
         }
 
-        var playerControlsMode = 0;
-        var pendingResumeAfterRebuild = null;
-        function createYtPlayer(ctrlMode, vid, startSec) {
-          playerControlsMode = ctrlMode ? 1 : 0;
-          var pvars = { 'autoplay': vid ? 1 : 1, 'controls': playerControlsMode, 'cc_load_policy': 0, 'iv_load_policy': 3, 'disablekb': 1, 'fs': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 };
-          if (vid && startSec > 0) pvars.start = Math.floor(startSec);
+        function onYouTubeIframeAPIReady() {
           player = new YT.Player('yt-player', {
-            height: '100%', width: '100%', videoId: vid || '',
-            playerVars: pvars,
+            height: '100%', width: '100%', videoId: '',
+            playerVars: { 'autoplay': 1, 'controls': 1, 'cc_load_policy': 0, 'iv_load_policy': 3, 'disablekb': 1, 'fs': 0, 'rel': 0, 'modestbranding': 1, 'playsinline': 1 },
             events: {
               'onReady': onPlayerReady,
               'onStateChange': onPlayerStateChange
             }
           });
         }
-        function rebuildPlayerWithControls(ctrlMode) {
-          var target = ctrlMode ? 1 : 0;
-          if (playerControlsMode === target || !currentVideoId) return;
-          var curT = 0, rate = 1, muted = false, wasPlaying = true;
-          try { if (player && player.getCurrentTime) curT = player.getCurrentTime() || 0; } catch (e) {}
-          try { if (player && player.getPlaybackRate) rate = player.getPlaybackRate() || 1; } catch (e) {}
-          try { if (player && player.isMuted) muted = !!player.isMuted(); } catch (e) {}
-          try {
-            if (player && player.getPlayerState && window.YT && YT.PlayerState) {
-              var st = player.getPlayerState();
-              wasPlaying = (st === YT.PlayerState.PLAYING || st === YT.PlayerState.BUFFERING);
-            }
-          } catch (e) {}
-          pendingResumeAfterRebuild = { t: curT, rate: rate, muted: muted, play: wasPlaying };
-          isPlayerReady = false;
-          try { if (player && player.destroy) player.destroy(); } catch (e) {}
-          var pc = document.getElementById('player-container');
-          if (pc && !document.getElementById('yt-player')) {
-            var d = document.createElement('div'); d.id = 'yt-player';
-            pc.insertBefore(d, pc.firstChild);
-          }
-          createYtPlayer(target, currentVideoId, curT);
-        }
-        function onYouTubeIframeAPIReady() {
-          createYtPlayer(0, '', 0);
-        }
         function onPlayerReady() {
           isPlayerReady = true;
           try { player.unloadModule('captions'); } catch (e) {}
           try { player.unloadModule('cc'); } catch (e) {}
-          if (pendingResumeAfterRebuild) {
-            var r = pendingResumeAfterRebuild; pendingResumeAfterRebuild = null;
-            try { if (r.t > 0 && player.seekTo) player.seekTo(r.t, true); } catch (e) {}
-            try { if (r.rate && r.rate !== 1 && player.setPlaybackRate) player.setPlaybackRate(r.rate); } catch (e) {}
-            try { if (r.muted && player.mute) player.mute(); else if (!r.muted && player.unMute) player.unMute(); } catch (e) {}
-            try { if (r.play && player.playVideo) player.playVideo(); else if (!r.play && player.pauseVideo) player.pauseVideo(); } catch (e) {}
-            return;
-          }
           if (autoPlayAfterPrint) { autoPlayAfterPrint = false; setCoverState(false); try { player.playVideo(); } catch (e) {} }
         }
         function setCoverState(visible, btnText) {
@@ -1529,7 +1486,6 @@
           o.classList.add('qa-open');
           var btn = document.getElementById('rm-quality-btn');
           if (btn) { btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true'); }
-          rebuildPlayerWithControls(1);
           clearCtrlTimer();
           armQualityTimer();
         }
@@ -1540,7 +1496,6 @@
           var o = fsOverlay(); if (o) o.classList.remove('qa-open');
           var btn = document.getElementById('rm-quality-btn');
           if (btn) { btn.classList.remove('active'); btn.setAttribute('aria-pressed', 'false'); }
-          rebuildPlayerWithControls(0);
           showControlsTemporarily();
         }
         function toggleQualityMode() { if (qaMode) exitQualityMode(); else enterQualityMode(); }
