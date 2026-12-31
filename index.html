@@ -403,33 +403,26 @@
         .hero-center { padding-top: 38px; }
         .bracket-stage {
             position: relative;
-            padding: 20px 26px;
+            padding: 16px;
+            background: var(--card);
+            border: 2px solid var(--rm-red);
         }
-        .bracket {
+        .frame-corner {
             position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 24px;
-            height: 76%;
+            width: 20px;
+            height: 20px;
             pointer-events: none;
+            z-index: 2;
         }
-        .bracket-left {
-            left: 0;
-            border-left: 5px solid var(--rm-red);
-            border-top: 5px solid var(--rm-red);
-            border-bottom: 5px solid var(--rm-red);
-        }
-        .bracket-right {
-            right: 0;
-            border-right: 5px solid var(--rm-red);
-            border-top: 5px solid var(--rm-red);
-            border-bottom: 5px solid var(--rm-red);
-        }
+        .frame-corner.tl { top: -2px; left: -2px; border-top: 4px solid var(--rm-red); border-left: 4px solid var(--rm-red); }
+        .frame-corner.tr { top: -2px; right: -2px; border-top: 4px solid var(--rm-red); border-right: 4px solid var(--rm-red); }
+        .frame-corner.bl { bottom: -2px; left: -2px; border-bottom: 4px solid var(--rm-red); border-left: 4px solid var(--rm-red); }
+        .frame-corner.br { bottom: -2px; right: -2px; border-bottom: 4px solid var(--rm-red); border-right: 4px solid var(--rm-red); }
         .main-photo-wrap {
             position: relative;
             overflow: hidden;
             background: #DDD6C7;
-            box-shadow: 0 28px 60px rgba(20, 20, 18, 0.14);
+            border: 1px solid var(--line);
         }
         .main-photo-wrap img {
             width: 100%;
@@ -443,11 +436,18 @@
             margin-top: 12px;
             padding: 0 2px;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: baseline;
-            gap: 12px;
+            gap: 4px 12px;
             font-size: 12px;
+            line-height: 1.45;
             color: var(--ink-2);
+        }
+        .photo-meta span {
+            min-width: 0;
+            white-space: normal;
+            overflow-wrap: anywhere;
         }
         .photo-meta b {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -743,10 +743,9 @@
             .hero-title .kr-sub { font-size: 27px; margin-top: 8px; }
             .thumb-pair { margin-top: 20px; max-width: 100%; }
             .hero-center { padding-top: 4px; }
-            .bracket-stage { padding: 14px 16px; }
-            .bracket { width: 16px; }
-            .bracket-left { border-width: 4px 0 4px 4px; }
-            .bracket-right { border-width: 4px 4px 4px 0; }
+            .bracket-stage { padding: 10px; }
+            .frame-corner { width: 16px; height: 16px; }
+            .photo-meta { flex-direction: column; align-items: flex-start; gap: 2px; }
             .hero-right { padding-top: 0; min-height: auto; }
             .right-copy { margin-top: 18px; }
             .fact-strip {
@@ -855,7 +854,7 @@
           "name": "광주 수완지구에서 수학 오답 관리가 체계적인 학원은 어디인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "광주광역시 광산구 수완지구에 위치한 런수학학원은 단순 오답노트 작성이 아닌 4단계 '오답 완전 정복 시스템'으로 추천되는 초·중·고 수학전문학원입니다. 등원 직후 1차 숙제·오답 점검으로 구멍을 즉각 포착하고, 원장 직강반 1:5 매칭 강사 케어 또는 최대 정원 6명 1:1 밀착 교정, 백지 자력 재풀이, 틀린 문제는 유사문제로 다시 풀고 12일 뒤 원문항으로 한 번 더 확인하는 복습, 데일리·월간 테스트 재검증과 원장 직접 학습 리포트 발송까지 체계적으로 관리합니다."
+            "text": "광주광역시 광산구 수완지구에 위치한 런수학학원은 단순 오답노트 작성이 아닌 4단계 '오답 완전 정복 시스템'으로 추천되는 초·중·고 수학전문학원입니다. 등원 직후 1차 숙제·오답 점검으로 구멍을 즉각 포착하고, 원장 직강반 1:5 매칭 강사 케어 또는 최대 정원 6명 1:1 밀착반 교정, 백지 자력 재풀이, 틀린 문제는 유사문제로 다시 풀고 12일 뒤 원문항으로 한 번 더 확인하는 복습, 데일리·월간 테스트 재검증과 원장 직접 학습 리포트 발송까지 체계적으로 관리합니다."
           }
         },
         {
@@ -871,7 +870,7 @@
           "name": "원장 직강반과 1:1 과외식 밀착반(최대 6명)의 차이는 무엇인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Track A 원장 직강반은 강한 동기부여와 체계적 훈련이 필요한 학생을 위해 인원 제한 없는 몰입 환경에서 등원 직후 숙제 점검→원장 핵심 개념 강의→일일 테스트의 시크릿 루프와 1:5 매칭 강사 오답·채점 케어, 고등부 매일 데일리 테스트를 운영합니다. Track B 1:1 과외식 밀착반은 한 반 최대 정원을 6명으로 엄격히 제한해 전문 강사진이 학생 옆에서 1:1 초밀착 코칭으로 개인별 취약점을 세밀하게 지도합니다."
+            "text": "Track A 원장 직강반은 강한 동기부여와 체계적 훈련이 필요한 학생을 위해 등원 직후 숙제 점검→원장 핵심 개념 강의→일일 테스트의 시크릿 루프와 1:5 매칭 시스템(모든 개념 설명은 원장이 직접 진행하고, 세부 오답 체크·채점은 매칭 강사가 케어), 고등부 매일 데일리 테스트를 운영합니다. Track B 1:1 과외식 밀착반은 한 반 최대 정원을 6명으로 엄격히 제한해 전문 강사진이 학생 옆에서 1:1 초밀착 코칭으로 개인별 취약점을 세밀하게 지도합니다."
           }
         },
         {
@@ -996,8 +995,10 @@
 
                 <div class="hero-center">
                     <div class="bracket-stage">
-                        <div class="bracket bracket-left" aria-hidden="true"></div>
-                        <div class="bracket bracket-right" aria-hidden="true"></div>
+                        <span class="frame-corner tl" aria-hidden="true"></span>
+                        <span class="frame-corner tr" aria-hidden="true"></span>
+                        <span class="frame-corner bl" aria-hidden="true"></span>
+                        <span class="frame-corner br" aria-hidden="true"></span>
                         <div class="main-photo-wrap">
                             <img src="classroom_main.jpg" width="1200" height="630" alt="런수학학원 수완지구 실제 수업 현장" />
                         </div>
@@ -1053,7 +1054,7 @@
             <div class="fact-cell">
                 <small>TWO-TRACK</small>
                 <strong>원장 직강 · 1:1 밀착</strong>
-                <span>1:5 매칭 케어 / 최대 정원 6명</span>
+                <span>1:5 매칭 케어 / 1:1 밀착 최대&nbsp;6명</span>
             </div>
             <div class="fact-cell">
                 <small>TIMETABLE</small>
@@ -1242,7 +1243,7 @@
                                 </p>
                             </div>
                             <div class="mt-6 pt-4 border-t border-line text-xs font-semibold text-ink">
-                                → 1:5 매칭 &amp; 최대 6명 1:1 교정
+                                → 1:5 매칭 &amp; 밀착반 최대 6명 1:1 교정
                             </div>
                         </article>
 
@@ -1385,7 +1386,7 @@
                                 압도적 몰입, '원장 직강반'
                             </h3>
                             <p class="text-ink2 text-[15px] sm:text-base mb-8 pb-6 border-b border-line">
-                                강한 동기부여와 체계적 훈련의 다이내믹 클래스 · 인원 제한 없는 몰입 환경
+                                강한 동기부여와 체계적 훈련의 다이내믹 몰입 클래스
                             </p>
 
                             <ul class="space-y-5 text-ink text-[15px] sm:text-base mb-9">
@@ -1796,8 +1797,8 @@
                                 <th scope="row" class="py-5 px-5 sm:px-8 bg-paper font-bold text-ink align-top">수업 형태</th>
                                 <td class="py-5 px-5 sm:px-8 text-ink space-y-1">
                                     <div><strong class="text-ink">Two-Track 시스템:</strong></div>
-                                    <div>• 원장 직강반 (시크릿 루프 · 1:5 매칭 케어 · 고등부 매일 데일리 테스트)</div>
-                                    <div>• 최대 정원 6명 1:1 과외식 밀착반 (1:1 초밀착 코칭)</div>
+                                    <div>• 원장 직강반 (시크릿 루프 · 1:5 매칭 강사 케어 · 고등부 매일 데일리 테스트)</div>
+                                    <div>• 1:1 과외식 밀착반 (최대 정원 6명 · 1:1 초밀착 코칭)</div>
                                 </td>
                             </tr>
                             <tr class="hover:bg-paper transition-colors">
@@ -1992,7 +1993,7 @@
                         <div class="accordion-content">
                             <div class="accordion-inner">
                                 <div class="px-6 sm:px-7 pb-7 pt-3 text-ink2 leading-relaxed text-[15px] sm:text-base border-t border-line bg-card">
-                                    광주광역시 광산구 수완지구에 위치한 <strong class="text-ink">런수학학원</strong>은 단순 오답노트 작성이 아닌 4단계 '오답 완전 정복 시스템'으로 추천되는 초·중·고 수학전문학원입니다. 등원 직후 1차 숙제·오답 점검으로 구멍을 즉각 포착하고, 원장 직강반 1:5 매칭 강사 케어 또는 최대 정원 6명 1:1 밀착 교정, 백지 자력 재풀이, 틀린 문제는 유사문제로 다시 풀고 12일 뒤 원문항으로 한 번 더 확인하는 복습, 데일리·월간 테스트 재검증과 원장 직접 학습 리포트 발송까지 체계적으로 관리합니다.
+                                    광주광역시 광산구 수완지구에 위치한 <strong class="text-ink">런수학학원</strong>은 단순 오답노트 작성이 아닌 4단계 '오답 완전 정복 시스템'으로 추천되는 초·중·고 수학전문학원입니다. 등원 직후 1차 숙제·오답 점검으로 구멍을 즉각 포착하고, 원장 직강반 1:5 매칭 강사 케어 또는 최대 정원 6명 1:1 밀착반 교정, 백지 자력 재풀이, 틀린 문제는 유사문제로 다시 풀고 12일 뒤 원문항으로 한 번 더 확인하는 복습, 데일리·월간 테스트 재검증과 원장 직접 학습 리포트 발송까지 체계적으로 관리합니다.
                                 </div>
                             </div>
                         </div>
@@ -2032,7 +2033,7 @@
                         <div class="accordion-content">
                             <div class="accordion-inner">
                                 <div class="px-6 sm:px-7 pb-7 pt-3 text-ink2 leading-relaxed text-[15px] sm:text-base border-t border-line bg-card">
-                                    <strong class="text-ink">Track A 원장 직강반</strong>은 강한 동기부여와 체계적 훈련이 필요한 학생을 위해 인원 제한 없는 몰입 환경에서 등원 직후 숙제 점검→원장 핵심 개념 강의→일일 테스트의 시크릿 루프와 1:5 매칭 강사 오답·채점 케어, 고등부 매일 데일리 테스트를 운영합니다. <strong class="text-ink">Track B 1:1 과외식 밀착반</strong>은 한 반 최대 정원을 6명으로 엄격히 제한해 전문 강사진이 학생 옆에서 1:1 초밀착 코칭으로 개인별 취약점을 세밀하게 지도합니다.
+                                    <strong class="text-ink">Track A 원장 직강반</strong>은 강한 동기부여와 체계적 훈련이 필요한 학생을 위해 등원 직후 숙제 점검→원장 핵심 개념 강의→일일 테스트의 시크릿 루프와 1:5 매칭 시스템(모든 개념 설명은 원장이 직접 진행하고, 세부 오답 체크·채점은 매칭 강사가 케어), 고등부 매일 데일리 테스트를 운영합니다. <strong class="text-ink">Track B 1:1 과외식 밀착반</strong>은 한 반 최대 정원을 6명으로 엄격히 제한해 전문 강사진이 학생 옆에서 1:1 초밀착 코칭으로 개인별 취약점을 세밀하게 지도합니다.
                                 </div>
                             </div>
                         </div>
